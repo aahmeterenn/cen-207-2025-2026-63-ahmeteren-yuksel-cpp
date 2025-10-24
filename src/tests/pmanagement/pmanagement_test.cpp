@@ -3,7 +3,6 @@
 #include "gtest/gtest.h"
 #include "../../pmanagement/header/pmanagement.h"  // Adjust this include path based on your project structure
 
-using namespace Coruh::pmanagement;
 
 class pmanagementTest : public ::testing::Test {
 protected:
@@ -16,28 +15,14 @@ protected:
 	}
 };
 
-TEST_F(pmanagementTest, TestAdd) {
-	double result = pmanagement::add(5.0, 3.0);
+TEST_F(pmanagementTest, ToplamaTest) {
+	double result = toplama(5,3);
 	EXPECT_DOUBLE_EQ(result, 8.0);
 }
 
-TEST_F(pmanagementTest, TestSubtract) {
-	double result = pmanagement::subtract(5.0, 3.0);
-	EXPECT_DOUBLE_EQ(result, 2.0);
-}
-
-TEST_F(pmanagementTest, TestMultiply) {
-	double result = pmanagement::multiply(5.0, 3.0);
-	EXPECT_DOUBLE_EQ(result, 15.0);
-}
-
-TEST_F(pmanagementTest, TestDivide) {
-	double result = pmanagement::divide(6.0, 3.0);
-	EXPECT_DOUBLE_EQ(result, 2.0);
-}
-
-TEST_F(pmanagementTest, TestDivideByZero) {
-	EXPECT_THROW(pmanagement::divide(5.0, 0.0), std::invalid_argument);
+TEST_F(pmanagementTest, ToplamaTestFailed) {
+	double result = toplama(5, 3);
+	EXPECT_DOUBLE_EQ(result, 9.0);
 }
 
 /**
