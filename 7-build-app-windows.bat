@@ -63,6 +63,11 @@ call reportgenerator "-title:pmanagement Library Test Documentation Coverage Rep
 call reportgenerator "-reports:**/lcov_doxygen_test_win.info" "-targetdir:assets/doccoveragetestwin" "-reporttypes:Badges" "-filefilters:-*.md;-*.xml;-*[generated];-*build*"
 
 echo Testing Application with Coverage
+echo Kill any running executables to prevent file lock errors
+taskkill /F /IM pmanagementapp.exe /T >nul 2>&1
+taskkill /F /IM pmanagement_tests.exe /T >nul 2>&1
+taskkill /F /IM utility_tests.exe /T >nul 2>&1
+timeout /t 2 /nobreak >nul
 echo Configure CMAKE
 call cmake -B build_win -DCMAKE_BUILD_TYPE=Debug -G "Visual Studio 17 2022" -DCMAKE_INSTALL_PREFIX:PATH=publish_win
 echo Build CMAKE Debug/Release

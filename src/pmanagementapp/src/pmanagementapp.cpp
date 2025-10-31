@@ -1,21 +1,21 @@
 /**
  * @file pmanagementapp.cpp
- * @brief A simple program to demonstrate the usage of the pmanagement model class.
+ * @brief Simple Project Management Tool - Main Application
  *
- * This program process infix notations and calculate operations
+ * This is the main entry point for the Simple Project Management Tool.
+ * It initializes the application and displays the main menu.
  *
+ * @author Project Team
+ * @date 2025
  */
 
- // Standard Libraries
-#include <iostream>
-#include <stack>
-#include <string>
-#include <sstream>
-#include <stdexcept>
-#include "../../pmanagement/header/pmanagement.h"  // Adjust this include path based on your project structure
+#include "../../pmanagement/header/pmanagement.h"
 
-
-
-int main() {
+/**
+ * @brief Main function - Entry point of the application
+ * @return Exit status code
+ */
+int main(void) {
     mainMenu();
+    return 0;
 }
