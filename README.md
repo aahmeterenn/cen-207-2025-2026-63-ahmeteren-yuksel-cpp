@@ -72,7 +72,7 @@ You can run 9-clean-project.bat to clean project outputs.
 
 ### Test Coverage Ratios
 
-> **Note** : There is a known bug on doxygen following badges are in different folder but has same name for this reason in doxygen html report use same image for all content [Images with same name overwrite each other in output directory · Issue #8362 · doxygen/doxygen · GitHub](https://github.com/doxygen/doxygen/issues/8362). README.md and WebPage show correct badges.
+> *Note* : There is a known bug on doxygen following badges are in different folder but has same name for this reason in doxygen html report use same image for all content [Images with same name overwrite each other in output directory · Issue #8362 · doxygen/doxygen · GitHub](https://github.com/doxygen/doxygen/issues/8362). README.md and WebPage show correct badges.
 
 | Coverage Type | Windows OS                                                             | Linux OS (WSL-Ubuntu 20.04)                                              |
 | ------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -84,7 +84,7 @@ You can run 9-clean-project.bat to clean project outputs.
 
 |                    | Windows OS                                                        | Linux OS (WSL-Ubuntu 20.04)                                         |
 | ------------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
-| **Coverage Ratio** | ![Line Coverage](assets/doccoveragelibwin/badge_linecoverage.svg) | ![Line Coverage](assets/doccoverageliblinux/badge_linecoverage.svg) |
+| *Coverage Ratio* | ![Line Coverage](assets/doccoveragelibwin/badge_linecoverage.svg) | ![Line Coverage](assets/doccoverageliblinux/badge_linecoverage.svg) |
 
 
 
@@ -92,23 +92,23 @@ You can run 9-clean-project.bat to clean project outputs.
 
 We are using [GitHub - inorton/junit2html: Turn Junit XML reports into self contained HTML reports](https://github.com/inorton/junit2html) to convert junit xml formatted test results to HTML page for reporting also we store logs during test. Use following commands to install this module with pip
 
-```bash
+bash
 pip install junit2html
-```
+
 
 ### Github Actions
 
 This project also compiled and tested with Github Actions. If there is a missing setup or problem follow github action script for both Windows and WSL under
 
-`.github/workflows/cpp.yml`
+.github/workflows/cpp.yml
 
 Github actions take too much time more than 1 hour take to complete build for Windows, MacOS and Linux. Also its paid operation for this reason we use offline batch scripts easy to use. 
 
 ### Build App on Windows
 
-We have already configured script for build operations. `7-build-app-windows.bat` have complete all required tasks and copy outputs to release folder.  
+We have already configured script for build operations. 7-build-app-windows.bat have complete all required tasks and copy outputs to release folder.  
 
-**Operation Completed in 11-15 minutes.**
+*Operation Completed in 11-15 minutes.*
 
 - Clean project outputs
 
@@ -148,11 +148,10 @@ you can use our public notes
 
 - [GitHub - ucoruh/ns3-wsl-win10-setup: ns3 windows 10 WSL2 setup and usage](https://github.com/ucoruh/ns3-wsl-win10-setup)
 
-After WSL installation, right click and open WSL bash and run `7-build-app-linux.sh` this will provide similart task with windows and will generate report and libraries on release folder. 
+After WSL installation, right click and open WSL bash and run 7-build-app-linux.sh this will provide similart task with windows and will generate report and libraries on release folder. 
 
 
 
 ----
 
 $End-Of-File$
-# yeni
