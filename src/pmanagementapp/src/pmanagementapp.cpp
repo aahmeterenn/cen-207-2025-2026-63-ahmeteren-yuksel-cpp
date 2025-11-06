@@ -11,10 +11,10 @@
 
 #include "../../pmanagement/header/pmanagement.h"
 
-/**
- * @brief Main function - Entry point of the application
- * @return Exit status code
- */
+ /**
+  * @brief Main function - Entry point of the application
+  * @return Exit status code
+  */
 int main(void) {
     mainMenu();
     return 0;
