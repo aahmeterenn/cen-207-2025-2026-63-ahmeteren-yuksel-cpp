@@ -269,6 +269,29 @@ static void testHeaderDefinitions(void) {
 }
 
 /**
+ * @brief Test fixture class for Project Management Tool tests
+ */
+class pmanagementTest : public ::testing::Test {
+protected:
+    void SetUp() override {
+        /* Cleanup any previous state before each test */
+        cleanupGlobalStructures();
+        (void)remove("test_projects_save.bin");
+        (void)remove("test_tasks_save.bin");
+        (void)remove("test_users_save.bin");
+        (void)remove("test_progress_save.bin");
+    }
+    void TearDown() override {
+        /* Cleanup global structures after each test to prevent test interference */
+        cleanupGlobalStructures();
+        (void)remove("test_projects_save.bin");
+        (void)remove("test_tasks_save.bin");
+        (void)remove("test_users_save.bin");
+        (void)remove("test_progress_save.bin");
+    }
+};
+
+/**
  * @brief Test mock Google Test framework definitions for coverage
  * This test ensures that mock definitions are covered even though they are
  * conditionally compiled out during actual test execution
@@ -299,29 +322,6 @@ TEST_F(pmanagementTest, MockGoogleTestDefinitionsCoverage) {
 
     SUCCEED();
 }
-
-/**
- * @brief Test fixture class for Project Management Tool tests
- */
-class pmanagementTest : public ::testing::Test {
-protected:
-    void SetUp() override {
-        /* Cleanup any previous state before each test */
-        cleanupGlobalStructures();
-        (void)remove("test_projects_save.bin");
-        (void)remove("test_tasks_save.bin");
-        (void)remove("test_users_save.bin");
-        (void)remove("test_progress_save.bin");
-    }
-    void TearDown() override {
-        /* Cleanup global structures after each test to prevent test interference */
-        cleanupGlobalStructures();
-        (void)remove("test_projects_save.bin");
-        (void)remove("test_tasks_save.bin");
-        (void)remove("test_users_save.bin");
-        (void)remove("test_progress_save.bin");
-    }
-};
 
 /* ============================================================================
  * DOUBLE LINKED LIST - USER TESTS
@@ -2150,14 +2150,14 @@ TEST_F(pmanagementTest, GlobalsInitializedCorrectly) {
 TEST_F(pmanagementTest, DrawMenuOptions) {
     const char* options[] = { "Option 1", "Option 2", "Option 3" };
 
-    /* Test with numbers */
-    drawMenuOptions(options, 3, 0, 1);
+    /* Test with first option selected */
+    drawMenuOptions(options, 3, 0);
 
-    /* Test with arrow selection (selected = 1) */
-    drawMenuOptions(options, 3, 1, 0);
+    /* Test with middle option selected */
+    drawMenuOptions(options, 3, 1);
 
-    /* Test with selected = 0 and no numbers */
-    drawMenuOptions(options, 3, 0, 0);
+    /* Test with last option selected */
+    drawMenuOptions(options, 3, 2);
 
     SUCCEED();
 }

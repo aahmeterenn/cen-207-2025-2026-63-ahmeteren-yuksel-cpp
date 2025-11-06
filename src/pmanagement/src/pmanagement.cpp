@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <cstddef>  /* NULL definition for clarity */
 #include <string.h>  /* memset */
+#include <ctype.h>   /* isalpha */
 
 #ifdef _WIN32
 #include <conio.h>
@@ -352,15 +353,14 @@ int isCancelKey(int key) {
  * @param options Array of option strings
  * @param optionCount Number of options
  * @param selected Currently selected index
- * @param useNumbers Whether to use number format
  */
-void drawMenuOptions(const char** options, int optionCount, int selected, int useNumbers) {
+void drawMenuOptions(const char** options, int optionCount, int selected) {
     for (int i = 0; i < optionCount; i++) {
-        if (i == selected && !useNumbers) {
-            printf("  >> %s <<\n", options[i]);
+        if (i == selected) {
+            printf("  > %d. %s <\n", i + 1, options[i]);
         }
         else {
-            printf("  %d. %s\n", i + 1, options[i]);
+            printf("    %d. %s\n", i + 1, options[i]);
         }
     }
 }
@@ -379,42 +379,49 @@ int getMenuChoice(const char* menuTitle, const char** options, int optionCount) 
 
     int selected = 0;
     int key;
-    int useNumbers = 1;  /* Default to number selection for test compatibility */
 
     while (1) {
         displayHeader(menuTitle);
-        drawMenuOptions(options, optionCount, selected, useNumbers);
+        drawMenuOptions(options, optionCount, selected);
 
-        if (useNumbers) {
-            printf("\nEnter choice (1-%d): ", optionCount);
-            int choice;
-            if (scanf("%d", &choice) == 1) {
-                if (choice >= 1 && choice <= optionCount) {
-                    return choice - 1;
-                }
-            }
-            printf("Invalid choice. Please try again.\n");
-            waitForKeyPress();
+        printf("\nUse the Up/Down arrow keys or number keys to choose an option.\n");
+        printf("Press ENTER to confirm or ESC to cancel.\n");
+
+        key = getKeyPress();
+
+        /* Handle cancel first to allow ESC to exit */
+        if (isCancelKey(key)) {
+            return -1;
         }
-        else {
-            key = getKeyPress();
 
-            /* Use testable functions for key handling */
-            if (isSelectionConfirmKey(key)) {
-                return selected;
-            }
-            if (isCancelKey(key)) {
-                return -1;
-            }
+        /* Handle direct number selection (highlight and wait for ENTER) */
+        int numSelection = processNumberSelection(key, optionCount);
+        if (numSelection >= 0) {
+            selected = numSelection;
+            continue;
+        }
+        else if (key >= '0' && key <= '9') {
+            printf("\nInvalid selection! Please use a number within the menu range.\n");
+            waitForKeyPress();
+            continue;
+        }
 
-            /* Handle number selection */
-            int numSelection = processNumberSelection(key, optionCount);
-            if (numSelection >= 0) {
-                return numSelection;
-            }
-
-            /* Handle navigation keys using pure logic function */
+        /* Handle arrow/tab navigation */
+        if (key == KEY_UP || key == KEY_DOWN || key == KEY_TAB) {
             selected = updateSelection(selected, key, optionCount);
+            continue;
+        }
+
+        /* Reject alphabetic characters explicitly */
+        if (isalpha((unsigned char)key)) {
+            printf("\nInvalid selection! Please use arrow keys or number keys.\n");
+            waitForKeyPress();
+            continue;
+        }
+
+        /* Handle confirmation key */
+        if (isSelectionConfirmKey(key)) {
+            return selected;
         }
     }
 }
@@ -1692,10 +1699,12 @@ void assignTask(void) {
     printf("Enter project ID: ");
     if (scanf("%d", &projectId) != 1) {
         printf("Invalid input! Please enter numbers only.\n");
-        while (getchar() != '\n'); // input clear
+        while (getchar() != '\n') {
+            /* discard invalid input characters */
+        }
 
         printf("Press ENTER to try again...");
-        getchar(); // wait
+        (void)getchar(); // wait
 
         return assignTask(); // ask again
     }
