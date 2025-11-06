@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file pmanagement.cpp
  * @brief Simple Project Management Tool - Implementation file
  *
@@ -1675,4 +1675,441 @@ void taskAssignmentMenu(void) {
         }
     }
 }
+/**
+ * @brief Assign a new task to a team member
+ * Uses Sparse Matrix to link tasks to projects
+ */
+void assignTask(void) {
+    int projectId, assignedToUserId;
+    char title[MAX_NAME_LENGTH];
+    char description[MAX_DESC_LENGTH];
+    char deadlineStr[20];
+    int priority;
+    static int nextTaskId = 1;
 
+    displayHeader("Assign New Task");
+
+    printf("Enter project ID: ");
+    if (scanf("%d", &projectId) != 1) {
+        printf("Invalid input! Please enter numbers only.\n");
+        while (getchar() != '\n'); // input clear
+
+        printf("Press ENTER to try again...");
+        getchar(); // wait
+
+        return assignTask(); // ask again
+    }
+
+
+    // correctly logged in → let's continue
+
+
+    printf("Enter task title: ");
+    (void)getchar();
+    if (fgets(title, MAX_NAME_LENGTH, stdin) == NULL) {
+        return;
+    }
+    title[strcspn(title, "\n")] = 0;
+
+    printf("Enter task description: ");
+    if (fgets(description, MAX_DESC_LENGTH, stdin) == NULL) {
+        return;
+    }
+    description[strcspn(description, "\n")] = 0;
+
+    printf("Enter assigned user ID: ");
+    if (scanf("%d", &assignedToUserId) != 1) {
+        return;
+    }
+
+    printf("Enter deadline (YYYY-MM-DD): ");
+    if (scanf("%19s", deadlineStr) != 1) {
+        return;
+    }
+    deadlineStr[19] = '\0';
+    time_t deadline = parseDate(deadlineStr);
+
+    printf("Enter priority (0: Low, 1: Medium, 2: High, 3: Urgent): ");
+    if (scanf("%d", &priority) != 1) {
+        return;
+    }
+
+    /* Create task structure */
+    Task newTask = { 0 };
+    newTask.taskId = nextTaskId++;
+    newTask.projectId = projectId;
+    strncpy(newTask.title, title, MAX_NAME_LENGTH - 1);
+    newTask.title[MAX_NAME_LENGTH - 1] = '\0';
+    strncpy(newTask.description, description, MAX_DESC_LENGTH - 1);
+    newTask.description[MAX_DESC_LENGTH - 1] = '\0';
+    newTask.assignedToUserId = assignedToUserId;
+    newTask.deadline = deadline;
+    newTask.priority = (TaskPriority)priority;
+    newTask.status = TASK_PENDING;
+    newTask.dependencyCount = 0;
+
+    /* Add to Double Linked List */
+    insertTaskAtEnd(&g_taskList, newTask);
+
+    /* Get the task ID for other operations */
+    int taskId = newTask.taskId;
+
+    /* Add to Sparse Matrix (project-task relationship) */
+    insertSparseMatrix(&g_projectTaskMatrix, projectId, taskId, 1);
+
+    /* Add to Heap for priority management */
+    insertHeap(g_taskHeap, taskId, priority, deadline);
+
+    /* Add to Queue for scheduling */
+    enqueueTask(&g_taskQueue, taskId, priority, deadline);
+
+    printf("\nTask assigned successfully with ID: %d\n", taskId);
+    waitForKeyPress();
+}
+
+/**
+ * @brief Manage existing tasks
+ * Display list and allow edit/delete operations
+ */
+void manageTasks(void) {
+    const char* options[] = {
+      "View All Tasks",
+      "Edit Task",
+      "Delete Task",
+      "Back to Task Assignment Menu"
+    };
+
+    int choice;
+
+    while (1) {
+        choice = getMenuChoice("Manage Tasks", options, 4);
+
+        if (choice == -1 || choice == 3) {
+            break;
+        }
+
+        switch (choice) {
+        case 0:
+            displayTaskList();
+            waitForKeyPress();
+            break;
+        case 1: {
+            int taskId;
+            printf("Enter task ID to edit: ");
+            if (scanf("%d", &taskId) == 1) {
+                editTask(taskId);
+            }
+            break;
+        }
+        case 2: {
+            int taskId;
+            printf("Enter task ID to delete: ");
+            if (scanf("%d", &taskId) == 1) {
+                deleteTask(taskId);
+            }
+            break;
+        }
+        default:
+            break;
+        }
+    }
+}
+
+/**
+ * @brief Create task node for Double Linked List
+ * @param taskId Task ID
+ * @param projectId Project ID
+ * @param title Task title
+ * @param desc Task description
+ * @param assignedTo Assigned user ID
+ * @param deadline Task deadline
+ * @param priority Task priority
+ * @return Pointer to new node
+ */
+TaskNode* createTaskNode(int taskId, int projectId, const char* title,
+    const char* desc, int assignedTo, time_t deadline,
+    TaskPriority priority) {
+    TaskNode* newNode = (TaskNode*)malloc(sizeof(TaskNode));
+    if (!newNode) {
+        return NULL;
+    }
+
+    newNode->data.taskId = taskId;
+    newNode->data.projectId = projectId;
+    strncpy(newNode->data.title, title, MAX_NAME_LENGTH - 1);
+    newNode->data.title[MAX_NAME_LENGTH - 1] = '\0';
+    strncpy(newNode->data.description, desc, MAX_DESC_LENGTH - 1);
+    newNode->data.description[MAX_DESC_LENGTH - 1] = '\0';
+    newNode->data.assignedToUserId = assignedTo;
+    newNode->data.deadline = deadline;
+    newNode->data.priority = priority;
+    newNode->data.status = TASK_PENDING;
+    newNode->data.dependencyCount = 0;
+    newNode->next = NULL;
+    newNode->prev = NULL;
+
+    return newNode;
+}
+
+/**
+ * @brief Display all tasks using Double Linked List
+ */
+void displayTaskList(void) {
+    displayHeader("Task List");
+    displayTaskListDLL(g_taskList);
+}
+
+/**
+ * @brief Edit task information
+ * @param taskId ID of task to edit
+ */
+void editTask(int taskId) {
+    TaskNode* taskNode = searchTask(g_taskList, taskId);
+    if (!taskNode) {
+        printf("Task not found!\n");
+        waitForKeyPress();
+        return;
+    }
+
+    displayHeader("Edit Task");
+    printf("Current Title: %s\n", taskNode->data.title);
+    printf("Enter new title (or press Enter to keep): ");
+    (void)getchar();
+    char buffer[MAX_NAME_LENGTH];
+    if (fgets(buffer, MAX_NAME_LENGTH, stdin) == NULL) {
+        return;
+    }
+    if (buffer[0] != '\n') {
+        buffer[strcspn(buffer, "\n")] = 0;
+        strncpy(taskNode->data.title, buffer, MAX_NAME_LENGTH - 1);
+        taskNode->data.title[MAX_NAME_LENGTH - 1] = '\0';
+    }
+
+    printf("Task updated successfully!\n");
+    waitForKeyPress();
+}
+
+/**
+ * @brief Delete a task
+ * @param taskId ID of task to delete
+ */
+void deleteTask(int taskId) {
+    TaskNode* taskNode = searchTask(g_taskList, taskId);
+    if (taskNode) {
+        /* Remove from Sparse Matrix */
+        deleteSparseMatrixNode(&g_projectTaskMatrix, taskNode->data.projectId, taskId);
+        /* Remove from Double Linked List */
+        deleteTaskNodeDLL(&g_taskList, taskId);
+        printf("Task deleted successfully!\n");
+    }
+    else {
+        printf("Task not found!\n");
+    }
+    waitForKeyPress();
+}
+
+/**
+ * @brief Save tasks to binary file
+ * @param filename Binary file name
+ * @return 1 on success, 0 on failure
+ */
+int saveTasksToFile(const char* filename) {
+    FILE* file = fopen(filename, "wb");
+    if (!file) {
+        return 0;
+    }
+
+    /* Count tasks */
+    int count = 0;
+    TaskNode* current = g_taskList;
+    while (current) {
+        count++;
+        current = current->next;
+    }
+
+    /* Write count */
+    fwrite(&count, sizeof(int), 1, file);
+
+    /* Write tasks */
+    current = g_taskList;
+    while (current) {
+        fwrite(&current->data, sizeof(Task), 1, file);
+        current = current->next;
+    }
+
+    fclose(file);
+    return 1;
+}
+
+/**
+ * @brief Load tasks from binary file
+ * Rebuilds Double Linked List and Sparse Matrix
+ * @param filename Binary file name
+ * @return 1 on success, 0 on failure
+ */
+int loadTasksFromFile(const char* filename) {
+    FILE* file = fopen(filename, "rb");
+    if (!file) {
+        return 0;
+    }
+
+    int count;
+    if (fread(&count, sizeof(int), 1, file) != 1) {
+        fclose(file);
+        return 0;
+    }
+
+    /* Safety check: prevent infinite loops from corrupted files */
+    if (count < 0 || count > MAX_TASKS) {
+        fclose(file);
+        return 0;
+    }
+
+    Task task;
+    for (int i = 0; i < count; i++) {
+        if (fread(&task, sizeof(Task), 1, file) == 1) {
+            insertTaskAtEnd(&g_taskList, task);
+            /* Rebuild Sparse Matrix */
+            insertSparseMatrix(&g_projectTaskMatrix, task.projectId, task.taskId, 1);
+        }
+    }
+
+    fclose(file);
+    return 1;
+}
+
+/* ============================================================================
+ * DOUBLE LINKED LIST OPERATIONS - TASK MANAGEMENT
+ * ============================================================================ */
+
+ /**
+  * @brief Create a new task node for Double Linked List
+  * @param task Task data
+  * @return Pointer to new node
+  */
+TaskNode* createTaskNodeDLL(Task task) {
+    TaskNode* newNode = (TaskNode*)malloc(sizeof(TaskNode));
+    if (!newNode) {
+        return NULL;
+    }
+
+    newNode->data = task;
+    newNode->next = NULL;
+    newNode->prev = NULL;
+
+    return newNode;
+}
+
+/**
+ * @brief Insert task at the end of Double Linked List
+ * @param head Pointer to head pointer
+ * @param task Task data to insert
+ */
+void insertTaskAtEnd(TaskNode** head, Task task) {
+    TaskNode* newNode = createTaskNodeDLL(task);
+    if (!newNode) {
+        return;
+    }
+
+    if (*head == NULL) {
+        *head = newNode;
+        return;
+    }
+
+    TaskNode* current = *head;
+    while (current->next != NULL) {
+        current = current->next;
+    }
+
+    current->next = newNode;
+    newNode->prev = current;
+}
+
+/**
+ * @brief Delete task node from Double Linked List
+ * @param head Pointer to head pointer
+ * @param taskId ID of task to delete
+ */
+void deleteTaskNodeDLL(TaskNode** head, int taskId) {
+    if (*head == NULL) {
+        return;
+    }
+
+    TaskNode* current = *head;
+
+    /* Find the node */
+    while (current != NULL && current->data.taskId != taskId) {
+        current = current->next;
+    }
+
+    if (current == NULL) {
+        return;
+    }
+
+    /* Update links */
+    if (current->prev != NULL) {
+        current->prev->next = current->next;
+    }
+    else {
+        *head = current->next;
+    }
+
+    if (current->next != NULL) {
+        current->next->prev = current->prev;
+    }
+
+    free(current);
+}
+
+/**
+ * @brief Search for task in Double Linked List
+ * @param head Head of the list
+ * @param taskId Task ID to search
+ * @return Pointer to node if found, NULL otherwise
+ */
+TaskNode* searchTask(TaskNode* head, int taskId) {
+    TaskNode* current = head;
+    while (current != NULL) {
+        if (current->data.taskId == taskId) {
+            return current;
+        }
+        current = current->next;
+    }
+    return NULL;
+}
+
+/**
+ * @brief Display all tasks in Double Linked List
+ * @param head Head of the list
+ */
+void displayTaskListDLL(TaskNode* head) {
+    TaskNode* current = head;
+    int index = 1;
+
+    printf("\n=== Task List ===\n");
+    while (current != NULL) {
+        char deadlineStr[50];
+        formatDate(current->data.deadline, deadlineStr, sizeof(deadlineStr));
+        const char* statusStr[] = { "Pending", "In Progress", "Completed", "Cancelled" };
+        const char* priorityStr[] = { "Low", "Medium", "High", "Urgent" };
+
+        printf("%d. ID: %d, Title: %s\n", index++, current->data.taskId, current->data.title);
+        printf("   Project ID: %d, Assigned to: %d\n", current->data.projectId, current->data.assignedToUserId);
+        printf("   Deadline: %s, Status: %s, Priority: %s\n\n",
+            deadlineStr, statusStr[current->data.status], priorityStr[current->data.priority]);
+        current = current->next;
+    }
+}
+
+/**
+ * @brief Free all nodes in task Double Linked List
+ * @param head Head of the list
+ */
+void freeTaskList(TaskNode* head) {
+    TaskNode* current = head;
+    while (current != NULL) {
+        TaskNode* temp = current;
+        current = current->next;
+        free(temp);
+    }
+}
