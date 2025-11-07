@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="struct_graph_node" kind="struct" language="C++" prot="public">
+    <compoundname>GraphNode</compoundname>
+    <includes refid="pmanagement_8h" local="no">pmanagement.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_graph_node_1af7d306db909e33d9173629d0f77eaf20" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int GraphNode::projectId</definition>
+        <argsstring></argsstring>
+        <name>projectId</name>
+        <qualifiedname>GraphNode::projectId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>ID of the project represented by this node </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="329" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="329" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_graph_node_1aac3f1fea17ea1c4d754b926c3c1096ce" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="struct_graph_node" kindref="compound">GraphNode</ref> **</type>
+        <definition>struct GraphNode** GraphNode::neighbors</definition>
+        <argsstring></argsstring>
+        <name>neighbors</name>
+        <qualifiedname>GraphNode::neighbors</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Array of pointers to neighbor nodes </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="330" column="21" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="330" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_graph_node_1a165686a3090daabdb9829ca45d210d02" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int GraphNode::neighborCount</definition>
+        <argsstring></argsstring>
+        <name>neighborCount</name>
+        <qualifiedname>GraphNode::neighborCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Current number of neighbors </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="331" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="331" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_graph_node_1a3f9e9252857804a571f1c3ce89ade879" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int GraphNode::capacity</definition>
+        <argsstring></argsstring>
+        <name>capacity</name>
+        <qualifiedname>GraphNode::capacity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Maximum capacity for neighbors array </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="332" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="332" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_graph_node_1abaf7a97888c3f0e5edb877e03e73edcb" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int GraphNode::visited</definition>
+        <argsstring></argsstring>
+        <name>visited</name>
+        <qualifiedname>GraphNode::visited</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Flag used for BFS/DFS traversal </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="333" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="333" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="struct_graph" kindref="compound">Graph</ref> node for BFS/DFS (project dependencies) </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This structure represents a node in the graph used for analyzing project dependencies using BFS and DFS algorithms. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>GraphNode</label>
+        <link refid="struct_graph_node"/>
+        <childnode refid="1" relation="usage">
+          <edgelabel>+neighbors</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="src/pmanagement/header/pmanagement.h" line="328" column="1" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="328" bodyend="334"/>
+    <listofallmembers>
+      <member refid="struct_graph_node_1a3f9e9252857804a571f1c3ce89ade879" prot="public" virt="non-virtual"><scope>GraphNode</scope><name>capacity</name></member>
+      <member refid="struct_graph_node_1a165686a3090daabdb9829ca45d210d02" prot="public" virt="non-virtual"><scope>GraphNode</scope><name>neighborCount</name></member>
+      <member refid="struct_graph_node_1aac3f1fea17ea1c4d754b926c3c1096ce" prot="public" virt="non-virtual"><scope>GraphNode</scope><name>neighbors</name></member>
+      <member refid="struct_graph_node_1af7d306db909e33d9173629d0f77eaf20" prot="public" virt="non-virtual"><scope>GraphNode</scope><name>projectId</name></member>
+      <member refid="struct_graph_node_1abaf7a97888c3f0e5edb877e03e73edcb" prot="public" virt="non-virtual"><scope>GraphNode</scope><name>visited</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

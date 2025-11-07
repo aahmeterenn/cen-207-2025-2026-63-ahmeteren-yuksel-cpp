@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="struct_heap" kind="struct" language="C++" prot="public">
+    <compoundname>Heap</compoundname>
+    <includes refid="pmanagement_8h" local="no">pmanagement.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_heap_1af6f1b920d9e22bd0c93c1f03db8b9d96" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_heap_node" kindref="compound">HeapNode</ref> *</type>
+        <definition>HeapNode* Heap::array</definition>
+        <argsstring></argsstring>
+        <name>array</name>
+        <qualifiedname>Heap::array</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Dynamic array storing heap nodes </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="316" column="14" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="316" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_heap_1ac291cf589f86e95198621d33e21a05a6" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Heap::size</definition>
+        <argsstring></argsstring>
+        <name>size</name>
+        <qualifiedname>Heap::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Current number of elements in the heap </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="317" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="317" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_heap_1a96f55831332665f95d0231ee59311246" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Heap::capacity</definition>
+        <argsstring></argsstring>
+        <name>capacity</name>
+        <qualifiedname>Heap::capacity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Maximum capacity of the heap </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="318" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="318" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Min <ref refid="struct_heap" kindref="compound">Heap</ref> structure for priority task management. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This structure implements a min-heap data structure for efficiently managing tasks based on priority and deadline. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>Heap</label>
+        <link refid="struct_heap"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+array</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HeapNode</label>
+        <link refid="struct_heap_node"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/pmanagement/header/pmanagement.h" line="315" column="1" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="315" bodyend="319"/>
+    <listofallmembers>
+      <member refid="struct_heap_1af6f1b920d9e22bd0c93c1f03db8b9d96" prot="public" virt="non-virtual"><scope>Heap</scope><name>array</name></member>
+      <member refid="struct_heap_1a96f55831332665f95d0231ee59311246" prot="public" virt="non-virtual"><scope>Heap</scope><name>capacity</name></member>
+      <member refid="struct_heap_1ac291cf589f86e95198621d33e21a05a6" prot="public" virt="non-virtual"><scope>Heap</scope><name>size</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

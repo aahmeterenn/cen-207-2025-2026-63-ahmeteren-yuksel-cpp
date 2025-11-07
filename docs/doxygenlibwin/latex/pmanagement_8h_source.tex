@@ -1,0 +1,483 @@
+\doxysection{pmanagement.\+h}
+\hypertarget{pmanagement_8h_source}{}\label{pmanagement_8h_source}\index{src/pmanagement/header/pmanagement.h@{src/pmanagement/header/pmanagement.h}}
+\mbox{\hyperlink{pmanagement_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ PMANAGEMENT\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ PMANAGEMENT\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <stdlib.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <time.h>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \ \textcolor{comment}{/*\ Constants\ */}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ MAX\_NAME\_LENGTH\ 100}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#define\ MAX\_DESC\_LENGTH\ 500}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#define\ MAX\_USERNAME\_LENGTH\ 50}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ MAX\_PASSWORD\_LENGTH\ 50}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ MAX\_TASKS\ 1000}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#define\ MAX\_PROJECTS\ 100}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#define\ MAX\_USERS\ 100}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#define\ HASH\_TABLE\_SIZE\ 101}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#define\ UNDO\_STACK\_SIZE\ 50}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ QUEUE\_SIZE\ 100}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Menu\ Navigation\ Keys\ */}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ KEY\_UP\ 72}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#define\ KEY\_DOWN\ 80}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#define\ KEY\_ENTER\ 13}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#define\ KEY\_TAB\ 9}}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#define\ KEY\_ESC\ 27}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ File\ Names\ */}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#define\ USERS\_FILE\ "{}users.bin"{}}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#define\ PROJECTS\_FILE\ "{}projects.bin"{}}}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#define\ TASKS\_FILE\ "{}tasks.bin"{}}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#define\ PROGRESS\_FILE\ "{}progress.bin"{}}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#define\ REPORTS\_FILE\ "{}reports.bin"{}}}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00122\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00123\ \ \ \ \ \mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8a7c169d810155c026d36e14dbace569f8}{TASK\_PENDING}}\ =\ 0,\ \ \ \ \ \ }
+\DoxyCodeLine{00124\ \ \ \ \ \mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8a0396713dcdf9457d576657ffb77f55bf}{TASK\_IN\_PROGRESS}}\ =\ 1,\ \ }
+\DoxyCodeLine{00125\ \ \ \ \ \mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8a35400aa771594e7056ef4451e52368e1}{TASK\_COMPLETED}}\ =\ 2,\ \ \ \ }
+\DoxyCodeLine{00126\ \ \ \ \ \mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8ac8b8f4a6773bf383d9cc26f32d9302c4}{TASK\_CANCELLED}}\ =\ 3\ \ \ \ \ }
+\DoxyCodeLine{00127\ \}\ \mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8}{TaskStatus}};\ }
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00136\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00137\ \ \ \ \ \mbox{\hyperlink{pmanagement_8h_aee057e5f06a7b2533e6f58bde34d15faa5913277aad4eef42899d7499d1727db2}{PRIORITY\_LOW}}\ =\ 0,\ \ \ \ \ \ }
+\DoxyCodeLine{00138\ \ \ \ \ \mbox{\hyperlink{pmanagement_8h_aee057e5f06a7b2533e6f58bde34d15faa2c85796dbdff33649585a9949a7cb2fb}{PRIORITY\_MEDIUM}}\ =\ 1,\ \ \ }
+\DoxyCodeLine{00139\ \ \ \ \ \mbox{\hyperlink{pmanagement_8h_aee057e5f06a7b2533e6f58bde34d15faa6aa77e6df212887ca4b5b0fb9567ba80}{PRIORITY\_HIGH}}\ =\ 2,\ \ \ \ \ }
+\DoxyCodeLine{00140\ \ \ \ \ \mbox{\hyperlink{pmanagement_8h_aee057e5f06a7b2533e6f58bde34d15faa2781527a1feff7a21c791ffaf036c4f1}{PRIORITY\_URGENT}}\ =\ 3\ \ \ \ }
+\DoxyCodeLine{00141\ \}\ \mbox{\hyperlink{pmanagement_8h_aee057e5f06a7b2533e6f58bde34d15fa}{TaskPriority}};\ }
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00151\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_user}{User}}\ \{}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_user_a5986b220d29c26d9f8bcd8a31b404a76}{userId}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{struct_user_a3b7328baf0559600f463770a531d87ac}{username}}[\mbox{\hyperlink{pmanagement_8h_ac32ea00c03c9a9afd1ffc9e1627a8506}{MAX\_USERNAME\_LENGTH}}];\ \ \ \ \ \ }
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{struct_user_ab5be5b926bfd6a2bb4fc67d2387f6762}{password}}[\mbox{\hyperlink{pmanagement_8h_a7f264fafe78080f8ea68715854b9bc24}{MAX\_PASSWORD\_LENGTH}}];\ \ \ \ \ \ }
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{struct_user_ab991e7fe2b0925ea61a6b36ac062e5ac}{fullName}}[\mbox{\hyperlink{pmanagement_8h_a0c397a708cec89c74029582574516b30}{MAX\_NAME\_LENGTH}}];\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_user_a2ec7c3e3fddee7bd3d9ef64f7df3c808}{role}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_user}{User}}*\ \mbox{\hyperlink{struct_user_ae83adce10c90cd821090c855f2c46369}{next}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_user}{User}}*\ \mbox{\hyperlink{struct_user_ac2282ecce100c14a9e68d232e1a8ad17}{prev}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00159\ \}\ \mbox{\hyperlink{struct_user}{User}};\ }
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00169\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_user_node}{UserNode}}\ \{}
+\DoxyCodeLine{00170\ \ \ \ \ \mbox{\hyperlink{struct_user}{User}}\ \mbox{\hyperlink{struct_user_node_ad846cc8d1c9a084f7754d79db93be2ef}{data}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_user_node}{UserNode}}*\ \mbox{\hyperlink{struct_user_node_a3f6140449aab78d7d05a5b6080d41fc5}{next}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_user_node}{UserNode}}*\ \mbox{\hyperlink{struct_user_node_af629a747c3067f2501c2c48cc310fbd8}{prev}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00173\ \}\ \mbox{\hyperlink{struct_user_node}{UserNode}};\ }
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00183\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_project_node}{ProjectNode}}\ \{}
+\DoxyCodeLine{00184\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_project_node_a30080dda428b0d658cead0860fac6132}{projectId}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00185\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{struct_project_node_ada1c127550ff3ab628b73a91e01cf95f}{name}}[\mbox{\hyperlink{pmanagement_8h_a0c397a708cec89c74029582574516b30}{MAX\_NAME\_LENGTH}}];\ \ \ \ \ \ }
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{struct_project_node_a120f5ea82fe69c0f01389e98fdd97f4e}{description}}[\mbox{\hyperlink{pmanagement_8h_a2711b29ff61757961638bc0c721e2bc0}{MAX\_DESC\_LENGTH}}];\ }
+\DoxyCodeLine{00187\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{struct_project_node_a7fc376d5a350ae9dfd61808c4eb08bad}{objectives}}[\mbox{\hyperlink{pmanagement_8h_a2711b29ff61757961638bc0c721e2bc0}{MAX\_DESC\_LENGTH}}];\ }
+\DoxyCodeLine{00188\ \ \ \ \ time\_t\ \mbox{\hyperlink{struct_project_node_ab06f9868de2c5fbb0d03a819616eab45}{startDate}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00189\ \ \ \ \ time\_t\ \mbox{\hyperlink{struct_project_node_a7df9dfdb8deea5d487e9e49862c699f8}{endDate}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00190\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_project_node_a07baa39ee1b4faf8d57d150825152f1e}{status}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00191\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_project_node}{ProjectNode}}*\ \mbox{\hyperlink{struct_project_node_a2807d8a60ed478d96b5886ba5611e2ed}{link}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00192\ \}\ \mbox{\hyperlink{struct_project_node}{ProjectNode}};\ }
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00201\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_task}{Task}}\ \{}
+\DoxyCodeLine{00202\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_task_a87d5de620e54ab4882ca230b35ac377e}{taskId}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00203\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_task_a6e208ebdbbb3564e754be44f37c880bb}{projectId}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00204\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{struct_task_ae1aae42a9095f3a1d7c8656f6b0f616c}{title}}[\mbox{\hyperlink{pmanagement_8h_a0c397a708cec89c74029582574516b30}{MAX\_NAME\_LENGTH}}];\ \ \ \ \ \ }
+\DoxyCodeLine{00205\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{struct_task_a7ca984a7a87f6ef39bc774bcac3e3213}{description}}[\mbox{\hyperlink{pmanagement_8h_a2711b29ff61757961638bc0c721e2bc0}{MAX\_DESC\_LENGTH}}];\ }
+\DoxyCodeLine{00206\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_task_a2623914eaac43da4043df33c8cd3dd12}{assignedToUserId}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00207\ \ \ \ \ time\_t\ \mbox{\hyperlink{struct_task_a7a6e37cb79711a12b76129de2cc96169}{deadline}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00208\ \ \ \ \ \mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8}{TaskStatus}}\ \mbox{\hyperlink{struct_task_aa54d3376b4b07ca6c9f80537c40ba5e7}{status}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00209\ \ \ \ \ \mbox{\hyperlink{pmanagement_8h_aee057e5f06a7b2533e6f58bde34d15fa}{TaskPriority}}\ \mbox{\hyperlink{struct_task_a70ffc0881d4de89601c893c2048493b5}{priority}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_task_aec3dae2f62473ca5feacc282a3ed6d82}{dependencies}}[10];\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00211\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_task_a3f495da129a541e77a0900ec07361e54}{dependencyCount}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00212\ \}\ \mbox{\hyperlink{struct_task}{Task}};\ }
+\DoxyCodeLine{00213\ }
+\DoxyCodeLine{00222\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_task_node}{TaskNode}}\ \{}
+\DoxyCodeLine{00223\ \ \ \ \ \mbox{\hyperlink{struct_task}{Task}}\ \mbox{\hyperlink{struct_task_node_abe593e0e9e6b5a738cf3a3d814e43c64}{data}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00224\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_task_node}{TaskNode}}*\ \mbox{\hyperlink{struct_task_node_a82d9e1a8fde4808faeffe0cf262f3bc5}{next}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00225\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_task_node}{TaskNode}}*\ \mbox{\hyperlink{struct_task_node_a55597c09a250c27e1550461e3175ef50}{prev}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00226\ \}\ \mbox{\hyperlink{struct_task_node}{TaskNode}};\ }
+\DoxyCodeLine{00227\ }
+\DoxyCodeLine{00236\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_sparse_matrix_node}{SparseMatrixNode}}\ \{}
+\DoxyCodeLine{00237\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_sparse_matrix_node_a8ce2dd51e0bbd9c85a7321a8f27cd41a}{row}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00238\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_sparse_matrix_node_aa07ce50534b765e8bbba0ea5063acb67}{col}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00239\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_sparse_matrix_node_a641c08437403335c5a32408ef2c7099e}{value}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00240\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_sparse_matrix_node}{SparseMatrixNode}}*\ \mbox{\hyperlink{struct_sparse_matrix_node_a02643a9df51e133bbb4f8ddcc02fd04a}{next}};\ }
+\DoxyCodeLine{00241\ \}\ \mbox{\hyperlink{struct_sparse_matrix_node}{SparseMatrixNode}};\ }
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00250\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_undo_stack_node}{UndoStackNode}}\ \{}
+\DoxyCodeLine{00251\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{struct_undo_stack_node_a510e33e180ca9d12ca3d3f97dd5c75fa}{action}}[50];\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00252\ \ \ \ \ \textcolor{keywordtype}{void}*\ \mbox{\hyperlink{struct_undo_stack_node_aae314e1ad2cccf18adc38ab5d3f7824b}{data}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00253\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{struct_undo_stack_node_a2dad53b89720f8fc066e02502f027317}{dataSize}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00254\ \}\ \mbox{\hyperlink{struct_undo_stack_node}{UndoStackNode}};\ }
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00263\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_stack}{Stack}}\ \{}
+\DoxyCodeLine{00264\ \ \ \ \ \mbox{\hyperlink{struct_undo_stack_node}{UndoStackNode}}\ \mbox{\hyperlink{struct_stack_ad1c6fe78e44468a76aac873200fc9772}{items}}[\mbox{\hyperlink{pmanagement_8h_af94d2c1547a19bc8afb8f08e48847d1c}{UNDO\_STACK\_SIZE}}];\ }
+\DoxyCodeLine{00265\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_stack_ad62fb36816185f3eef3a6f735a61f54a}{top}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00266\ \}\ \mbox{\hyperlink{struct_stack}{Stack}};\ }
+\DoxyCodeLine{00267\ }
+\DoxyCodeLine{00275\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_queue_node}{QueueNode}}\ \{}
+\DoxyCodeLine{00276\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_queue_node_a6cd724ac25fec2fe1a1576415c313ba2}{taskId}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00277\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_queue_node_a104563717754d961d44be1bc86e4f8d0}{priority}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00278\ \ \ \ \ time\_t\ \mbox{\hyperlink{struct_queue_node_a28a51858452c2b348786c939a8635f5d}{scheduledTime}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00279\ \}\ \mbox{\hyperlink{struct_queue_node}{QueueNode}};\ }
+\DoxyCodeLine{00280\ }
+\DoxyCodeLine{00288\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_queue}{Queue}}\ \{}
+\DoxyCodeLine{00289\ \ \ \ \ \mbox{\hyperlink{struct_queue_node}{QueueNode}}\ \mbox{\hyperlink{struct_queue_a9c293aec02d881cf411705731930bc95}{items}}[\mbox{\hyperlink{pmanagement_8h_a142810068f1b99cd93d3fc9f0e160e02}{QUEUE\_SIZE}}];\ \ }
+\DoxyCodeLine{00290\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_queue_aa14801d5c5fea47f3d08483d103e0b57}{front}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00291\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_queue_a8303807ce298d63d958f7e5765034d70}{rear}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00292\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_queue_ac7d9701d244e3ba255ef8556e0562dc6}{size}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00293\ \}\ \mbox{\hyperlink{struct_queue}{Queue}};\ }
+\DoxyCodeLine{00294\ }
+\DoxyCodeLine{00302\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_heap_node}{HeapNode}}\ \{}
+\DoxyCodeLine{00303\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_heap_node_a3cbbc9309c5e3787741e68ac0503297c}{taskId}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00304\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_heap_node_abdbce6d9a72c5c23cdb2d1b942e18908}{priority}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00305\ \ \ \ \ time\_t\ \mbox{\hyperlink{struct_heap_node_a1ad87e376669ffdf7d78f499797a99ec}{deadline}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00306\ \}\ \mbox{\hyperlink{struct_heap_node}{HeapNode}};\ }
+\DoxyCodeLine{00307\ }
+\DoxyCodeLine{00315\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_heap}{Heap}}\ \{}
+\DoxyCodeLine{00316\ \ \ \ \ \mbox{\hyperlink{struct_heap_node}{HeapNode}}*\ \mbox{\hyperlink{struct_heap_af6f1b920d9e22bd0c93c1f03db8b9d96}{array}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00317\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_heap_ac291cf589f86e95198621d33e21a05a6}{size}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00318\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_heap_a96f55831332665f95d0231ee59311246}{capacity}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00319\ \}\ \mbox{\hyperlink{struct_heap}{Heap}};\ }
+\DoxyCodeLine{00320\ }
+\DoxyCodeLine{00328\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_graph_node}{GraphNode}}\ \{}
+\DoxyCodeLine{00329\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_graph_node_af7d306db909e33d9173629d0f77eaf20}{projectId}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00330\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_graph_node}{GraphNode}}**\ \mbox{\hyperlink{struct_graph_node_aac3f1fea17ea1c4d754b926c3c1096ce}{neighbors}};\ \ \ \ \ }
+\DoxyCodeLine{00331\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_graph_node_a165686a3090daabdb9829ca45d210d02}{neighborCount}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00332\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_graph_node_a3f9e9252857804a571f1c3ce89ade879}{capacity}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00333\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_graph_node_abaf7a97888c3f0e5edb877e03e73edcb}{visited}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00334\ \}\ \mbox{\hyperlink{struct_graph_node}{GraphNode}};\ }
+\DoxyCodeLine{00335\ }
+\DoxyCodeLine{00343\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_graph}{Graph}}\ \{}
+\DoxyCodeLine{00344\ \ \ \ \ \mbox{\hyperlink{struct_graph_node}{GraphNode}}**\ \mbox{\hyperlink{struct_graph_ac489bc7b229cf850cc7b62f1aeb9a77e}{nodes}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00345\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_graph_abd1614b0874e2b8133627a489f4621f0}{nodeCount}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00346\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_graph_a100df09c24a7ef55aa3281fdd1d19ae3}{capacity}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00347\ \}\ \mbox{\hyperlink{struct_graph}{Graph}};\ }
+\DoxyCodeLine{00348\ }
+\DoxyCodeLine{00356\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_hash_entry}{HashEntry}}\ \{}
+\DoxyCodeLine{00357\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{struct_hash_entry_aeaa438fbf9f5e5d5ba6445a59dba1466}{username}}[\mbox{\hyperlink{pmanagement_8h_ac32ea00c03c9a9afd1ffc9e1627a8506}{MAX\_USERNAME\_LENGTH}}];\ }
+\DoxyCodeLine{00358\ \ \ \ \ \mbox{\hyperlink{struct_user}{User}}*\ \mbox{\hyperlink{struct_hash_entry_a545897fe1ec9fbb037e7436150841b6d}{user}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00359\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_hash_entry}{HashEntry}}*\ \mbox{\hyperlink{struct_hash_entry_aebaa91e676cc52b668a64f6799a1260b}{next}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00360\ \}\ \mbox{\hyperlink{struct_hash_entry}{HashEntry}};\ }
+\DoxyCodeLine{00361\ }
+\DoxyCodeLine{00369\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_hash_table}{HashTable}}\ \{}
+\DoxyCodeLine{00370\ \ \ \ \ \mbox{\hyperlink{struct_hash_entry}{HashEntry}}*\ \mbox{\hyperlink{struct_hash_table_a52aea0bf790bca93da4c097a03988b43}{buckets}}[\mbox{\hyperlink{pmanagement_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}}];\ }
+\DoxyCodeLine{00371\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_hash_table_a1136fdb10c41f4d0515d447e20d795e7}{count}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00372\ \}\ \mbox{\hyperlink{struct_hash_table}{HashTable}};\ }
+\DoxyCodeLine{00373\ }
+\DoxyCodeLine{00381\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_progress_record}{ProgressRecord}}\ \{}
+\DoxyCodeLine{00382\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_progress_record_afcd92dac6ee9635ff8b7075c46ad0dc7}{taskId}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00383\ \ \ \ \ time\_t\ \mbox{\hyperlink{struct_progress_record_a2bb607e6d6998201b2d0a02dc06fc387}{timestamp}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00384\ \ \ \ \ \mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8}{TaskStatus}}\ \mbox{\hyperlink{struct_progress_record_a5cba634720b1a0054ae8235544e5510b}{oldStatus}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00385\ \ \ \ \ \mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8}{TaskStatus}}\ \mbox{\hyperlink{struct_progress_record_a687a98d1dc1ddcf1a76a61cb01052917}{newStatus}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00386\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_progress_record_a6e6916d4f2fcaf3e5dbdaec777629d30}{userId}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00387\ \}\ \mbox{\hyperlink{struct_progress_record}{ProgressRecord}};\ }
+\DoxyCodeLine{00388\ }
+\DoxyCodeLine{00396\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_report}{Report}}\ \{}
+\DoxyCodeLine{00397\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_report_a3d74cdac5db4c12a6ef1529faba621a2}{reportId}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00398\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_report_af94d519d81e6dab251d583b5ce45ce13}{projectId}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00399\ \ \ \ \ time\_t\ \mbox{\hyperlink{struct_report_a3f395bf08eabf93022f7ed84fc958588}{generatedDate}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00400\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_report_a11be81f4bbcbf760c9d9616689cfb576}{completedTasks}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00401\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_report_a5ae54ff4aad9fb1748b5d534a51b5b4a}{pendingTasks}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00402\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_report_a8e947c35915fb711ef3af5c642235e05}{inProgressTasks}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00403\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{struct_report_aaa7b3ecd05cd77d68a3355d7029e598e}{completionPercentage}};\ }
+\DoxyCodeLine{00404\ \}\ \mbox{\hyperlink{struct_report}{Report}};\ }
+\DoxyCodeLine{00405\ }
+\DoxyCodeLine{00406\ \textcolor{comment}{/*\ Menu\ Functions\ */}}
+\DoxyCodeLine{00407\ }
+\DoxyCodeLine{00411\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a29c2128f12316ca1ce77fd1d686f6ec7}{mainMenu}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00412\ }
+\DoxyCodeLine{00416\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a1f808a996b0d8c98d817e1202f302e69}{initGlobalStructures}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00417\ }
+\DoxyCodeLine{00421\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_ac40297b19c8286b6243ccd2514bbc785}{userAuthenticationMenu}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00422\ }
+\DoxyCodeLine{00426\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_aade2e4ba43c9ed7fed620b5383154b5c}{projectSetupMenu}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00427\ }
+\DoxyCodeLine{00431\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a69499ea9943aa6f1e14e776beb9ac859}{taskAssignmentMenu}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00432\ }
+\DoxyCodeLine{00436\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a6caf3bacf07d7ffcaf25664d951253c6}{progressTrackingMenu}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00437\ }
+\DoxyCodeLine{00441\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a146c6817ef52fb1eb56b392e04a97fa0}{reportingMenu}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00442\ }
+\DoxyCodeLine{00443\ \textcolor{comment}{/*\ User\ Authentication\ Functions\ */}}
+\DoxyCodeLine{00444\ }
+\DoxyCodeLine{00452\ \mbox{\hyperlink{struct_user}{User}}*\ \mbox{\hyperlink{pmanagement_8h_aaee01ca4f6aab03e797278607ad3abce}{loginUserLogic}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ username,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ password);}
+\DoxyCodeLine{00453\ }
+\DoxyCodeLine{00463\ \mbox{\hyperlink{struct_user}{User}}*\ \mbox{\hyperlink{pmanagement_8h_a0f374584f2d02092910065758ed0f6be}{registerUserLogic}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ fullName,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ username,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ password,\ \textcolor{keywordtype}{int}\ role);}
+\DoxyCodeLine{00464\ }
+\DoxyCodeLine{00469\ \mbox{\hyperlink{struct_user}{User}}*\ \mbox{\hyperlink{pmanagement_8h_a4409fc095d2adf31e28333942bd0f374}{loginUser}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00470\ }
+\DoxyCodeLine{00475\ \mbox{\hyperlink{struct_user}{User}}*\ \mbox{\hyperlink{pmanagement_8h_a10ba8c3d8dd3f0af8cd5ff09b05b1b2d}{registerUser}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00476\ }
+\DoxyCodeLine{00480\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_ad0accf63b7d61d5c37e51eab21c65b3a}{guestMode}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00481\ }
+\DoxyCodeLine{00488\ \mbox{\hyperlink{struct_user}{User}}*\ \mbox{\hyperlink{pmanagement_8h_a8970e87a88fcea43b4e43d670b0a5bec}{authenticateUser}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ username,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ password);}
+\DoxyCodeLine{00489\ }
+\DoxyCodeLine{00495\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a987ee74e07c86cd5add2e090df6f5899}{saveUsersToFile}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename);}
+\DoxyCodeLine{00496\ }
+\DoxyCodeLine{00502\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_afadd7be68cf7f08f9189f81e719560a9}{loadUsersFromFile}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename);}
+\DoxyCodeLine{00503\ }
+\DoxyCodeLine{00504\ \textcolor{comment}{/*\ Project\ Setup\ Functions\ */}}
+\DoxyCodeLine{00505\ }
+\DoxyCodeLine{00509\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_ab7f823c6eb4358dc5e5d45ee097397d2}{createProject}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00510\ }
+\DoxyCodeLine{00514\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_aa2a96cac96776023076209d13fad8a85}{manageProjects}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00515\ }
+\DoxyCodeLine{00526\ \mbox{\hyperlink{struct_project_node}{ProjectNode}}*\ \mbox{\hyperlink{pmanagement_8h_a33cef60578b839f57eddb83caca2fa24}{createProjectNode}}(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ name,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ desc,}
+\DoxyCodeLine{00527\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ objectives,\ time\_t\ start,\ time\_t\ end);}
+\DoxyCodeLine{00528\ }
+\DoxyCodeLine{00532\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a480042cbe675907d017e4d88a5c695f6}{displayProjectList}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00533\ }
+\DoxyCodeLine{00538\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a81eb673904d48ee700d492c050dd456e}{editProject}}(\textcolor{keywordtype}{int}\ projectId);}
+\DoxyCodeLine{00539\ }
+\DoxyCodeLine{00544\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_ac91ffa74397cd6cba39eaf9925abe33d}{deleteProject}}(\textcolor{keywordtype}{int}\ projectId);}
+\DoxyCodeLine{00545\ }
+\DoxyCodeLine{00551\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_af947f27e043267ffbf0fdb28b8f5a71b}{saveProjectsToFile}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename);}
+\DoxyCodeLine{00552\ }
+\DoxyCodeLine{00558\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_ac1d4629269db885ba37113d8f1cb7f8f}{loadProjectsFromFile}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename);}
+\DoxyCodeLine{00559\ }
+\DoxyCodeLine{00560\ \textcolor{comment}{/*\ Task\ Assignment\ Functions\ */}}
+\DoxyCodeLine{00561\ }
+\DoxyCodeLine{00565\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a4490635c71405c045064835c079a4e08}{assignTask}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00566\ }
+\DoxyCodeLine{00570\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a4c9cdd43f54dc7be909d375b75c2897b}{manageTasks}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00571\ }
+\DoxyCodeLine{00583\ \mbox{\hyperlink{struct_task_node}{TaskNode}}*\ \mbox{\hyperlink{pmanagement_8h_ae536c8d6dbdad377b4d439f68fcb3876}{createTaskNode}}(\textcolor{keywordtype}{int}\ taskId,\ \textcolor{keywordtype}{int}\ projectId,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ title,}
+\DoxyCodeLine{00584\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ desc,\ \textcolor{keywordtype}{int}\ assignedTo,\ time\_t\ deadline,}
+\DoxyCodeLine{00585\ \ \ \ \ \mbox{\hyperlink{pmanagement_8h_aee057e5f06a7b2533e6f58bde34d15fa}{TaskPriority}}\ priority);}
+\DoxyCodeLine{00586\ }
+\DoxyCodeLine{00590\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a57b027cf1f20e0c44313b5466ea5a0a7}{displayTaskList}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00591\ }
+\DoxyCodeLine{00596\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_aed75a08d9fc2b133f55291c3d774c298}{editTask}}(\textcolor{keywordtype}{int}\ taskId);}
+\DoxyCodeLine{00597\ }
+\DoxyCodeLine{00602\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_abf64425e272b767338058510b6f06452}{deleteTask}}(\textcolor{keywordtype}{int}\ taskId);}
+\DoxyCodeLine{00603\ }
+\DoxyCodeLine{00609\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a29b7f9e6fb6a9ad24e9b61fda570c090}{saveTasksToFile}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename);}
+\DoxyCodeLine{00610\ }
+\DoxyCodeLine{00616\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a3f67cd0b77df26df913e125d1ca72bee}{loadTasksFromFile}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename);}
+\DoxyCodeLine{00617\ }
+\DoxyCodeLine{00618\ \textcolor{comment}{/*\ Progress\ Tracking\ Functions\ */}}
+\DoxyCodeLine{00619\ }
+\DoxyCodeLine{00623\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a6c3b960884c73acb0d6d72974a849ad5}{updateTaskStatus}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00624\ }
+\DoxyCodeLine{00628\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a0dc2c650ff60e45b689dab291c2bf721}{viewProgressTimeline}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00629\ }
+\DoxyCodeLine{00637\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a2518121e61b15a21ffeab23888285462}{addProgressRecord}}(\textcolor{keywordtype}{int}\ taskId,\ \mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8}{TaskStatus}}\ oldStatus,\ \mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8}{TaskStatus}}\ newStatus,\ \textcolor{keywordtype}{int}\ userId);}
+\DoxyCodeLine{00638\ }
+\DoxyCodeLine{00644\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{pmanagement_8h_a3429bcc68f0f704e8242160c48c24da4}{calculateProjectProgress}}(\textcolor{keywordtype}{int}\ projectId);}
+\DoxyCodeLine{00645\ }
+\DoxyCodeLine{00651\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a6a7769caf6089e937c67ee89279eff03}{saveProgressToFile}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename);}
+\DoxyCodeLine{00652\ }
+\DoxyCodeLine{00658\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a6f2348af46a46ef3421d313a6e4ccf3d}{loadProgressFromFile}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename);}
+\DoxyCodeLine{00659\ }
+\DoxyCodeLine{00660\ \textcolor{comment}{/*\ Reporting\ Functions\ */}}
+\DoxyCodeLine{00661\ }
+\DoxyCodeLine{00665\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_ac9585b2df5f1a9e24ece32e94e12effb}{generateProjectReports}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00666\ }
+\DoxyCodeLine{00672\ \mbox{\hyperlink{struct_report}{Report}}*\ \mbox{\hyperlink{pmanagement_8h_a5ef0750a216e973ea50f2c11927e5c1c}{createReport}}(\textcolor{keywordtype}{int}\ projectId);}
+\DoxyCodeLine{00673\ }
+\DoxyCodeLine{00678\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_abcebe8df59a52558fcac8f091f31e373}{displayReport}}(\mbox{\hyperlink{struct_report}{Report}}*\ report);}
+\DoxyCodeLine{00679\ }
+\DoxyCodeLine{00685\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a1fcf0e481f27b8759a9b9494dd5653a0}{saveReportsToFile}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename);}
+\DoxyCodeLine{00686\ }
+\DoxyCodeLine{00692\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a497d44547d93793c27726c9c6e8a9e7f}{loadReportsFromFile}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename);}
+\DoxyCodeLine{00693\ }
+\DoxyCodeLine{00694\ \textcolor{comment}{/*\ Double\ Linked\ List\ Operations\ (User)\ */}}
+\DoxyCodeLine{00695\ }
+\DoxyCodeLine{00701\ \mbox{\hyperlink{struct_user_node}{UserNode}}*\ \mbox{\hyperlink{pmanagement_8h_aaf14d3f03ca53fc8810c4095de0434b0}{createUserNode}}(\mbox{\hyperlink{struct_user}{User}}\ user);}
+\DoxyCodeLine{00702\ }
+\DoxyCodeLine{00708\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_adc909e42aeddd2c73805481de900a254}{insertUserAtEnd}}(\mbox{\hyperlink{struct_user_node}{UserNode}}**\ head,\ \mbox{\hyperlink{struct_user}{User}}\ user);}
+\DoxyCodeLine{00709\ }
+\DoxyCodeLine{00715\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a04a9dc07585969a957839bec9512da77}{deleteUserNode}}(\mbox{\hyperlink{struct_user_node}{UserNode}}**\ head,\ \textcolor{keywordtype}{int}\ userId);}
+\DoxyCodeLine{00716\ }
+\DoxyCodeLine{00723\ \mbox{\hyperlink{struct_user_node}{UserNode}}*\ \mbox{\hyperlink{pmanagement_8h_ae6f931e1d40598b48d56f4e06330e290}{searchUser}}(\mbox{\hyperlink{struct_user_node}{UserNode}}*\ head,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ username);}
+\DoxyCodeLine{00724\ }
+\DoxyCodeLine{00729\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_aadc928bd23b3c3ff8ae6bcfc84346885}{displayUserList}}(\mbox{\hyperlink{struct_user_node}{UserNode}}*\ head);}
+\DoxyCodeLine{00730\ }
+\DoxyCodeLine{00735\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a638175fa6b13161f03c834afb8e3f32d}{freeUserList}}(\mbox{\hyperlink{struct_user_node}{UserNode}}*\ head);}
+\DoxyCodeLine{00736\ }
+\DoxyCodeLine{00737\ \textcolor{comment}{/*\ Double\ Linked\ List\ Operations\ (Task)\ */}}
+\DoxyCodeLine{00738\ }
+\DoxyCodeLine{00744\ \mbox{\hyperlink{struct_task_node}{TaskNode}}*\ \mbox{\hyperlink{pmanagement_8h_a355fa46eeabb10f182b7467b9b855500}{createTaskNodeDLL}}(\mbox{\hyperlink{struct_task}{Task}}\ task);}
+\DoxyCodeLine{00745\ }
+\DoxyCodeLine{00751\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_af44edf45f0f57a57b62e086e8d0d5f59}{insertTaskAtEnd}}(\mbox{\hyperlink{struct_task_node}{TaskNode}}**\ head,\ \mbox{\hyperlink{struct_task}{Task}}\ task);}
+\DoxyCodeLine{00752\ }
+\DoxyCodeLine{00758\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a4afaa9af63c5592fa0fcd3477862b817}{deleteTaskNodeDLL}}(\mbox{\hyperlink{struct_task_node}{TaskNode}}**\ head,\ \textcolor{keywordtype}{int}\ taskId);}
+\DoxyCodeLine{00759\ }
+\DoxyCodeLine{00766\ \mbox{\hyperlink{struct_task_node}{TaskNode}}*\ \mbox{\hyperlink{pmanagement_8h_a15b586006d1feb1d34b343c07f0a8dac}{searchTask}}(\mbox{\hyperlink{struct_task_node}{TaskNode}}*\ head,\ \textcolor{keywordtype}{int}\ taskId);}
+\DoxyCodeLine{00767\ }
+\DoxyCodeLine{00772\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_aa31c472702ab92910aaa6668db1008f7}{displayTaskListDLL}}(\mbox{\hyperlink{struct_task_node}{TaskNode}}*\ head);}
+\DoxyCodeLine{00773\ }
+\DoxyCodeLine{00778\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a576fb8b7d9cab10fc4edc42e4a7aabee}{freeTaskList}}(\mbox{\hyperlink{struct_task_node}{TaskNode}}*\ head);}
+\DoxyCodeLine{00779\ }
+\DoxyCodeLine{00780\ \textcolor{comment}{/*\ XOR\ Linked\ List\ Operations\ (Project)\ */}}
+\DoxyCodeLine{00781\ }
+\DoxyCodeLine{00788\ \mbox{\hyperlink{struct_project_node}{ProjectNode}}*\ \mbox{\hyperlink{pmanagement_8h_ad0338fd127b1a283b6bde0134a326ca8}{xorProjectNodes}}(\mbox{\hyperlink{struct_project_node}{ProjectNode}}*\ a,\ \mbox{\hyperlink{struct_project_node}{ProjectNode}}*\ b);}
+\DoxyCodeLine{00789\ }
+\DoxyCodeLine{00800\ \mbox{\hyperlink{struct_project_node}{ProjectNode}}*\ \mbox{\hyperlink{pmanagement_8h_a083bcd886beea5223b550b71b33a48a6}{createProjectNodeXOR}}(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ name,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ desc,}
+\DoxyCodeLine{00801\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ objectives,\ time\_t\ start,\ time\_t\ end);}
+\DoxyCodeLine{00802\ }
+\DoxyCodeLine{00814\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_ad530e79f3d01db73414f39635fdf2abd}{insertProjectAtEnd}}(\mbox{\hyperlink{struct_project_node}{ProjectNode}}**\ head,\ \mbox{\hyperlink{struct_project_node}{ProjectNode}}**\ tail,\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},}
+\DoxyCodeLine{00815\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ name,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ desc,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ objectives,}
+\DoxyCodeLine{00816\ \ \ \ \ time\_t\ start,\ time\_t\ end);}
+\DoxyCodeLine{00817\ }
+\DoxyCodeLine{00822\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_ab180d0fab902ce0068c1636012560644}{traverseProjects}}(\mbox{\hyperlink{struct_project_node}{ProjectNode}}*\ head);}
+\DoxyCodeLine{00823\ }
+\DoxyCodeLine{00831\ \mbox{\hyperlink{struct_project_node}{ProjectNode}}*\ \mbox{\hyperlink{pmanagement_8h_a865bfbcc42661c9fe42712c82e036085}{getProjectById}}(\mbox{\hyperlink{struct_project_node}{ProjectNode}}*\ head,\ \mbox{\hyperlink{struct_project_node}{ProjectNode}}*\ tail,\ \textcolor{keywordtype}{int}\ projectId);}
+\DoxyCodeLine{00832\ }
+\DoxyCodeLine{00838\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a239115fd728036ecbb60201f99e69bd8}{freeProjectList}}(\mbox{\hyperlink{struct_project_node}{ProjectNode}}*\ head,\ \mbox{\hyperlink{struct_project_node}{ProjectNode}}*\ tail);}
+\DoxyCodeLine{00839\ }
+\DoxyCodeLine{00840\ \textcolor{comment}{/*\ Sparse\ Matrix\ Operations\ */}}
+\DoxyCodeLine{00841\ }
+\DoxyCodeLine{00849\ \mbox{\hyperlink{struct_sparse_matrix_node}{SparseMatrixNode}}*\ \mbox{\hyperlink{pmanagement_8h_aab5941eab0ff7d420258f67774fdc495}{createSparseMatrixNode}}(\textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col,\ \textcolor{keywordtype}{int}\ value);}
+\DoxyCodeLine{00850\ }
+\DoxyCodeLine{00858\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a323610c2729b512268a3ff89180e3db0}{insertSparseMatrix}}(\mbox{\hyperlink{struct_sparse_matrix_node}{SparseMatrixNode}}**\ head,\ \textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col,\ \textcolor{keywordtype}{int}\ value);}
+\DoxyCodeLine{00859\ }
+\DoxyCodeLine{00867\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_aa09344134abda3bfd8a7d34f84cd3665}{getSparseMatrixValue}}(\mbox{\hyperlink{struct_sparse_matrix_node}{SparseMatrixNode}}*\ head,\ \textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col);}
+\DoxyCodeLine{00868\ }
+\DoxyCodeLine{00875\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a54c84bb98876d2170b0b4fbe074b0985}{deleteSparseMatrixNode}}(\mbox{\hyperlink{struct_sparse_matrix_node}{SparseMatrixNode}}**\ head,\ \textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col);}
+\DoxyCodeLine{00876\ }
+\DoxyCodeLine{00881\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_ae2ff429dcbd601c8f85a9bec0227a8c8}{displaySparseMatrix}}(\mbox{\hyperlink{struct_sparse_matrix_node}{SparseMatrixNode}}*\ head);}
+\DoxyCodeLine{00882\ }
+\DoxyCodeLine{00887\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a19112cbd4da8e9a5b273a3b844b745dd}{freeSparseMatrix}}(\mbox{\hyperlink{struct_sparse_matrix_node}{SparseMatrixNode}}*\ head);}
+\DoxyCodeLine{00888\ }
+\DoxyCodeLine{00889\ \textcolor{comment}{/*\ Stack\ Operations\ (Undo/Redo)\ */}}
+\DoxyCodeLine{00890\ }
+\DoxyCodeLine{00895\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_aade9c662f969998990f3346095e65570}{initStack}}(\mbox{\hyperlink{struct_stack}{Stack}}*\ stack);}
+\DoxyCodeLine{00896\ }
+\DoxyCodeLine{00902\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a4eb96c8d980fd779ff89bacf5a7c0d1b}{isStackEmpty}}(\mbox{\hyperlink{struct_stack}{Stack}}*\ stack);}
+\DoxyCodeLine{00903\ }
+\DoxyCodeLine{00909\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a5d56ebe018aafa88de1bdbd348ab0c91}{isStackFull}}(\mbox{\hyperlink{struct_stack}{Stack}}*\ stack);}
+\DoxyCodeLine{00910\ }
+\DoxyCodeLine{00918\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_afa6529d413ea4d61964e065039c10068}{pushStack}}(\mbox{\hyperlink{struct_stack}{Stack}}*\ stack,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ action,\ \textcolor{keywordtype}{void}*\ data,\ \textcolor{keywordtype}{size\_t}\ dataSize);}
+\DoxyCodeLine{00919\ }
+\DoxyCodeLine{00925\ \mbox{\hyperlink{struct_undo_stack_node}{UndoStackNode}}*\ \mbox{\hyperlink{pmanagement_8h_a9dc86ebf9dae98da8f959f5ceab1b879}{popStack}}(\mbox{\hyperlink{struct_stack}{Stack}}*\ stack);}
+\DoxyCodeLine{00926\ }
+\DoxyCodeLine{00932\ \mbox{\hyperlink{struct_undo_stack_node}{UndoStackNode}}*\ \mbox{\hyperlink{pmanagement_8h_a69d13791ebfa1efb9351e521883433ac}{peekStack}}(\mbox{\hyperlink{struct_stack}{Stack}}*\ stack);}
+\DoxyCodeLine{00933\ }
+\DoxyCodeLine{00934\ \textcolor{comment}{/*\ Queue\ Operations\ (Task\ Scheduling)\ */}}
+\DoxyCodeLine{00935\ }
+\DoxyCodeLine{00940\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_ad8e385164ddfa1c875196a1b6c6df814}{initQueue}}(\mbox{\hyperlink{struct_queue}{Queue}}*\ queue);}
+\DoxyCodeLine{00941\ }
+\DoxyCodeLine{00947\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a5202f46e8f5789ffe239ff23165e69e9}{isQueueEmpty}}(\mbox{\hyperlink{struct_queue}{Queue}}*\ queue);}
+\DoxyCodeLine{00948\ }
+\DoxyCodeLine{00954\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a3bafd028bd24a8514150b976834ba092}{isQueueFull}}(\mbox{\hyperlink{struct_queue}{Queue}}*\ queue);}
+\DoxyCodeLine{00955\ }
+\DoxyCodeLine{00963\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a4829c4696440fbcfd879366bc0cd61a1}{enqueueTask}}(\mbox{\hyperlink{struct_queue}{Queue}}*\ queue,\ \textcolor{keywordtype}{int}\ taskId,\ \textcolor{keywordtype}{int}\ priority,\ time\_t\ scheduledTime);}
+\DoxyCodeLine{00964\ }
+\DoxyCodeLine{00970\ \mbox{\hyperlink{struct_queue_node}{QueueNode}}\ \mbox{\hyperlink{pmanagement_8h_a374ed2af3e34e4b7d077f2b83981e452}{dequeueTask}}(\mbox{\hyperlink{struct_queue}{Queue}}*\ queue);}
+\DoxyCodeLine{00971\ }
+\DoxyCodeLine{00977\ \mbox{\hyperlink{struct_queue_node}{QueueNode}}\ \mbox{\hyperlink{pmanagement_8h_a4b5fa3539aaa06aeb366a5acc3274b6d}{peekQueue}}(\mbox{\hyperlink{struct_queue}{Queue}}*\ queue);}
+\DoxyCodeLine{00978\ }
+\DoxyCodeLine{00979\ \textcolor{comment}{/*\ Heap\ Operations\ (Priority\ Task\ Management)\ */}}
+\DoxyCodeLine{00980\ }
+\DoxyCodeLine{00986\ \mbox{\hyperlink{struct_heap}{Heap}}*\ \mbox{\hyperlink{pmanagement_8h_aacd2b2cc81a0fbeba02fe87dcdbc3794}{createHeap}}(\textcolor{keywordtype}{int}\ capacity);}
+\DoxyCodeLine{00987\ }
+\DoxyCodeLine{00993\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a35ec9d605f238541c06479e78adc3fe9}{heapify}}(\mbox{\hyperlink{struct_heap}{Heap}}*\ heap,\ \textcolor{keywordtype}{int}\ index);}
+\DoxyCodeLine{00994\ }
+\DoxyCodeLine{01002\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_adf3a7f3b48ee1cf876cfd7df0249856b}{insertHeap}}(\mbox{\hyperlink{struct_heap}{Heap}}*\ heap,\ \textcolor{keywordtype}{int}\ taskId,\ \textcolor{keywordtype}{int}\ priority,\ time\_t\ deadline);}
+\DoxyCodeLine{01003\ }
+\DoxyCodeLine{01009\ \mbox{\hyperlink{struct_heap_node}{HeapNode}}\ \mbox{\hyperlink{pmanagement_8h_af37c8e16598daa7dab9b342a4df854e4}{extractMinHeap}}(\mbox{\hyperlink{struct_heap}{Heap}}*\ heap);}
+\DoxyCodeLine{01010\ }
+\DoxyCodeLine{01016\ \mbox{\hyperlink{struct_heap_node}{HeapNode}}\ \mbox{\hyperlink{pmanagement_8h_a44068d3b928322e1160e587a07780dc8}{getMinHeap}}(\mbox{\hyperlink{struct_heap}{Heap}}*\ heap);}
+\DoxyCodeLine{01017\ }
+\DoxyCodeLine{01023\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_adaf4a89d83acadb906ca526f0d14b78c}{getHeapSize}}(\mbox{\hyperlink{struct_heap}{Heap}}*\ heap);}
+\DoxyCodeLine{01024\ }
+\DoxyCodeLine{01029\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_af527c69bab3715c52756f53557643219}{freeHeap}}(\mbox{\hyperlink{struct_heap}{Heap}}*\ heap);}
+\DoxyCodeLine{01030\ }
+\DoxyCodeLine{01036\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a1b7e401696312ca5509f6321eee69703}{heapSort}}(\mbox{\hyperlink{struct_heap_node}{HeapNode}}*\ array,\ \textcolor{keywordtype}{int}\ size);}
+\DoxyCodeLine{01037\ }
+\DoxyCodeLine{01038\ \textcolor{comment}{/*\ Graph\ Operations\ (BFS/DFS\ for\ Project\ Dependencies)\ */}}
+\DoxyCodeLine{01039\ }
+\DoxyCodeLine{01045\ \mbox{\hyperlink{struct_graph}{Graph}}*\ \mbox{\hyperlink{pmanagement_8h_a78f796d5bfde889eba52224bdfad0ab9}{createGraph}}(\textcolor{keywordtype}{int}\ capacity);}
+\DoxyCodeLine{01046\ }
+\DoxyCodeLine{01052\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_ae2012478084673c527657fe2c8044330}{addGraphNode}}(\mbox{\hyperlink{struct_graph}{Graph}}*\ graph,\ \textcolor{keywordtype}{int}\ projectId);}
+\DoxyCodeLine{01053\ }
+\DoxyCodeLine{01060\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a6554d31ca3a5fff4bdc4fae6669a7c39}{addGraphEdge}}(\mbox{\hyperlink{struct_graph}{Graph}}*\ graph,\ \textcolor{keywordtype}{int}\ from,\ \textcolor{keywordtype}{int}\ to);}
+\DoxyCodeLine{01061\ }
+\DoxyCodeLine{01069\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a81768de02ec8f35fbabcb3add03474dc}{BFS}}(\mbox{\hyperlink{struct_graph}{Graph}}*\ graph,\ \textcolor{keywordtype}{int}\ startProjectId,\ \textcolor{keywordtype}{int}*\ result,\ \textcolor{keywordtype}{int}*\ resultSize);}
+\DoxyCodeLine{01070\ }
+\DoxyCodeLine{01078\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a06cc3f57f617a6d9f51b7f1da01d2cbb}{DFS}}(\mbox{\hyperlink{struct_graph}{Graph}}*\ graph,\ \textcolor{keywordtype}{int}\ startProjectId,\ \textcolor{keywordtype}{int}*\ result,\ \textcolor{keywordtype}{int}*\ resultSize);}
+\DoxyCodeLine{01079\ }
+\DoxyCodeLine{01084\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a104ddec676bd6edc9e3df97364de5196}{resetGraphVisited}}(\mbox{\hyperlink{struct_graph}{Graph}}*\ graph);}
+\DoxyCodeLine{01085\ }
+\DoxyCodeLine{01090\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_ac503172ac443dd77a4dfc694e3df85af}{freeGraph}}(\mbox{\hyperlink{struct_graph}{Graph}}*\ graph);}
+\DoxyCodeLine{01091\ }
+\DoxyCodeLine{01092\ \textcolor{comment}{/*\ Hash\ Table\ Operations\ (User\ Authentication)\ */}}
+\DoxyCodeLine{01093\ }
+\DoxyCodeLine{01099\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_ae00a24b2e4d6f3d264c944b36dec7150}{hashFunction}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ username);}
+\DoxyCodeLine{01100\ }
+\DoxyCodeLine{01105\ \mbox{\hyperlink{struct_hash_table}{HashTable}}*\ \mbox{\hyperlink{pmanagement_8h_a8f57ed9cb6972927b6a18b4cf77c0103}{createHashTable}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{01106\ }
+\DoxyCodeLine{01113\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_ad900b9fe01ab490c4efa6ac642b17d70}{insertHashTable}}(\mbox{\hyperlink{struct_hash_table}{HashTable}}*\ table,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ username,\ \mbox{\hyperlink{struct_user}{User}}*\ user);}
+\DoxyCodeLine{01114\ }
+\DoxyCodeLine{01121\ \mbox{\hyperlink{struct_user}{User}}*\ \mbox{\hyperlink{pmanagement_8h_afba453fbff09a7931cb3335468d2402b}{searchHashTable}}(\mbox{\hyperlink{struct_hash_table}{HashTable}}*\ table,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ username);}
+\DoxyCodeLine{01122\ }
+\DoxyCodeLine{01128\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a6410e60a38e9e64b87d794eec0bd23df}{deleteHashTableEntry}}(\mbox{\hyperlink{struct_hash_table}{HashTable}}*\ table,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ username);}
+\DoxyCodeLine{01129\ }
+\DoxyCodeLine{01134\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a7cc9014d944314d5c066f40e73b1215e}{freeHashTable}}(\mbox{\hyperlink{struct_hash_table}{HashTable}}*\ table);}
+\DoxyCodeLine{01135\ }
+\DoxyCodeLine{01136\ \textcolor{comment}{/*\ Utility\ Functions\ */}}
+\DoxyCodeLine{01137\ }
+\DoxyCodeLine{01146\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a7296794878e3654c1865d3470743d14a}{updateSelection}}(\textcolor{keywordtype}{int}\ selected,\ \textcolor{keywordtype}{int}\ key,\ \textcolor{keywordtype}{int}\ optionCount);}
+\DoxyCodeLine{01147\ }
+\DoxyCodeLine{01156\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a388cf25e49b532c5b9c1bfd5ea5959c6}{handleMenuKey}}(\textcolor{keywordtype}{int}\ key,\ \textcolor{keywordtype}{int}\ selected,\ \textcolor{keywordtype}{int}\ optionCount);}
+\DoxyCodeLine{01157\ }
+\DoxyCodeLine{01164\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a6c9f4b9b31923c316a98361324b8dc33}{processNumberSelection}}(\textcolor{keywordtype}{int}\ key,\ \textcolor{keywordtype}{int}\ optionCount);}
+\DoxyCodeLine{01165\ }
+\DoxyCodeLine{01171\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a9add587e9783f23520ae394d36fddd7a}{isSelectionConfirmKey}}(\textcolor{keywordtype}{int}\ key);}
+\DoxyCodeLine{01172\ }
+\DoxyCodeLine{01178\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_abcb5431e6dc2a53fde10847cb1413dc8}{isCancelKey}}(\textcolor{keywordtype}{int}\ key);}
+\DoxyCodeLine{01179\ }
+\DoxyCodeLine{01187\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_acb2775ee843b98983476f0e66b2e92f2}{drawMenuOptions}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}**\ options,\ \textcolor{keywordtype}{int}\ optionCount,\ \textcolor{keywordtype}{int}\ selected);}
+\DoxyCodeLine{01188\ }
+\DoxyCodeLine{01196\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a52cde1178ef1471ded9fa57fb943329e}{getMenuChoice}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ menuTitle,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}**\ options,\ \textcolor{keywordtype}{int}\ optionCount);}
+\DoxyCodeLine{01197\ }
+\DoxyCodeLine{01201\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a67e96e514d9f296c79378f7fbfba457a}{clearScreen}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{01202\ }
+\DoxyCodeLine{01206\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a8ce7c009d65b7247d384895b0fcdc9e9}{waitForKeyPress}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{01207\ }
+\DoxyCodeLine{01212\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_ae4a48a6d30651dae64f3973b4d7cff96}{getKeyPress}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{01213\ }
+\DoxyCodeLine{01218\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a40a64e311204978439ee0b1d1a6d7f6a}{displayHeader}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ title);}
+\DoxyCodeLine{01219\ }
+\DoxyCodeLine{01225\ time\_t\ \mbox{\hyperlink{pmanagement_8h_a7a641b3ede0cfcca92735942bcb92719}{parseDate}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ dateStr);}
+\DoxyCodeLine{01226\ }
+\DoxyCodeLine{01233\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a00f4296e840322946d304d678a12834a}{formatDate}}(time\_t\ date,\ \textcolor{keywordtype}{char}*\ buffer,\ \textcolor{keywordtype}{size\_t}\ bufferSize);}
+\DoxyCodeLine{01234\ }
+\DoxyCodeLine{01235\ \textcolor{comment}{/*\ File\ Operations\ */}}
+\DoxyCodeLine{01236\ }
+\DoxyCodeLine{01245\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_ab61b5e35127eb5a6543949c54ee2522b}{writeBinaryFile}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename,\ \textcolor{keywordtype}{void}*\ data,\ \textcolor{keywordtype}{size\_t}\ dataSize,\ \textcolor{keywordtype}{size\_t}\ count);}
+\DoxyCodeLine{01246\ }
+\DoxyCodeLine{01255\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pmanagement_8h_a1352990a4640a559880ff8acef4e26b7}{readBinaryFile}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename,\ \textcolor{keywordtype}{void}*\ data,\ \textcolor{keywordtype}{size\_t}\ dataSize,\ \textcolor{keywordtype}{size\_t}\ count);}
+\DoxyCodeLine{01256\ }
+\DoxyCodeLine{01257\ \textcolor{comment}{/*\ Global\ Structure\ Management\ */}}
+\DoxyCodeLine{01258\ }
+\DoxyCodeLine{01262\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a1f808a996b0d8c98d817e1202f302e69}{initGlobalStructures}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{01263\ }
+\DoxyCodeLine{01268\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a8ca264983c661f55f7df582da27812ee}{cleanupGlobalStructures}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{01269\ }
+\DoxyCodeLine{01277\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pmanagement_8h_a96522a70d7018ffc81b2c51f212c3c3b}{forceGlobalVariableCoverage}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{01278\ }
+\DoxyCodeLine{01279\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PMANAGEMENT\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

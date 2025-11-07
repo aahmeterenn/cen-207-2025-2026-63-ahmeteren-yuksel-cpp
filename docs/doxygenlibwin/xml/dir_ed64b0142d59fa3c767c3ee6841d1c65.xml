@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="dir_ed64b0142d59fa3c767c3ee6841d1c65" kind="dir">
+    <compoundname>src/pmanagement/src</compoundname>
+    <innerfile refid="pmanagement_8cpp">pmanagement.cpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/pmanagement/src/"/>
+  </compounddef>
+</doxygen>

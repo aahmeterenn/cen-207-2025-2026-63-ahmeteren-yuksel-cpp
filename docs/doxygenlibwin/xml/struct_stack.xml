@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="struct_stack" kind="struct" language="C++" prot="public">
+    <compoundname>Stack</compoundname>
+    <includes refid="pmanagement_8h" local="no">pmanagement.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_stack_1ad1c6fe78e44468a76aac873200fc9772" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_undo_stack_node" kindref="compound">UndoStackNode</ref></type>
+        <definition>UndoStackNode Stack::items[UNDO_STACK_SIZE]</definition>
+        <argsstring>[UNDO_STACK_SIZE]</argsstring>
+        <name>items</name>
+        <qualifiedname>Stack::items</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Array of stack nodes </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="264" column="19" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="264" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_stack_1ad62fb36816185f3eef3a6f735a61f54a" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Stack::top</definition>
+        <argsstring></argsstring>
+        <name>top</name>
+        <qualifiedname>Stack::top</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Index of the top element </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="265" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="265" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="struct_stack" kindref="compound">Stack</ref> structure for undo/redo operations. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This structure implements a stack data structure for storing undo operations. Uses a fixed-size array for efficient memory usage. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>Stack</label>
+        <link refid="struct_stack"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+items</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>UndoStackNode</label>
+        <link refid="struct_undo_stack_node"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/pmanagement/header/pmanagement.h" line="263" column="1" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="263" bodyend="266"/>
+    <listofallmembers>
+      <member refid="struct_stack_1ad1c6fe78e44468a76aac873200fc9772" prot="public" virt="non-virtual"><scope>Stack</scope><name>items</name></member>
+      <member refid="struct_stack_1ad62fb36816185f3eef3a6f735a61f54a" prot="public" virt="non-virtual"><scope>Stack</scope><name>top</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

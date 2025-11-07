@@ -1,0 +1,63 @@
+\doxysection{User\+Node Struct Reference}
+\hypertarget{struct_user_node}{}\label{struct_user_node}\index{UserNode@{UserNode}}
+
+
+Double Linked List node for users.  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for User\+Node\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=190pt]{struct_user_node__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_user}{User}} \mbox{\hyperlink{struct_user_node_ad846cc8d1c9a084f7754d79db93be2ef}{data}}
+\item 
+struct \mbox{\hyperlink{struct_user_node}{User\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_user_node_a3f6140449aab78d7d05a5b6080d41fc5}{next}}
+\item 
+struct \mbox{\hyperlink{struct_user_node}{User\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_user_node_af629a747c3067f2501c2c48cc310fbd8}{prev}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Double Linked List node for users. 
+
+This structure represents a node in the doubly-\/linked list containing user data. Each node contains a \doxylink{struct_user}{User} structure and pointers to adjacent nodes. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_user_node_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_user_node_ad846cc8d1c9a084f7754d79db93be2ef}\index{UserNode@{UserNode}!data@{data}}
+\index{data@{data}!UserNode@{UserNode}}
+\doxysubsubsection{\texorpdfstring{data}{data}}
+{\footnotesize\ttfamily \label{struct_user_node_ad846cc8d1c9a084f7754d79db93be2ef} 
+\mbox{\hyperlink{struct_user}{User}} User\+Node\+::data}
+
+\doxylink{struct_user}{User} data stored in this node \Hypertarget{struct_user_node_a3f6140449aab78d7d05a5b6080d41fc5}\index{UserNode@{UserNode}!next@{next}}
+\index{next@{next}!UserNode@{UserNode}}
+\doxysubsubsection{\texorpdfstring{next}{next}}
+{\footnotesize\ttfamily \label{struct_user_node_a3f6140449aab78d7d05a5b6080d41fc5} 
+struct \mbox{\hyperlink{struct_user_node}{User\+Node}}\texorpdfstring{$\ast$}{*} User\+Node\+::next}
+
+Pointer to the next node in the list \Hypertarget{struct_user_node_af629a747c3067f2501c2c48cc310fbd8}\index{UserNode@{UserNode}!prev@{prev}}
+\index{prev@{prev}!UserNode@{UserNode}}
+\doxysubsubsection{\texorpdfstring{prev}{prev}}
+{\footnotesize\ttfamily \label{struct_user_node_af629a747c3067f2501c2c48cc310fbd8} 
+struct \mbox{\hyperlink{struct_user_node}{User\+Node}}\texorpdfstring{$\ast$}{*} User\+Node\+::prev}
+
+Pointer to the previous node in the list 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

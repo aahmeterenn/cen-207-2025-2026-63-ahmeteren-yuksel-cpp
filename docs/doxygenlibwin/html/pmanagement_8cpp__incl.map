@@ -1,0 +1,24 @@
+<map id="src/pmanagement/src/pmanagement.cpp" name="src/pmanagement/src/pmanagement.cpp">
+<area shape="rect" id="Node000001" title="Simple Project Management Tool &#45; Implementation file." alt="" coords="374,5,521,48"/>
+<area shape="rect" id="Node000002" href="$pmanagement_8h.html" title=" " alt="" coords="83,96,252,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="376,51,227,94,226,89,375,46"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="258,171,322,197"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="385,51,349,70,318,98,302,126,295,156,290,154,297,124,313,94,345,66,382,46"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="327,96,392,123"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="427,51,386,87,383,83,423,47"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="415,96,480,123"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="450,49,450,80,445,80,445,49"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="503,96,568,123"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="472,47,512,83,509,87,468,51"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="591,96,666,123"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="495,46,587,87,585,92,493,51"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="691,96,758,123"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="520,46,677,91,675,97,518,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,171,66,197"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="146,126,73,165,70,161,143,121"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="89,171,152,197"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="162,125,139,159,135,156,157,122"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="190,121,257,160,254,165,188,126"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="176,171,234,197"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="176,122,194,156,189,158,172,124"/>
+</map>

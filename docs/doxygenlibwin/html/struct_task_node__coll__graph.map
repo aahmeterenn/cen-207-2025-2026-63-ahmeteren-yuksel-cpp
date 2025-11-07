@@ -1,0 +1,6 @@
+<map id="TaskNode" name="TaskNode">
+<area shape="rect" id="Node000001" title="Double Linked List node for tasks." alt="" coords="35,339,105,408"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="105,358,123,361,129,366,131,373,129,381,123,386,119,382,124,378,126,373,125,369,120,365,104,363"/>
+<area shape="rect" id="Node000002" href="$struct_task.html" title="Task structure." alt="" coords="5,5,134,267"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,266,72,321,67,321,67,266"/>
+</map>

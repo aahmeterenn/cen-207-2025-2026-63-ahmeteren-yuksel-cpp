@@ -1,0 +1,79 @@
+\doxysection{Progress\+Record Struct Reference}
+\hypertarget{struct_progress_record}{}\label{struct_progress_record}\index{ProgressRecord@{ProgressRecord}}
+
+
+Progress record structure.  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for Progress\+Record\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=159pt]{struct_progress_record__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{struct_progress_record_afcd92dac6ee9635ff8b7075c46ad0dc7}{task\+Id}}
+\item 
+time\+\_\+t \mbox{\hyperlink{struct_progress_record_a2bb607e6d6998201b2d0a02dc06fc387}{timestamp}}
+\item 
+\mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8}{Task\+Status}} \mbox{\hyperlink{struct_progress_record_a5cba634720b1a0054ae8235544e5510b}{old\+Status}}
+\item 
+\mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8}{Task\+Status}} \mbox{\hyperlink{struct_progress_record_a687a98d1dc1ddcf1a76a61cb01052917}{new\+Status}}
+\item 
+int \mbox{\hyperlink{struct_progress_record_a6e6916d4f2fcaf3e5dbdaec777629d30}{user\+Id}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Progress record structure. 
+
+This structure represents a record of a task status change, used for tracking progress history. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_progress_record_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_progress_record_a687a98d1dc1ddcf1a76a61cb01052917}\index{ProgressRecord@{ProgressRecord}!newStatus@{newStatus}}
+\index{newStatus@{newStatus}!ProgressRecord@{ProgressRecord}}
+\doxysubsubsection{\texorpdfstring{newStatus}{newStatus}}
+{\footnotesize\ttfamily \label{struct_progress_record_a687a98d1dc1ddcf1a76a61cb01052917} 
+\mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8}{Task\+Status}} Progress\+Record\+::new\+Status}
+
+New status of the task \Hypertarget{struct_progress_record_a5cba634720b1a0054ae8235544e5510b}\index{ProgressRecord@{ProgressRecord}!oldStatus@{oldStatus}}
+\index{oldStatus@{oldStatus}!ProgressRecord@{ProgressRecord}}
+\doxysubsubsection{\texorpdfstring{oldStatus}{oldStatus}}
+{\footnotesize\ttfamily \label{struct_progress_record_a5cba634720b1a0054ae8235544e5510b} 
+\mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8}{Task\+Status}} Progress\+Record\+::old\+Status}
+
+Previous status of the task \Hypertarget{struct_progress_record_afcd92dac6ee9635ff8b7075c46ad0dc7}\index{ProgressRecord@{ProgressRecord}!taskId@{taskId}}
+\index{taskId@{taskId}!ProgressRecord@{ProgressRecord}}
+\doxysubsubsection{\texorpdfstring{taskId}{taskId}}
+{\footnotesize\ttfamily \label{struct_progress_record_afcd92dac6ee9635ff8b7075c46ad0dc7} 
+int Progress\+Record\+::task\+Id}
+
+ID of the task whose status changed \Hypertarget{struct_progress_record_a2bb607e6d6998201b2d0a02dc06fc387}\index{ProgressRecord@{ProgressRecord}!timestamp@{timestamp}}
+\index{timestamp@{timestamp}!ProgressRecord@{ProgressRecord}}
+\doxysubsubsection{\texorpdfstring{timestamp}{timestamp}}
+{\footnotesize\ttfamily \label{struct_progress_record_a2bb607e6d6998201b2d0a02dc06fc387} 
+time\+\_\+t Progress\+Record\+::timestamp}
+
+Timestamp when the change occurred \Hypertarget{struct_progress_record_a6e6916d4f2fcaf3e5dbdaec777629d30}\index{ProgressRecord@{ProgressRecord}!userId@{userId}}
+\index{userId@{userId}!ProgressRecord@{ProgressRecord}}
+\doxysubsubsection{\texorpdfstring{userId}{userId}}
+{\footnotesize\ttfamily \label{struct_progress_record_a6e6916d4f2fcaf3e5dbdaec777629d30} 
+int Progress\+Record\+::user\+Id}
+
+ID of the user who made the change 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

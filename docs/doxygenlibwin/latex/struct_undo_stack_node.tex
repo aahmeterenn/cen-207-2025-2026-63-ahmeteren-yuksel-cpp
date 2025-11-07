@@ -1,0 +1,63 @@
+\doxysection{Undo\+Stack\+Node Struct Reference}
+\hypertarget{struct_undo_stack_node}{}\label{struct_undo_stack_node}\index{UndoStackNode@{UndoStackNode}}
+
+
+\doxylink{struct_stack}{Stack} node for undo operations.  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for Undo\+Stack\+Node\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=160pt]{struct_undo_stack_node__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+char \mbox{\hyperlink{struct_undo_stack_node_a510e33e180ca9d12ca3d3f97dd5c75fa}{action}} \mbox{[}50\mbox{]}
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_undo_stack_node_aae314e1ad2cccf18adc38ab5d3f7824b}{data}}
+\item 
+size\+\_\+t \mbox{\hyperlink{struct_undo_stack_node_a2dad53b89720f8fc066e02502f027317}{data\+Size}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{struct_stack}{Stack} node for undo operations. 
+
+This structure represents a node in the undo stack, storing information about an action that can be undone. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_undo_stack_node_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_undo_stack_node_a510e33e180ca9d12ca3d3f97dd5c75fa}\index{UndoStackNode@{UndoStackNode}!action@{action}}
+\index{action@{action}!UndoStackNode@{UndoStackNode}}
+\doxysubsubsection{\texorpdfstring{action}{action}}
+{\footnotesize\ttfamily \label{struct_undo_stack_node_a510e33e180ca9d12ca3d3f97dd5c75fa} 
+char Undo\+Stack\+Node\+::action\mbox{[}50\mbox{]}}
+
+Description of the action \Hypertarget{struct_undo_stack_node_aae314e1ad2cccf18adc38ab5d3f7824b}\index{UndoStackNode@{UndoStackNode}!data@{data}}
+\index{data@{data}!UndoStackNode@{UndoStackNode}}
+\doxysubsubsection{\texorpdfstring{data}{data}}
+{\footnotesize\ttfamily \label{struct_undo_stack_node_aae314e1ad2cccf18adc38ab5d3f7824b} 
+void\texorpdfstring{$\ast$}{*} Undo\+Stack\+Node\+::data}
+
+Pointer to the data to restore \Hypertarget{struct_undo_stack_node_a2dad53b89720f8fc066e02502f027317}\index{UndoStackNode@{UndoStackNode}!dataSize@{dataSize}}
+\index{dataSize@{dataSize}!UndoStackNode@{UndoStackNode}}
+\doxysubsubsection{\texorpdfstring{dataSize}{dataSize}}
+{\footnotesize\ttfamily \label{struct_undo_stack_node_a2dad53b89720f8fc066e02502f027317} 
+size\+\_\+t Undo\+Stack\+Node\+::data\+Size}
+
+Size of the data in bytes 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

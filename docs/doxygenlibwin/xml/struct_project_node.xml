@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="struct_project_node" kind="struct" language="C++" prot="public">
+    <compoundname>ProjectNode</compoundname>
+    <includes refid="pmanagement_8h" local="no">pmanagement.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_project_node_1a30080dda428b0d658cead0860fac6132" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int ProjectNode::projectId</definition>
+        <argsstring></argsstring>
+        <name>projectId</name>
+        <qualifiedname>ProjectNode::projectId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Unique identifier for the project </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="184" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="184" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_project_node_1ada1c127550ff3ab628b73a91e01cf95f" prot="public" static="no" mutable="no">
+        <type>char</type>
+        <definition>char ProjectNode::name[MAX_NAME_LENGTH]</definition>
+        <argsstring>[MAX_NAME_LENGTH]</argsstring>
+        <name>name</name>
+        <qualifiedname>ProjectNode::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Project name </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="185" column="10" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="185" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_project_node_1a120f5ea82fe69c0f01389e98fdd97f4e" prot="public" static="no" mutable="no">
+        <type>char</type>
+        <definition>char ProjectNode::description[MAX_DESC_LENGTH]</definition>
+        <argsstring>[MAX_DESC_LENGTH]</argsstring>
+        <name>description</name>
+        <qualifiedname>ProjectNode::description</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Project description </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="186" column="10" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="186" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_project_node_1a7fc376d5a350ae9dfd61808c4eb08bad" prot="public" static="no" mutable="no">
+        <type>char</type>
+        <definition>char ProjectNode::objectives[MAX_DESC_LENGTH]</definition>
+        <argsstring>[MAX_DESC_LENGTH]</argsstring>
+        <name>objectives</name>
+        <qualifiedname>ProjectNode::objectives</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Project objectives </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="187" column="10" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="187" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_project_node_1ab06f9868de2c5fbb0d03a819616eab45" prot="public" static="no" mutable="no">
+        <type>time_t</type>
+        <definition>time_t ProjectNode::startDate</definition>
+        <argsstring></argsstring>
+        <name>startDate</name>
+        <qualifiedname>ProjectNode::startDate</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Project start date </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="188" column="12" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="188" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_project_node_1a7df9dfdb8deea5d487e9e49862c699f8" prot="public" static="no" mutable="no">
+        <type>time_t</type>
+        <definition>time_t ProjectNode::endDate</definition>
+        <argsstring></argsstring>
+        <name>endDate</name>
+        <qualifiedname>ProjectNode::endDate</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Project end date </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="189" column="12" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="189" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_project_node_1a07baa39ee1b4faf8d57d150825152f1e" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int ProjectNode::status</definition>
+        <argsstring></argsstring>
+        <name>status</name>
+        <qualifiedname>ProjectNode::status</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Project status: 0 = Planning, 1 = Active, 2 = Completed, 3 = Cancelled </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="190" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="190" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_project_node_1a2807d8a60ed478d96b5886ba5611e2ed" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="struct_project_node" kindref="compound">ProjectNode</ref> *</type>
+        <definition>struct ProjectNode* ProjectNode::link</definition>
+        <argsstring></argsstring>
+        <name>link</name>
+        <qualifiedname>ProjectNode::link</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>XOR link containing prev XOR next address </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="191" column="23" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="191" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>XOR Linked List node for projects (memory efficient) </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This structure represents a node in an XOR linked list for projects. XOR linked lists use less memory by storing only one pointer per node instead of two (next and prev), using XOR of previous and next addresses. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>ProjectNode</label>
+        <link refid="struct_project_node"/>
+        <childnode refid="1" relation="usage">
+          <edgelabel>+link</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="src/pmanagement/header/pmanagement.h" line="183" column="1" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="183" bodyend="192"/>
+    <listofallmembers>
+      <member refid="struct_project_node_1a120f5ea82fe69c0f01389e98fdd97f4e" prot="public" virt="non-virtual"><scope>ProjectNode</scope><name>description</name></member>
+      <member refid="struct_project_node_1a7df9dfdb8deea5d487e9e49862c699f8" prot="public" virt="non-virtual"><scope>ProjectNode</scope><name>endDate</name></member>
+      <member refid="struct_project_node_1a2807d8a60ed478d96b5886ba5611e2ed" prot="public" virt="non-virtual"><scope>ProjectNode</scope><name>link</name></member>
+      <member refid="struct_project_node_1ada1c127550ff3ab628b73a91e01cf95f" prot="public" virt="non-virtual"><scope>ProjectNode</scope><name>name</name></member>
+      <member refid="struct_project_node_1a7fc376d5a350ae9dfd61808c4eb08bad" prot="public" virt="non-virtual"><scope>ProjectNode</scope><name>objectives</name></member>
+      <member refid="struct_project_node_1a30080dda428b0d658cead0860fac6132" prot="public" virt="non-virtual"><scope>ProjectNode</scope><name>projectId</name></member>
+      <member refid="struct_project_node_1ab06f9868de2c5fbb0d03a819616eab45" prot="public" virt="non-virtual"><scope>ProjectNode</scope><name>startDate</name></member>
+      <member refid="struct_project_node_1a07baa39ee1b4faf8d57d150825152f1e" prot="public" virt="non-virtual"><scope>ProjectNode</scope><name>status</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

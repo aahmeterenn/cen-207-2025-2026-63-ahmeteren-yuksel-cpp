@@ -1,0 +1,184 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="struct_task" kind="struct" language="C++" prot="public">
+    <compoundname>Task</compoundname>
+    <includes refid="pmanagement_8h" local="no">pmanagement.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_task_1a87d5de620e54ab4882ca230b35ac377e" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Task::taskId</definition>
+        <argsstring></argsstring>
+        <name>taskId</name>
+        <qualifiedname>Task::taskId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Unique identifier for the task </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="202" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="202" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_task_1a6e208ebdbbb3564e754be44f37c880bb" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Task::projectId</definition>
+        <argsstring></argsstring>
+        <name>projectId</name>
+        <qualifiedname>Task::projectId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>ID of the project this task belongs to </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="203" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="203" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_task_1ae1aae42a9095f3a1d7c8656f6b0f616c" prot="public" static="no" mutable="no">
+        <type>char</type>
+        <definition>char Task::title[MAX_NAME_LENGTH]</definition>
+        <argsstring>[MAX_NAME_LENGTH]</argsstring>
+        <name>title</name>
+        <qualifiedname>Task::title</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><ref refid="struct_task" kindref="compound">Task</ref> title </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="204" column="10" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="204" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_task_1a7ca984a7a87f6ef39bc774bcac3e3213" prot="public" static="no" mutable="no">
+        <type>char</type>
+        <definition>char Task::description[MAX_DESC_LENGTH]</definition>
+        <argsstring>[MAX_DESC_LENGTH]</argsstring>
+        <name>description</name>
+        <qualifiedname>Task::description</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><ref refid="struct_task" kindref="compound">Task</ref> description </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="205" column="10" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="205" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_task_1a2623914eaac43da4043df33c8cd3dd12" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Task::assignedToUserId</definition>
+        <argsstring></argsstring>
+        <name>assignedToUserId</name>
+        <qualifiedname>Task::assignedToUserId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>ID of the user assigned to this task </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="206" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="206" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_task_1a7a6e37cb79711a12b76129de2cc96169" prot="public" static="no" mutable="no">
+        <type>time_t</type>
+        <definition>time_t Task::deadline</definition>
+        <argsstring></argsstring>
+        <name>deadline</name>
+        <qualifiedname>Task::deadline</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><ref refid="struct_task" kindref="compound">Task</ref> deadline </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="207" column="12" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="207" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_task_1aa54d3376b4b07ca6c9f80537c40ba5e7" prot="public" static="no" mutable="no">
+        <type><ref refid="pmanagement_8h_1aacda182df7dba8ce63a50654d7232ba8" kindref="member">TaskStatus</ref></type>
+        <definition>TaskStatus Task::status</definition>
+        <argsstring></argsstring>
+        <name>status</name>
+        <qualifiedname>Task::status</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Current status of the task </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="208" column="16" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="208" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_task_1a70ffc0881d4de89601c893c2048493b5" prot="public" static="no" mutable="no">
+        <type><ref refid="pmanagement_8h_1aee057e5f06a7b2533e6f58bde34d15fa" kindref="member">TaskPriority</ref></type>
+        <definition>TaskPriority Task::priority</definition>
+        <argsstring></argsstring>
+        <name>priority</name>
+        <qualifiedname>Task::priority</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Priority level of the task </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="209" column="18" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="209" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_task_1aec3dae2f62473ca5feacc282a3ed6d82" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Task::dependencies[10]</definition>
+        <argsstring>[10]</argsstring>
+        <name>dependencies</name>
+        <qualifiedname>Task::dependencies</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Array of task IDs this task depends on </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="210" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="210" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_task_1a3f495da129a541e77a0900ec07361e54" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Task::dependencyCount</definition>
+        <argsstring></argsstring>
+        <name>dependencyCount</name>
+        <qualifiedname>Task::dependencyCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Number of dependencies </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="211" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="211" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="struct_task" kindref="compound">Task</ref> structure. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This structure represents a task in the project management system. Tasks belong to projects and can have dependencies on other tasks. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>Task</label>
+        <link refid="struct_task"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/pmanagement/header/pmanagement.h" line="201" column="1" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="201" bodyend="212"/>
+    <listofallmembers>
+      <member refid="struct_task_1a2623914eaac43da4043df33c8cd3dd12" prot="public" virt="non-virtual"><scope>Task</scope><name>assignedToUserId</name></member>
+      <member refid="struct_task_1a7a6e37cb79711a12b76129de2cc96169" prot="public" virt="non-virtual"><scope>Task</scope><name>deadline</name></member>
+      <member refid="struct_task_1aec3dae2f62473ca5feacc282a3ed6d82" prot="public" virt="non-virtual"><scope>Task</scope><name>dependencies</name></member>
+      <member refid="struct_task_1a3f495da129a541e77a0900ec07361e54" prot="public" virt="non-virtual"><scope>Task</scope><name>dependencyCount</name></member>
+      <member refid="struct_task_1a7ca984a7a87f6ef39bc774bcac3e3213" prot="public" virt="non-virtual"><scope>Task</scope><name>description</name></member>
+      <member refid="struct_task_1a70ffc0881d4de89601c893c2048493b5" prot="public" virt="non-virtual"><scope>Task</scope><name>priority</name></member>
+      <member refid="struct_task_1a6e208ebdbbb3564e754be44f37c880bb" prot="public" virt="non-virtual"><scope>Task</scope><name>projectId</name></member>
+      <member refid="struct_task_1aa54d3376b4b07ca6c9f80537c40ba5e7" prot="public" virt="non-virtual"><scope>Task</scope><name>status</name></member>
+      <member refid="struct_task_1a87d5de620e54ab4882ca230b35ac377e" prot="public" virt="non-virtual"><scope>Task</scope><name>taskId</name></member>
+      <member refid="struct_task_1ae1aae42a9095f3a1d7c8656f6b0f616c" prot="public" virt="non-virtual"><scope>Task</scope><name>title</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,103 @@
+\doxysection{Project\+Node Struct Reference}
+\hypertarget{struct_project_node}{}\label{struct_project_node}\index{ProjectNode@{ProjectNode}}
+
+
+XOR Linked List node for projects (memory efficient)  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for Project\+Node\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=190pt]{struct_project_node__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{struct_project_node_a30080dda428b0d658cead0860fac6132}{project\+Id}}
+\item 
+char \mbox{\hyperlink{struct_project_node_ada1c127550ff3ab628b73a91e01cf95f}{name}} \mbox{[}\mbox{\hyperlink{pmanagement_8h_a0c397a708cec89c74029582574516b30}{MAX\+\_\+\+NAME\+\_\+\+LENGTH}}\mbox{]}
+\item 
+char \mbox{\hyperlink{struct_project_node_a120f5ea82fe69c0f01389e98fdd97f4e}{description}} \mbox{[}\mbox{\hyperlink{pmanagement_8h_a2711b29ff61757961638bc0c721e2bc0}{MAX\+\_\+\+DESC\+\_\+\+LENGTH}}\mbox{]}
+\item 
+char \mbox{\hyperlink{struct_project_node_a7fc376d5a350ae9dfd61808c4eb08bad}{objectives}} \mbox{[}\mbox{\hyperlink{pmanagement_8h_a2711b29ff61757961638bc0c721e2bc0}{MAX\+\_\+\+DESC\+\_\+\+LENGTH}}\mbox{]}
+\item 
+time\+\_\+t \mbox{\hyperlink{struct_project_node_ab06f9868de2c5fbb0d03a819616eab45}{start\+Date}}
+\item 
+time\+\_\+t \mbox{\hyperlink{struct_project_node_a7df9dfdb8deea5d487e9e49862c699f8}{end\+Date}}
+\item 
+int \mbox{\hyperlink{struct_project_node_a07baa39ee1b4faf8d57d150825152f1e}{status}}
+\item 
+struct \mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_project_node_a2807d8a60ed478d96b5886ba5611e2ed}{link}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+XOR Linked List node for projects (memory efficient) 
+
+This structure represents a node in an XOR linked list for projects. XOR linked lists use less memory by storing only one pointer per node instead of two (next and prev), using XOR of previous and next addresses. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_project_node_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_project_node_a120f5ea82fe69c0f01389e98fdd97f4e}\index{ProjectNode@{ProjectNode}!description@{description}}
+\index{description@{description}!ProjectNode@{ProjectNode}}
+\doxysubsubsection{\texorpdfstring{description}{description}}
+{\footnotesize\ttfamily \label{struct_project_node_a120f5ea82fe69c0f01389e98fdd97f4e} 
+char Project\+Node\+::description\mbox{[}\mbox{\hyperlink{pmanagement_8h_a2711b29ff61757961638bc0c721e2bc0}{MAX\+\_\+\+DESC\+\_\+\+LENGTH}}\mbox{]}}
+
+Project description \Hypertarget{struct_project_node_a7df9dfdb8deea5d487e9e49862c699f8}\index{ProjectNode@{ProjectNode}!endDate@{endDate}}
+\index{endDate@{endDate}!ProjectNode@{ProjectNode}}
+\doxysubsubsection{\texorpdfstring{endDate}{endDate}}
+{\footnotesize\ttfamily \label{struct_project_node_a7df9dfdb8deea5d487e9e49862c699f8} 
+time\+\_\+t Project\+Node\+::end\+Date}
+
+Project end date \Hypertarget{struct_project_node_a2807d8a60ed478d96b5886ba5611e2ed}\index{ProjectNode@{ProjectNode}!link@{link}}
+\index{link@{link}!ProjectNode@{ProjectNode}}
+\doxysubsubsection{\texorpdfstring{link}{link}}
+{\footnotesize\ttfamily \label{struct_project_node_a2807d8a60ed478d96b5886ba5611e2ed} 
+struct \mbox{\hyperlink{struct_project_node}{Project\+Node}}\texorpdfstring{$\ast$}{*} Project\+Node\+::link}
+
+XOR link containing prev XOR next address \Hypertarget{struct_project_node_ada1c127550ff3ab628b73a91e01cf95f}\index{ProjectNode@{ProjectNode}!name@{name}}
+\index{name@{name}!ProjectNode@{ProjectNode}}
+\doxysubsubsection{\texorpdfstring{name}{name}}
+{\footnotesize\ttfamily \label{struct_project_node_ada1c127550ff3ab628b73a91e01cf95f} 
+char Project\+Node\+::name\mbox{[}\mbox{\hyperlink{pmanagement_8h_a0c397a708cec89c74029582574516b30}{MAX\+\_\+\+NAME\+\_\+\+LENGTH}}\mbox{]}}
+
+Project name \Hypertarget{struct_project_node_a7fc376d5a350ae9dfd61808c4eb08bad}\index{ProjectNode@{ProjectNode}!objectives@{objectives}}
+\index{objectives@{objectives}!ProjectNode@{ProjectNode}}
+\doxysubsubsection{\texorpdfstring{objectives}{objectives}}
+{\footnotesize\ttfamily \label{struct_project_node_a7fc376d5a350ae9dfd61808c4eb08bad} 
+char Project\+Node\+::objectives\mbox{[}\mbox{\hyperlink{pmanagement_8h_a2711b29ff61757961638bc0c721e2bc0}{MAX\+\_\+\+DESC\+\_\+\+LENGTH}}\mbox{]}}
+
+Project objectives \Hypertarget{struct_project_node_a30080dda428b0d658cead0860fac6132}\index{ProjectNode@{ProjectNode}!projectId@{projectId}}
+\index{projectId@{projectId}!ProjectNode@{ProjectNode}}
+\doxysubsubsection{\texorpdfstring{projectId}{projectId}}
+{\footnotesize\ttfamily \label{struct_project_node_a30080dda428b0d658cead0860fac6132} 
+int Project\+Node\+::project\+Id}
+
+Unique identifier for the project \Hypertarget{struct_project_node_ab06f9868de2c5fbb0d03a819616eab45}\index{ProjectNode@{ProjectNode}!startDate@{startDate}}
+\index{startDate@{startDate}!ProjectNode@{ProjectNode}}
+\doxysubsubsection{\texorpdfstring{startDate}{startDate}}
+{\footnotesize\ttfamily \label{struct_project_node_ab06f9868de2c5fbb0d03a819616eab45} 
+time\+\_\+t Project\+Node\+::start\+Date}
+
+Project start date \Hypertarget{struct_project_node_a07baa39ee1b4faf8d57d150825152f1e}\index{ProjectNode@{ProjectNode}!status@{status}}
+\index{status@{status}!ProjectNode@{ProjectNode}}
+\doxysubsubsection{\texorpdfstring{status}{status}}
+{\footnotesize\ttfamily \label{struct_project_node_a07baa39ee1b4faf8d57d150825152f1e} 
+int Project\+Node\+::status}
+
+Project status\+: 0 = Planning, 1 = Active, 2 = Completed, 3 = Cancelled 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

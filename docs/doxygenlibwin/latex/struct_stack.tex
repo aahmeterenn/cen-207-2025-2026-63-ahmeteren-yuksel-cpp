@@ -1,0 +1,55 @@
+\doxysection{Stack Struct Reference}
+\hypertarget{struct_stack}{}\label{struct_stack}\index{Stack@{Stack}}
+
+
+\doxylink{struct_stack}{Stack} structure for undo/redo operations.  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for Stack\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=160pt]{struct_stack__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_undo_stack_node}{Undo\+Stack\+Node}} \mbox{\hyperlink{struct_stack_ad1c6fe78e44468a76aac873200fc9772}{items}} \mbox{[}\mbox{\hyperlink{pmanagement_8h_af94d2c1547a19bc8afb8f08e48847d1c}{UNDO\+\_\+\+STACK\+\_\+\+SIZE}}\mbox{]}
+\item 
+int \mbox{\hyperlink{struct_stack_ad62fb36816185f3eef3a6f735a61f54a}{top}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{struct_stack}{Stack} structure for undo/redo operations. 
+
+This structure implements a stack data structure for storing undo operations. Uses a fixed-\/size array for efficient memory usage. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_stack_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_stack_ad1c6fe78e44468a76aac873200fc9772}\index{Stack@{Stack}!items@{items}}
+\index{items@{items}!Stack@{Stack}}
+\doxysubsubsection{\texorpdfstring{items}{items}}
+{\footnotesize\ttfamily \label{struct_stack_ad1c6fe78e44468a76aac873200fc9772} 
+\mbox{\hyperlink{struct_undo_stack_node}{Undo\+Stack\+Node}} Stack\+::items\mbox{[}\mbox{\hyperlink{pmanagement_8h_af94d2c1547a19bc8afb8f08e48847d1c}{UNDO\+\_\+\+STACK\+\_\+\+SIZE}}\mbox{]}}
+
+Array of stack nodes \Hypertarget{struct_stack_ad62fb36816185f3eef3a6f735a61f54a}\index{Stack@{Stack}!top@{top}}
+\index{top@{top}!Stack@{Stack}}
+\doxysubsubsection{\texorpdfstring{top}{top}}
+{\footnotesize\ttfamily \label{struct_stack_ad62fb36816185f3eef3a6f735a61f54a} 
+int Stack\+::top}
+
+Index of the top element 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

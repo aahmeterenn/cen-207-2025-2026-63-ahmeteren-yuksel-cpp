@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classpmanagement_test" kind="class" language="C++" prot="public">
+    <compoundname>pmanagementTest</compoundname>
+    <basecompoundref refid="classtesting_1_1_test" prot="public" virt="non-virtual">testing::Test</basecompoundref>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classpmanagement_test_1a7e2890304cb8477f2bf8bbb905cd4d82" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void pmanagementTest::SetUp</definition>
+        <argsstring>() override</argsstring>
+        <name>SetUp</name>
+        <qualifiedname>pmanagementTest::SetUp</qualifiedname>
+        <reimplements refid="classtesting_1_1_test_1a8b38992669fb844864807cf32e416853">SetUp</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>SetUp method for mock Test class </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/pmanagement/pmanagement_test.cpp" line="276" column="10" bodyfile="src/tests/pmanagement/pmanagement_test.cpp" bodystart="276" bodyend="283"/>
+      </memberdef>
+      <memberdef kind="function" id="classpmanagement_test_1a022870c74fdca6cab53fce99d66d9bf4" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void pmanagementTest::TearDown</definition>
+        <argsstring>() override</argsstring>
+        <name>TearDown</name>
+        <qualifiedname>pmanagementTest::TearDown</qualifiedname>
+        <reimplements refid="classtesting_1_1_test_1aab3c02c9f81afe1357adfc45afccd474">TearDown</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>TearDown method for mock Test class </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/pmanagement/pmanagement_test.cpp" line="284" column="10" bodyfile="src/tests/pmanagement/pmanagement_test.cpp" bodystart="284" bodyend="291"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Test fixture class for Project Management Tool tests. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>pmanagementTest</label>
+        <link refid="classpmanagement_test"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>testing::Test</label>
+        <link refid="classtesting_1_1_test"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>pmanagementTest</label>
+        <link refid="classpmanagement_test"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>testing::Test</label>
+        <link refid="classtesting_1_1_test"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/tests/pmanagement/pmanagement_test.cpp" line="274" column="1" bodyfile="src/tests/pmanagement/pmanagement_test.cpp" bodystart="274" bodyend="292"/>
+    <listofallmembers>
+      <member refid="classpmanagement_test_1a7e2890304cb8477f2bf8bbb905cd4d82" prot="protected" virt="virtual"><scope>pmanagementTest</scope><name>SetUp</name></member>
+      <member refid="classpmanagement_test_1a022870c74fdca6cab53fce99d66d9bf4" prot="protected" virt="virtual"><scope>pmanagementTest</scope><name>TearDown</name></member>
+      <member refid="classtesting_1_1_test_1ad99dc9b12208fd4bffc367f0a1e3df1b" prot="public" virt="virtual"><scope>pmanagementTest</scope><name>~Test</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

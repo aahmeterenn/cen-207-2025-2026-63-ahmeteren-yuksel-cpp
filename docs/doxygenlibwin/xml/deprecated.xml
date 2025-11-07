@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="deprecated" kind="page">
+    <compoundname>deprecated</compoundname>
+    <title>Deprecated List</title>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><variablelist>
+<varlistentry><term>Member <ref refid="pmanagement_8cpp_1a388cf25e49b532c5b9c1bfd5ea5959c6" kindref="member">handleMenuKey</ref>  (int key, int selected, int optionCount)</term></varlistentry>
+<listitem><para><anchor id="deprecated_1_deprecated000001"/>Use <ref refid="pmanagement_8h_1a7296794878e3654c1865d3470743d14a" kindref="member">updateSelection()</ref> instead </para>
+<para><anchor id="deprecated_1_deprecated000002"/>Use <ref refid="pmanagement_8h_1a7296794878e3654c1865d3470743d14a" kindref="member">updateSelection()</ref> instead </para>
+</listitem>
+</variablelist>
+</para>
+    </detaileddescription>
+    <location file="deprecated"/>
+  </compounddef>
+</doxygen>

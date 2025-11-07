@@ -1,0 +1,63 @@
+\doxysection{Queue\+Node Struct Reference}
+\hypertarget{struct_queue_node}{}\label{struct_queue_node}\index{QueueNode@{QueueNode}}
+
+
+\doxylink{struct_queue}{Queue} node for task scheduling.  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for Queue\+Node\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=164pt]{struct_queue_node__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{struct_queue_node_a6cd724ac25fec2fe1a1576415c313ba2}{task\+Id}}
+\item 
+int \mbox{\hyperlink{struct_queue_node_a104563717754d961d44be1bc86e4f8d0}{priority}}
+\item 
+time\+\_\+t \mbox{\hyperlink{struct_queue_node_a28a51858452c2b348786c939a8635f5d}{scheduled\+Time}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{struct_queue}{Queue} node for task scheduling. 
+
+This structure represents a node in the task queue, containing task scheduling information. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_queue_node_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_queue_node_a104563717754d961d44be1bc86e4f8d0}\index{QueueNode@{QueueNode}!priority@{priority}}
+\index{priority@{priority}!QueueNode@{QueueNode}}
+\doxysubsubsection{\texorpdfstring{priority}{priority}}
+{\footnotesize\ttfamily \label{struct_queue_node_a104563717754d961d44be1bc86e4f8d0} 
+int Queue\+Node\+::priority}
+
+Priority of the task \Hypertarget{struct_queue_node_a28a51858452c2b348786c939a8635f5d}\index{QueueNode@{QueueNode}!scheduledTime@{scheduledTime}}
+\index{scheduledTime@{scheduledTime}!QueueNode@{QueueNode}}
+\doxysubsubsection{\texorpdfstring{scheduledTime}{scheduledTime}}
+{\footnotesize\ttfamily \label{struct_queue_node_a28a51858452c2b348786c939a8635f5d} 
+time\+\_\+t Queue\+Node\+::scheduled\+Time}
+
+Scheduled execution time \Hypertarget{struct_queue_node_a6cd724ac25fec2fe1a1576415c313ba2}\index{QueueNode@{QueueNode}!taskId@{taskId}}
+\index{taskId@{taskId}!QueueNode@{QueueNode}}
+\doxysubsubsection{\texorpdfstring{taskId}{taskId}}
+{\footnotesize\ttfamily \label{struct_queue_node_a6cd724ac25fec2fe1a1576415c313ba2} 
+int Queue\+Node\+::task\+Id}
+
+ID of the scheduled task 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

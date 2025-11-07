@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="struct_hash_table" kind="struct" language="C++" prot="public">
+    <compoundname>HashTable</compoundname>
+    <includes refid="pmanagement_8h" local="no">pmanagement.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_hash_table_1a52aea0bf790bca93da4c097a03988b43" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_hash_entry" kindref="compound">HashEntry</ref> *</type>
+        <definition>HashEntry* HashTable::buckets[HASH_TABLE_SIZE]</definition>
+        <argsstring>[HASH_TABLE_SIZE]</argsstring>
+        <name>buckets</name>
+        <qualifiedname>HashTable::buckets</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Array of hash table buckets </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="370" column="15" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="370" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_hash_table_1a1136fdb10c41f4d0515d447e20d795e7" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int HashTable::count</definition>
+        <argsstring></argsstring>
+        <name>count</name>
+        <qualifiedname>HashTable::count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Total number of entries in the hash table </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="371" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="371" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Hash table structure. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This structure implements a hash table with chaining for collision resolution, used for efficient user authentication. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>HashEntry</label>
+        <link refid="struct_hash_entry"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>+user</edgelabel>
+        </childnode>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+next</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HashTable</label>
+        <link refid="struct_hash_table"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>User</label>
+        <link refid="struct_user"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>+next</edgelabel>
+          <edgelabel>+prev</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="src/pmanagement/header/pmanagement.h" line="369" column="1" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="369" bodyend="372"/>
+    <listofallmembers>
+      <member refid="struct_hash_table_1a52aea0bf790bca93da4c097a03988b43" prot="public" virt="non-virtual"><scope>HashTable</scope><name>buckets</name></member>
+      <member refid="struct_hash_table_1a1136fdb10c41f4d0515d447e20d795e7" prot="public" virt="non-virtual"><scope>HashTable</scope><name>count</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,119 @@
+\doxysection{Task Struct Reference}
+\hypertarget{struct_task}{}\label{struct_task}\index{Task@{Task}}
+
+
+\doxylink{struct_task}{Task} structure.  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for Task\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=177pt]{struct_task__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{struct_task_a87d5de620e54ab4882ca230b35ac377e}{task\+Id}}
+\item 
+int \mbox{\hyperlink{struct_task_a6e208ebdbbb3564e754be44f37c880bb}{project\+Id}}
+\item 
+char \mbox{\hyperlink{struct_task_ae1aae42a9095f3a1d7c8656f6b0f616c}{title}} \mbox{[}\mbox{\hyperlink{pmanagement_8h_a0c397a708cec89c74029582574516b30}{MAX\+\_\+\+NAME\+\_\+\+LENGTH}}\mbox{]}
+\item 
+char \mbox{\hyperlink{struct_task_a7ca984a7a87f6ef39bc774bcac3e3213}{description}} \mbox{[}\mbox{\hyperlink{pmanagement_8h_a2711b29ff61757961638bc0c721e2bc0}{MAX\+\_\+\+DESC\+\_\+\+LENGTH}}\mbox{]}
+\item 
+int \mbox{\hyperlink{struct_task_a2623914eaac43da4043df33c8cd3dd12}{assigned\+To\+User\+Id}}
+\item 
+time\+\_\+t \mbox{\hyperlink{struct_task_a7a6e37cb79711a12b76129de2cc96169}{deadline}}
+\item 
+\mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8}{Task\+Status}} \mbox{\hyperlink{struct_task_aa54d3376b4b07ca6c9f80537c40ba5e7}{status}}
+\item 
+\mbox{\hyperlink{pmanagement_8h_aee057e5f06a7b2533e6f58bde34d15fa}{Task\+Priority}} \mbox{\hyperlink{struct_task_a70ffc0881d4de89601c893c2048493b5}{priority}}
+\item 
+int \mbox{\hyperlink{struct_task_aec3dae2f62473ca5feacc282a3ed6d82}{dependencies}} \mbox{[}10\mbox{]}
+\item 
+int \mbox{\hyperlink{struct_task_a3f495da129a541e77a0900ec07361e54}{dependency\+Count}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{struct_task}{Task} structure. 
+
+This structure represents a task in the project management system. Tasks belong to projects and can have dependencies on other tasks. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_task_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_task_a2623914eaac43da4043df33c8cd3dd12}\index{Task@{Task}!assignedToUserId@{assignedToUserId}}
+\index{assignedToUserId@{assignedToUserId}!Task@{Task}}
+\doxysubsubsection{\texorpdfstring{assignedToUserId}{assignedToUserId}}
+{\footnotesize\ttfamily \label{struct_task_a2623914eaac43da4043df33c8cd3dd12} 
+int Task\+::assigned\+To\+User\+Id}
+
+ID of the user assigned to this task \Hypertarget{struct_task_a7a6e37cb79711a12b76129de2cc96169}\index{Task@{Task}!deadline@{deadline}}
+\index{deadline@{deadline}!Task@{Task}}
+\doxysubsubsection{\texorpdfstring{deadline}{deadline}}
+{\footnotesize\ttfamily \label{struct_task_a7a6e37cb79711a12b76129de2cc96169} 
+time\+\_\+t Task\+::deadline}
+
+\doxylink{struct_task}{Task} deadline \Hypertarget{struct_task_aec3dae2f62473ca5feacc282a3ed6d82}\index{Task@{Task}!dependencies@{dependencies}}
+\index{dependencies@{dependencies}!Task@{Task}}
+\doxysubsubsection{\texorpdfstring{dependencies}{dependencies}}
+{\footnotesize\ttfamily \label{struct_task_aec3dae2f62473ca5feacc282a3ed6d82} 
+int Task\+::dependencies\mbox{[}10\mbox{]}}
+
+Array of task IDs this task depends on \Hypertarget{struct_task_a3f495da129a541e77a0900ec07361e54}\index{Task@{Task}!dependencyCount@{dependencyCount}}
+\index{dependencyCount@{dependencyCount}!Task@{Task}}
+\doxysubsubsection{\texorpdfstring{dependencyCount}{dependencyCount}}
+{\footnotesize\ttfamily \label{struct_task_a3f495da129a541e77a0900ec07361e54} 
+int Task\+::dependency\+Count}
+
+Number of dependencies \Hypertarget{struct_task_a7ca984a7a87f6ef39bc774bcac3e3213}\index{Task@{Task}!description@{description}}
+\index{description@{description}!Task@{Task}}
+\doxysubsubsection{\texorpdfstring{description}{description}}
+{\footnotesize\ttfamily \label{struct_task_a7ca984a7a87f6ef39bc774bcac3e3213} 
+char Task\+::description\mbox{[}\mbox{\hyperlink{pmanagement_8h_a2711b29ff61757961638bc0c721e2bc0}{MAX\+\_\+\+DESC\+\_\+\+LENGTH}}\mbox{]}}
+
+\doxylink{struct_task}{Task} description \Hypertarget{struct_task_a70ffc0881d4de89601c893c2048493b5}\index{Task@{Task}!priority@{priority}}
+\index{priority@{priority}!Task@{Task}}
+\doxysubsubsection{\texorpdfstring{priority}{priority}}
+{\footnotesize\ttfamily \label{struct_task_a70ffc0881d4de89601c893c2048493b5} 
+\mbox{\hyperlink{pmanagement_8h_aee057e5f06a7b2533e6f58bde34d15fa}{Task\+Priority}} Task\+::priority}
+
+Priority level of the task \Hypertarget{struct_task_a6e208ebdbbb3564e754be44f37c880bb}\index{Task@{Task}!projectId@{projectId}}
+\index{projectId@{projectId}!Task@{Task}}
+\doxysubsubsection{\texorpdfstring{projectId}{projectId}}
+{\footnotesize\ttfamily \label{struct_task_a6e208ebdbbb3564e754be44f37c880bb} 
+int Task\+::project\+Id}
+
+ID of the project this task belongs to \Hypertarget{struct_task_aa54d3376b4b07ca6c9f80537c40ba5e7}\index{Task@{Task}!status@{status}}
+\index{status@{status}!Task@{Task}}
+\doxysubsubsection{\texorpdfstring{status}{status}}
+{\footnotesize\ttfamily \label{struct_task_aa54d3376b4b07ca6c9f80537c40ba5e7} 
+\mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8}{Task\+Status}} Task\+::status}
+
+Current status of the task \Hypertarget{struct_task_a87d5de620e54ab4882ca230b35ac377e}\index{Task@{Task}!taskId@{taskId}}
+\index{taskId@{taskId}!Task@{Task}}
+\doxysubsubsection{\texorpdfstring{taskId}{taskId}}
+{\footnotesize\ttfamily \label{struct_task_a87d5de620e54ab4882ca230b35ac377e} 
+int Task\+::task\+Id}
+
+Unique identifier for the task \Hypertarget{struct_task_ae1aae42a9095f3a1d7c8656f6b0f616c}\index{Task@{Task}!title@{title}}
+\index{title@{title}!Task@{Task}}
+\doxysubsubsection{\texorpdfstring{title}{title}}
+{\footnotesize\ttfamily \label{struct_task_ae1aae42a9095f3a1d7c8656f6b0f616c} 
+char Task\+::title\mbox{[}\mbox{\hyperlink{pmanagement_8h_a0c397a708cec89c74029582574516b30}{MAX\+\_\+\+NAME\+\_\+\+LENGTH}}\mbox{]}}
+
+\doxylink{struct_task}{Task} title 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

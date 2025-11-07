@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="struct_progress_record" kind="struct" language="C++" prot="public">
+    <compoundname>ProgressRecord</compoundname>
+    <includes refid="pmanagement_8h" local="no">pmanagement.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_progress_record_1afcd92dac6ee9635ff8b7075c46ad0dc7" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int ProgressRecord::taskId</definition>
+        <argsstring></argsstring>
+        <name>taskId</name>
+        <qualifiedname>ProgressRecord::taskId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>ID of the task whose status changed </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="382" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="382" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_progress_record_1a2bb607e6d6998201b2d0a02dc06fc387" prot="public" static="no" mutable="no">
+        <type>time_t</type>
+        <definition>time_t ProgressRecord::timestamp</definition>
+        <argsstring></argsstring>
+        <name>timestamp</name>
+        <qualifiedname>ProgressRecord::timestamp</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Timestamp when the change occurred </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="383" column="12" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="383" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_progress_record_1a5cba634720b1a0054ae8235544e5510b" prot="public" static="no" mutable="no">
+        <type><ref refid="pmanagement_8h_1aacda182df7dba8ce63a50654d7232ba8" kindref="member">TaskStatus</ref></type>
+        <definition>TaskStatus ProgressRecord::oldStatus</definition>
+        <argsstring></argsstring>
+        <name>oldStatus</name>
+        <qualifiedname>ProgressRecord::oldStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Previous status of the task </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="384" column="16" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="384" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_progress_record_1a687a98d1dc1ddcf1a76a61cb01052917" prot="public" static="no" mutable="no">
+        <type><ref refid="pmanagement_8h_1aacda182df7dba8ce63a50654d7232ba8" kindref="member">TaskStatus</ref></type>
+        <definition>TaskStatus ProgressRecord::newStatus</definition>
+        <argsstring></argsstring>
+        <name>newStatus</name>
+        <qualifiedname>ProgressRecord::newStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>New status of the task </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="385" column="16" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="385" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_progress_record_1a6e6916d4f2fcaf3e5dbdaec777629d30" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int ProgressRecord::userId</definition>
+        <argsstring></argsstring>
+        <name>userId</name>
+        <qualifiedname>ProgressRecord::userId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>ID of the user who made the change </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="386" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="386" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Progress record structure. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This structure represents a record of a task status change, used for tracking progress history. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>ProgressRecord</label>
+        <link refid="struct_progress_record"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/pmanagement/header/pmanagement.h" line="381" column="1" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="381" bodyend="387"/>
+    <listofallmembers>
+      <member refid="struct_progress_record_1a687a98d1dc1ddcf1a76a61cb01052917" prot="public" virt="non-virtual"><scope>ProgressRecord</scope><name>newStatus</name></member>
+      <member refid="struct_progress_record_1a5cba634720b1a0054ae8235544e5510b" prot="public" virt="non-virtual"><scope>ProgressRecord</scope><name>oldStatus</name></member>
+      <member refid="struct_progress_record_1afcd92dac6ee9635ff8b7075c46ad0dc7" prot="public" virt="non-virtual"><scope>ProgressRecord</scope><name>taskId</name></member>
+      <member refid="struct_progress_record_1a2bb607e6d6998201b2d0a02dc06fc387" prot="public" virt="non-virtual"><scope>ProgressRecord</scope><name>timestamp</name></member>
+      <member refid="struct_progress_record_1a6e6916d4f2fcaf3e5dbdaec777629d30" prot="public" virt="non-virtual"><scope>ProgressRecord</scope><name>userId</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

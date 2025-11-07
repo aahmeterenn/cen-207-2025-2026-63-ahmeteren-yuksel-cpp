@@ -1,0 +1,55 @@
+\doxysection{Hash\+Table Struct Reference}
+\hypertarget{struct_hash_table}{}\label{struct_hash_table}\index{HashTable@{HashTable}}
+
+
+Hash table structure.  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for Hash\+Table\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=190pt]{struct_hash_table__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_hash_entry}{Hash\+Entry}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_hash_table_a52aea0bf790bca93da4c097a03988b43}{buckets}} \mbox{[}\mbox{\hyperlink{pmanagement_8h_abfd8510b1fadf533d685965730e2969b}{HASH\+\_\+\+TABLE\+\_\+\+SIZE}}\mbox{]}
+\item 
+int \mbox{\hyperlink{struct_hash_table_a1136fdb10c41f4d0515d447e20d795e7}{count}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Hash table structure. 
+
+This structure implements a hash table with chaining for collision resolution, used for efficient user authentication. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_hash_table_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_hash_table_a52aea0bf790bca93da4c097a03988b43}\index{HashTable@{HashTable}!buckets@{buckets}}
+\index{buckets@{buckets}!HashTable@{HashTable}}
+\doxysubsubsection{\texorpdfstring{buckets}{buckets}}
+{\footnotesize\ttfamily \label{struct_hash_table_a52aea0bf790bca93da4c097a03988b43} 
+\mbox{\hyperlink{struct_hash_entry}{Hash\+Entry}}\texorpdfstring{$\ast$}{*} Hash\+Table\+::buckets\mbox{[}\mbox{\hyperlink{pmanagement_8h_abfd8510b1fadf533d685965730e2969b}{HASH\+\_\+\+TABLE\+\_\+\+SIZE}}\mbox{]}}
+
+Array of hash table buckets \Hypertarget{struct_hash_table_a1136fdb10c41f4d0515d447e20d795e7}\index{HashTable@{HashTable}!count@{count}}
+\index{count@{count}!HashTable@{HashTable}}
+\doxysubsubsection{\texorpdfstring{count}{count}}
+{\footnotesize\ttfamily \label{struct_hash_table_a1136fdb10c41f4d0515d447e20d795e7} 
+int Hash\+Table\+::count}
+
+Total number of entries in the hash table 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

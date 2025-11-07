@@ -1,0 +1,71 @@
+\doxysection{Sparse\+Matrix\+Node Struct Reference}
+\hypertarget{struct_sparse_matrix_node}{}\label{struct_sparse_matrix_node}\index{SparseMatrixNode@{SparseMatrixNode}}
+
+
+Sparse Matrix node for project-\/task relationships.  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for Sparse\+Matrix\+Node\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=218pt]{struct_sparse_matrix_node__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{struct_sparse_matrix_node_a8ce2dd51e0bbd9c85a7321a8f27cd41a}{row}}
+\item 
+int \mbox{\hyperlink{struct_sparse_matrix_node_aa07ce50534b765e8bbba0ea5063acb67}{col}}
+\item 
+int \mbox{\hyperlink{struct_sparse_matrix_node_a641c08437403335c5a32408ef2c7099e}{value}}
+\item 
+struct \mbox{\hyperlink{struct_sparse_matrix_node}{Sparse\+Matrix\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_sparse_matrix_node_a02643a9df51e133bbb4f8ddcc02fd04a}{next}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Sparse Matrix node for project-\/task relationships. 
+
+This structure represents a node in a sparse matrix implementation for efficiently storing relationships between projects and tasks without requiring a full matrix allocation. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_sparse_matrix_node_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_sparse_matrix_node_aa07ce50534b765e8bbba0ea5063acb67}\index{SparseMatrixNode@{SparseMatrixNode}!col@{col}}
+\index{col@{col}!SparseMatrixNode@{SparseMatrixNode}}
+\doxysubsubsection{\texorpdfstring{col}{col}}
+{\footnotesize\ttfamily \label{struct_sparse_matrix_node_aa07ce50534b765e8bbba0ea5063acb67} 
+int Sparse\+Matrix\+Node\+::col}
+
+Column index (\doxylink{struct_task}{Task} ID) \Hypertarget{struct_sparse_matrix_node_a02643a9df51e133bbb4f8ddcc02fd04a}\index{SparseMatrixNode@{SparseMatrixNode}!next@{next}}
+\index{next@{next}!SparseMatrixNode@{SparseMatrixNode}}
+\doxysubsubsection{\texorpdfstring{next}{next}}
+{\footnotesize\ttfamily \label{struct_sparse_matrix_node_a02643a9df51e133bbb4f8ddcc02fd04a} 
+struct \mbox{\hyperlink{struct_sparse_matrix_node}{Sparse\+Matrix\+Node}}\texorpdfstring{$\ast$}{*} Sparse\+Matrix\+Node\+::next}
+
+Pointer to the next node in the linked list \Hypertarget{struct_sparse_matrix_node_a8ce2dd51e0bbd9c85a7321a8f27cd41a}\index{SparseMatrixNode@{SparseMatrixNode}!row@{row}}
+\index{row@{row}!SparseMatrixNode@{SparseMatrixNode}}
+\doxysubsubsection{\texorpdfstring{row}{row}}
+{\footnotesize\ttfamily \label{struct_sparse_matrix_node_a8ce2dd51e0bbd9c85a7321a8f27cd41a} 
+int Sparse\+Matrix\+Node\+::row}
+
+Row index (Project ID) \Hypertarget{struct_sparse_matrix_node_a641c08437403335c5a32408ef2c7099e}\index{SparseMatrixNode@{SparseMatrixNode}!value@{value}}
+\index{value@{value}!SparseMatrixNode@{SparseMatrixNode}}
+\doxysubsubsection{\texorpdfstring{value}{value}}
+{\footnotesize\ttfamily \label{struct_sparse_matrix_node_a641c08437403335c5a32408ef2c7099e} 
+int Sparse\+Matrix\+Node\+::value}
+
+Relationship weight or count 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

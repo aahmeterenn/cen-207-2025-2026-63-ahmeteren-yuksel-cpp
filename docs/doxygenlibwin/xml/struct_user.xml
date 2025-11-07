@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="struct_user" kind="struct" language="C++" prot="public">
+    <compoundname>User</compoundname>
+    <includes refid="pmanagement_8h" local="no">pmanagement.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_user_1a5986b220d29c26d9f8bcd8a31b404a76" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int User::userId</definition>
+        <argsstring></argsstring>
+        <name>userId</name>
+        <qualifiedname>User::userId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Unique identifier for the user </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="152" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="152" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_user_1a3b7328baf0559600f463770a531d87ac" prot="public" static="no" mutable="no">
+        <type>char</type>
+        <definition>char User::username[MAX_USERNAME_LENGTH]</definition>
+        <argsstring>[MAX_USERNAME_LENGTH]</argsstring>
+        <name>username</name>
+        <qualifiedname>User::username</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Username for authentication </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="153" column="10" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="153" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_user_1ab5be5b926bfd6a2bb4fc67d2387f6762" prot="public" static="no" mutable="no">
+        <type>char</type>
+        <definition>char User::password[MAX_PASSWORD_LENGTH]</definition>
+        <argsstring>[MAX_PASSWORD_LENGTH]</argsstring>
+        <name>password</name>
+        <qualifiedname>User::password</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Password for authentication (should be hashed) </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="154" column="10" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="154" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_user_1ab991e7fe2b0925ea61a6b36ac062e5ac" prot="public" static="no" mutable="no">
+        <type>char</type>
+        <definition>char User::fullName[MAX_NAME_LENGTH]</definition>
+        <argsstring>[MAX_NAME_LENGTH]</argsstring>
+        <name>fullName</name>
+        <qualifiedname>User::fullName</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Full name of the user </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="155" column="10" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="155" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_user_1a2ec7c3e3fddee7bd3d9ef64f7df3c808" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int User::role</definition>
+        <argsstring></argsstring>
+        <name>role</name>
+        <qualifiedname>User::role</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><ref refid="struct_user" kindref="compound">User</ref> role: 0 = Team Member, 1 = Project Manager </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="156" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_user_1ae83adce10c90cd821090c855f2c46369" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="struct_user" kindref="compound">User</ref> *</type>
+        <definition>struct User* User::next</definition>
+        <argsstring></argsstring>
+        <name>next</name>
+        <qualifiedname>User::next</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Pointer to the next user in the list </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="157" column="16" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="157" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_user_1ac2282ecce100c14a9e68d232e1a8ad17" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="struct_user" kindref="compound">User</ref> *</type>
+        <definition>struct User* User::prev</definition>
+        <argsstring></argsstring>
+        <name>prev</name>
+        <qualifiedname>User::prev</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Pointer to the previous user in the list </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="158" column="16" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="158" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="struct_user" kindref="compound">User</ref> structure for authentication and authorization. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This structure represents a user in the system and maintains user credentials and role information. Users are linked in a doubly-linked list structure. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>User</label>
+        <link refid="struct_user"/>
+        <childnode refid="1" relation="usage">
+          <edgelabel>+next</edgelabel>
+          <edgelabel>+prev</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="src/pmanagement/header/pmanagement.h" line="151" column="1" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="151" bodyend="159"/>
+    <listofallmembers>
+      <member refid="struct_user_1ab991e7fe2b0925ea61a6b36ac062e5ac" prot="public" virt="non-virtual"><scope>User</scope><name>fullName</name></member>
+      <member refid="struct_user_1ae83adce10c90cd821090c855f2c46369" prot="public" virt="non-virtual"><scope>User</scope><name>next</name></member>
+      <member refid="struct_user_1ab5be5b926bfd6a2bb4fc67d2387f6762" prot="public" virt="non-virtual"><scope>User</scope><name>password</name></member>
+      <member refid="struct_user_1ac2282ecce100c14a9e68d232e1a8ad17" prot="public" virt="non-virtual"><scope>User</scope><name>prev</name></member>
+      <member refid="struct_user_1a2ec7c3e3fddee7bd3d9ef64f7df3c808" prot="public" virt="non-virtual"><scope>User</scope><name>role</name></member>
+      <member refid="struct_user_1a5986b220d29c26d9f8bcd8a31b404a76" prot="public" virt="non-virtual"><scope>User</scope><name>userId</name></member>
+      <member refid="struct_user_1a3b7328baf0559600f463770a531d87ac" prot="public" virt="non-virtual"><scope>User</scope><name>username</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

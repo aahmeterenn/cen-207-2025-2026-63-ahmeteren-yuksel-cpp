@@ -2,8 +2,12 @@
 # chmod +x 7-build-app.sh
 # ./7-build-app.sh
 
-# Get the current directory path
+# Exit immediately if a command fails and treat unset variables as errors
+set -euo pipefail
+
+# Get the current directory path and move there so all relative paths work
 currentDir=$(dirname "$(readlink -f "$0")")
+cd "$currentDir"
 
 echo "Deletion File Processed with Clean Project Script on Windows Part"
 
@@ -12,9 +16,9 @@ rm -rf "out"
 rm -rf "release_linux"
 rm -rf "publish_linux"
 rm -rf "build_linux"
-mkdir "publish_linux"
-mkdir "release_linux"
-mkdir "build_linux"
+mkdir -p "publish_linux"
+mkdir -p "release_linux"
+mkdir -p "build_linux"
 
 echo "Delete the 'docs' folder and its contents"
 rm -rf "docs/coverxygenliblinux"
@@ -24,18 +28,18 @@ rm -rf "docs/coveragereporttestlinux"
 rm -rf "docs/doxygenliblinux"
 rm -rf "docs/doxygentestlinux"
 rm -rf "docs/testresultslinux"
-mkdir "docs"
-mkdir "docs/coverxygenliblinux"
-mkdir "docs/coverxygentestlinux"
-mkdir "docs/coveragereportliblinux"
-mkdir "docs/coveragereporttestlinux"
-mkdir "docs/doxygenliblinux"
-mkdir "docs/doxygentestlinux"
-mkdir "docs/testresultslinux"
+mkdir -p "docs"
+mkdir -p "docs/coverxygenliblinux"
+mkdir -p "docs/coverxygentestlinux"
+mkdir -p "docs/coveragereportliblinux"
+mkdir -p "docs/coveragereporttestlinux"
+mkdir -p "docs/doxygenliblinux"
+mkdir -p "docs/doxygentestlinux"
+mkdir -p "docs/testresultslinux"
 
 echo "Delete the 'site' folder and its contents"
 #rm -rf "site"
-mkdir "site"
+mkdir -p "site"
 
 echo "Folders are Recreated successfully."
 
@@ -93,10 +97,20 @@ lcov --rc lcov_branch_coverage=1 --remove coverage_linux.info 'tests/*' --output
 lcov --rc lcov_branch_coverage=1 --list coverage_linux.info
 
 echo "Generate Test Report"
-reportgenerator "-title:pmanagement Library Unit Test Coverage Report (Linux)" "-reports:**/coverage_linux.info" "-targetdir:docs/coveragereportliblinux" "-reporttypes:Html" 
-
-"-sourcedirs:src/utility/src;src/utility/header;src/pmanagement/src;src/pmanagement/header;src/pmanagementapp/src;src/pmanagementapp/header;src/tests/utility;src/tests/pmanagement" "-filefilters:-*minkernel\*;-*gtest*;-*a\_work\*;-*gtest-*;-*gtest.cc;-*gtest.h;-*build*" "-historydir:report_test_hist_linux"
-reportgenerator "-reports:**/coverage_linux.info" "-targetdir:assets/codecoverageliblinux" "-reporttypes:Badges" "-sourcedirs:src/utility/src;src/utility/header;src/pmanagement/src;src/pmanagement/header;src/pmanagementapp/src;src/pmanagementapp/header;src/tests/utility;src/tests/pmanagement" "-filefilters:-*minkernel\*;-*gtest*;-*a\_work\*;-*gtest-*;-*gtest.cc;-*gtest.h;-*build*"
+reportgenerator \
+  "-title:pmanagement Library Unit Test Coverage Report (Linux)" \
+  "-reports:**/coverage_linux.info" \
+  "-targetdir:docs/coveragereportliblinux" \
+  "-reporttypes:Html" \
+  "-sourcedirs:src/utility/src;src/utility/header;src/pmanagement/src;src/pmanagement/header;src/pmanagementapp/src;src/pmanagementapp/header;src/tests/utility;src/tests/pmanagement" \
+  "-filefilters:-*minkernel\*;-*gtest*;-*a\_work\*;-*gtest-*;-*gtest.cc;-*gtest.h;-*build*" \
+  "-historydir:report_test_hist_linux"
+reportgenerator \
+  "-reports:**/coverage_linux.info" \
+  "-targetdir:assets/codecoverageliblinux" \
+  "-reporttypes:Badges" \
+  "-sourcedirs:src/utility/src;src/utility/header;src/pmanagement/src;src/pmanagement/header;src/pmanagementapp/src;src/pmanagementapp/header;src/tests/utility;src/tests/pmanagement" \
+  "-filefilters:-*minkernel\*;-*gtest*;-*a\_work\*;-*gtest-*;-*gtest.cc;-*gtest.h;-*build*"
 
 echo "Copy the 'assets' folder and its contents to 'docs' recursively"
 cp -R assets "docs/assets"

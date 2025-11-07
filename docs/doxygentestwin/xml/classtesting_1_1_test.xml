@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classtesting_1_1_test" kind="class" language="C++" prot="public">
+    <compoundname>testing::Test</compoundname>
+    <derivedcompoundref refid="classpmanagement_test" prot="public" virt="non-virtual">pmanagementTest</derivedcompoundref>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classtesting_1_1_test_1ad99dc9b12208fd4bffc367f0a1e3df1b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type></type>
+        <definition>virtual testing::Test::~Test</definition>
+        <argsstring>()</argsstring>
+        <name>~Test</name>
+        <qualifiedname>testing::Test::~Test</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Virtual destructor for mock <ref refid="classtesting_1_1_test" kindref="compound">Test</ref> class </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/pmanagement/pmanagement_test.cpp" line="33" column="17" bodyfile="src/tests/pmanagement/pmanagement_test.cpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="function" id="classtesting_1_1_test_1a8b38992669fb844864807cf32e416853" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void testing::Test::SetUp</definition>
+        <argsstring>()</argsstring>
+        <name>SetUp</name>
+        <qualifiedname>testing::Test::SetUp</qualifiedname>
+        <reimplementedby refid="classpmanagement_test_1a7e2890304cb8477f2bf8bbb905cd4d82">SetUp</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>SetUp method for mock <ref refid="classtesting_1_1_test" kindref="compound">Test</ref> class </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/pmanagement/pmanagement_test.cpp" line="34" column="22" bodyfile="src/tests/pmanagement/pmanagement_test.cpp" bodystart="34" bodyend="33"/>
+      </memberdef>
+      <memberdef kind="function" id="classtesting_1_1_test_1aab3c02c9f81afe1357adfc45afccd474" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void testing::Test::TearDown</definition>
+        <argsstring>()</argsstring>
+        <name>TearDown</name>
+        <qualifiedname>testing::Test::TearDown</qualifiedname>
+        <reimplementedby refid="classpmanagement_test_1a022870c74fdca6cab53fce99d66d9bf4">TearDown</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>TearDown method for mock <ref refid="classtesting_1_1_test" kindref="compound">Test</ref> class </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/pmanagement/pmanagement_test.cpp" line="35" column="22" bodyfile="src/tests/pmanagement/pmanagement_test.cpp" bodystart="35" bodyend="34"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>pmanagementTest</label>
+        <link refid="classpmanagement_test"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>testing::Test</label>
+        <link refid="classtesting_1_1_test"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>testing::Test</label>
+        <link refid="classtesting_1_1_test"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/tests/pmanagement/pmanagement_test.cpp" line="31" column="5" bodyfile="src/tests/pmanagement/pmanagement_test.cpp" bodystart="31" bodyend="36"/>
+    <listofallmembers>
+      <member refid="classtesting_1_1_test_1a8b38992669fb844864807cf32e416853" prot="public" virt="virtual"><scope>testing::Test</scope><name>SetUp</name></member>
+      <member refid="classtesting_1_1_test_1aab3c02c9f81afe1357adfc45afccd474" prot="public" virt="virtual"><scope>testing::Test</scope><name>TearDown</name></member>
+      <member refid="classtesting_1_1_test_1ad99dc9b12208fd4bffc367f0a1e3df1b" prot="public" virt="virtual"><scope>testing::Test</scope><name>~Test</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

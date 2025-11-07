@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="struct_heap_node" kind="struct" language="C++" prot="public">
+    <compoundname>HeapNode</compoundname>
+    <includes refid="pmanagement_8h" local="no">pmanagement.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_heap_node_1a3cbbc9309c5e3787741e68ac0503297c" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int HeapNode::taskId</definition>
+        <argsstring></argsstring>
+        <name>taskId</name>
+        <qualifiedname>HeapNode::taskId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>ID of the task </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="303" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="303" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_heap_node_1abdbce6d9a72c5c23cdb2d1b942e18908" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int HeapNode::priority</definition>
+        <argsstring></argsstring>
+        <name>priority</name>
+        <qualifiedname>HeapNode::priority</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Priority of the task </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="304" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="304" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_heap_node_1a1ad87e376669ffdf7d78f499797a99ec" prot="public" static="no" mutable="no">
+        <type>time_t</type>
+        <definition>time_t HeapNode::deadline</definition>
+        <argsstring></argsstring>
+        <name>deadline</name>
+        <qualifiedname>HeapNode::deadline</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><ref refid="struct_task" kindref="compound">Task</ref> deadline </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="305" column="12" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="305" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="struct_heap" kindref="compound">Heap</ref> node for priority-based task management. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This structure represents a node in the min-heap used for priority-based task management. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>HeapNode</label>
+        <link refid="struct_heap_node"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/pmanagement/header/pmanagement.h" line="302" column="1" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="302" bodyend="306"/>
+    <listofallmembers>
+      <member refid="struct_heap_node_1a1ad87e376669ffdf7d78f499797a99ec" prot="public" virt="non-virtual"><scope>HeapNode</scope><name>deadline</name></member>
+      <member refid="struct_heap_node_1abdbce6d9a72c5c23cdb2d1b942e18908" prot="public" virt="non-virtual"><scope>HeapNode</scope><name>priority</name></member>
+      <member refid="struct_heap_node_1a3cbbc9309c5e3787741e68ac0503297c" prot="public" virt="non-virtual"><scope>HeapNode</scope><name>taskId</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="struct_queue_node" kind="struct" language="C++" prot="public">
+    <compoundname>QueueNode</compoundname>
+    <includes refid="pmanagement_8h" local="no">pmanagement.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_queue_node_1a6cd724ac25fec2fe1a1576415c313ba2" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QueueNode::taskId</definition>
+        <argsstring></argsstring>
+        <name>taskId</name>
+        <qualifiedname>QueueNode::taskId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>ID of the scheduled task </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="276" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="276" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_queue_node_1a104563717754d961d44be1bc86e4f8d0" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QueueNode::priority</definition>
+        <argsstring></argsstring>
+        <name>priority</name>
+        <qualifiedname>QueueNode::priority</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Priority of the task </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="277" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="277" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_queue_node_1a28a51858452c2b348786c939a8635f5d" prot="public" static="no" mutable="no">
+        <type>time_t</type>
+        <definition>time_t QueueNode::scheduledTime</definition>
+        <argsstring></argsstring>
+        <name>scheduledTime</name>
+        <qualifiedname>QueueNode::scheduledTime</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Scheduled execution time </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="278" column="12" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="278" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="struct_queue" kindref="compound">Queue</ref> node for task scheduling. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This structure represents a node in the task queue, containing task scheduling information. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>QueueNode</label>
+        <link refid="struct_queue_node"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/pmanagement/header/pmanagement.h" line="275" column="1" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="275" bodyend="279"/>
+    <listofallmembers>
+      <member refid="struct_queue_node_1a104563717754d961d44be1bc86e4f8d0" prot="public" virt="non-virtual"><scope>QueueNode</scope><name>priority</name></member>
+      <member refid="struct_queue_node_1a28a51858452c2b348786c939a8635f5d" prot="public" virt="non-virtual"><scope>QueueNode</scope><name>scheduledTime</name></member>
+      <member refid="struct_queue_node_1a6cd724ac25fec2fe1a1576415c313ba2" prot="public" virt="non-virtual"><scope>QueueNode</scope><name>taskId</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

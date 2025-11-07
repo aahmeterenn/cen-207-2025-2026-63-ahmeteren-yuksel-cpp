@@ -1,0 +1,79 @@
+\doxysection{Graph\+Node Struct Reference}
+\hypertarget{struct_graph_node}{}\label{struct_graph_node}\index{GraphNode@{GraphNode}}
+
+
+\doxylink{struct_graph}{Graph} node for BFS/\+DFS (project dependencies)  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for Graph\+Node\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=233pt]{struct_graph_node__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{struct_graph_node_af7d306db909e33d9173629d0f77eaf20}{project\+Id}}
+\item 
+struct \mbox{\hyperlink{struct_graph_node}{Graph\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_graph_node_aac3f1fea17ea1c4d754b926c3c1096ce}{neighbors}}
+\item 
+int \mbox{\hyperlink{struct_graph_node_a165686a3090daabdb9829ca45d210d02}{neighbor\+Count}}
+\item 
+int \mbox{\hyperlink{struct_graph_node_a3f9e9252857804a571f1c3ce89ade879}{capacity}}
+\item 
+int \mbox{\hyperlink{struct_graph_node_abaf7a97888c3f0e5edb877e03e73edcb}{visited}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{struct_graph}{Graph} node for BFS/\+DFS (project dependencies) 
+
+This structure represents a node in the graph used for analyzing project dependencies using BFS and DFS algorithms. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_graph_node_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_graph_node_a3f9e9252857804a571f1c3ce89ade879}\index{GraphNode@{GraphNode}!capacity@{capacity}}
+\index{capacity@{capacity}!GraphNode@{GraphNode}}
+\doxysubsubsection{\texorpdfstring{capacity}{capacity}}
+{\footnotesize\ttfamily \label{struct_graph_node_a3f9e9252857804a571f1c3ce89ade879} 
+int Graph\+Node\+::capacity}
+
+Maximum capacity for neighbors array \Hypertarget{struct_graph_node_a165686a3090daabdb9829ca45d210d02}\index{GraphNode@{GraphNode}!neighborCount@{neighborCount}}
+\index{neighborCount@{neighborCount}!GraphNode@{GraphNode}}
+\doxysubsubsection{\texorpdfstring{neighborCount}{neighborCount}}
+{\footnotesize\ttfamily \label{struct_graph_node_a165686a3090daabdb9829ca45d210d02} 
+int Graph\+Node\+::neighbor\+Count}
+
+Current number of neighbors \Hypertarget{struct_graph_node_aac3f1fea17ea1c4d754b926c3c1096ce}\index{GraphNode@{GraphNode}!neighbors@{neighbors}}
+\index{neighbors@{neighbors}!GraphNode@{GraphNode}}
+\doxysubsubsection{\texorpdfstring{neighbors}{neighbors}}
+{\footnotesize\ttfamily \label{struct_graph_node_aac3f1fea17ea1c4d754b926c3c1096ce} 
+struct \mbox{\hyperlink{struct_graph_node}{Graph\+Node}}\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} Graph\+Node\+::neighbors}
+
+Array of pointers to neighbor nodes \Hypertarget{struct_graph_node_af7d306db909e33d9173629d0f77eaf20}\index{GraphNode@{GraphNode}!projectId@{projectId}}
+\index{projectId@{projectId}!GraphNode@{GraphNode}}
+\doxysubsubsection{\texorpdfstring{projectId}{projectId}}
+{\footnotesize\ttfamily \label{struct_graph_node_af7d306db909e33d9173629d0f77eaf20} 
+int Graph\+Node\+::project\+Id}
+
+ID of the project represented by this node \Hypertarget{struct_graph_node_abaf7a97888c3f0e5edb877e03e73edcb}\index{GraphNode@{GraphNode}!visited@{visited}}
+\index{visited@{visited}!GraphNode@{GraphNode}}
+\doxysubsubsection{\texorpdfstring{visited}{visited}}
+{\footnotesize\ttfamily \label{struct_graph_node_abaf7a97888c3f0e5edb877e03e73edcb} 
+int Graph\+Node\+::visited}
+
+Flag used for BFS/\+DFS traversal 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

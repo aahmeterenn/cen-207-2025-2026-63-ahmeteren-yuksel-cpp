@@ -1,0 +1,63 @@
+\doxysection{Heap Struct Reference}
+\hypertarget{struct_heap}{}\label{struct_heap}\index{Heap@{Heap}}
+
+
+Min \doxylink{struct_heap}{Heap} structure for priority task management.  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for Heap\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=141pt]{struct_heap__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_heap_node}{Heap\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_heap_af6f1b920d9e22bd0c93c1f03db8b9d96}{array}}
+\item 
+int \mbox{\hyperlink{struct_heap_ac291cf589f86e95198621d33e21a05a6}{size}}
+\item 
+int \mbox{\hyperlink{struct_heap_a96f55831332665f95d0231ee59311246}{capacity}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Min \doxylink{struct_heap}{Heap} structure for priority task management. 
+
+This structure implements a min-\/heap data structure for efficiently managing tasks based on priority and deadline. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_heap_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_heap_af6f1b920d9e22bd0c93c1f03db8b9d96}\index{Heap@{Heap}!array@{array}}
+\index{array@{array}!Heap@{Heap}}
+\doxysubsubsection{\texorpdfstring{array}{array}}
+{\footnotesize\ttfamily \label{struct_heap_af6f1b920d9e22bd0c93c1f03db8b9d96} 
+\mbox{\hyperlink{struct_heap_node}{Heap\+Node}}\texorpdfstring{$\ast$}{*} Heap\+::array}
+
+Dynamic array storing heap nodes \Hypertarget{struct_heap_a96f55831332665f95d0231ee59311246}\index{Heap@{Heap}!capacity@{capacity}}
+\index{capacity@{capacity}!Heap@{Heap}}
+\doxysubsubsection{\texorpdfstring{capacity}{capacity}}
+{\footnotesize\ttfamily \label{struct_heap_a96f55831332665f95d0231ee59311246} 
+int Heap\+::capacity}
+
+Maximum capacity of the heap \Hypertarget{struct_heap_ac291cf589f86e95198621d33e21a05a6}\index{Heap@{Heap}!size@{size}}
+\index{size@{size}!Heap@{Heap}}
+\doxysubsubsection{\texorpdfstring{size}{size}}
+{\footnotesize\ttfamily \label{struct_heap_ac291cf589f86e95198621d33e21a05a6} 
+int Heap\+::size}
+
+Current number of elements in the heap 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

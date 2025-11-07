@@ -1,0 +1,95 @@
+\doxysection{Report Struct Reference}
+\hypertarget{struct_report}{}\label{struct_report}\index{Report@{Report}}
+
+
+\doxylink{struct_report}{Report} structure.  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for Report\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=195pt]{struct_report__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{struct_report_a3d74cdac5db4c12a6ef1529faba621a2}{report\+Id}}
+\item 
+int \mbox{\hyperlink{struct_report_af94d519d81e6dab251d583b5ce45ce13}{project\+Id}}
+\item 
+time\+\_\+t \mbox{\hyperlink{struct_report_a3f395bf08eabf93022f7ed84fc958588}{generated\+Date}}
+\item 
+int \mbox{\hyperlink{struct_report_a11be81f4bbcbf760c9d9616689cfb576}{completed\+Tasks}}
+\item 
+int \mbox{\hyperlink{struct_report_a5ae54ff4aad9fb1748b5d534a51b5b4a}{pending\+Tasks}}
+\item 
+int \mbox{\hyperlink{struct_report_a8e947c35915fb711ef3af5c642235e05}{in\+Progress\+Tasks}}
+\item 
+double \mbox{\hyperlink{struct_report_aaa7b3ecd05cd77d68a3355d7029e598e}{completion\+Percentage}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{struct_report}{Report} structure. 
+
+This structure represents a project status report containing task statistics and completion information. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_report_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_report_a11be81f4bbcbf760c9d9616689cfb576}\index{Report@{Report}!completedTasks@{completedTasks}}
+\index{completedTasks@{completedTasks}!Report@{Report}}
+\doxysubsubsection{\texorpdfstring{completedTasks}{completedTasks}}
+{\footnotesize\ttfamily \label{struct_report_a11be81f4bbcbf760c9d9616689cfb576} 
+int Report\+::completed\+Tasks}
+
+Number of completed tasks \Hypertarget{struct_report_aaa7b3ecd05cd77d68a3355d7029e598e}\index{Report@{Report}!completionPercentage@{completionPercentage}}
+\index{completionPercentage@{completionPercentage}!Report@{Report}}
+\doxysubsubsection{\texorpdfstring{completionPercentage}{completionPercentage}}
+{\footnotesize\ttfamily \label{struct_report_aaa7b3ecd05cd77d68a3355d7029e598e} 
+double Report\+::completion\+Percentage}
+
+Percentage of task completion (0.\+0 to 100.\+0) \Hypertarget{struct_report_a3f395bf08eabf93022f7ed84fc958588}\index{Report@{Report}!generatedDate@{generatedDate}}
+\index{generatedDate@{generatedDate}!Report@{Report}}
+\doxysubsubsection{\texorpdfstring{generatedDate}{generatedDate}}
+{\footnotesize\ttfamily \label{struct_report_a3f395bf08eabf93022f7ed84fc958588} 
+time\+\_\+t Report\+::generated\+Date}
+
+Date when the report was generated \Hypertarget{struct_report_a8e947c35915fb711ef3af5c642235e05}\index{Report@{Report}!inProgressTasks@{inProgressTasks}}
+\index{inProgressTasks@{inProgressTasks}!Report@{Report}}
+\doxysubsubsection{\texorpdfstring{inProgressTasks}{inProgressTasks}}
+{\footnotesize\ttfamily \label{struct_report_a8e947c35915fb711ef3af5c642235e05} 
+int Report\+::in\+Progress\+Tasks}
+
+Number of in-\/progress tasks \Hypertarget{struct_report_a5ae54ff4aad9fb1748b5d534a51b5b4a}\index{Report@{Report}!pendingTasks@{pendingTasks}}
+\index{pendingTasks@{pendingTasks}!Report@{Report}}
+\doxysubsubsection{\texorpdfstring{pendingTasks}{pendingTasks}}
+{\footnotesize\ttfamily \label{struct_report_a5ae54ff4aad9fb1748b5d534a51b5b4a} 
+int Report\+::pending\+Tasks}
+
+Number of pending tasks \Hypertarget{struct_report_af94d519d81e6dab251d583b5ce45ce13}\index{Report@{Report}!projectId@{projectId}}
+\index{projectId@{projectId}!Report@{Report}}
+\doxysubsubsection{\texorpdfstring{projectId}{projectId}}
+{\footnotesize\ttfamily \label{struct_report_af94d519d81e6dab251d583b5ce45ce13} 
+int Report\+::project\+Id}
+
+ID of the project this report is for \Hypertarget{struct_report_a3d74cdac5db4c12a6ef1529faba621a2}\index{Report@{Report}!reportId@{reportId}}
+\index{reportId@{reportId}!Report@{Report}}
+\doxysubsubsection{\texorpdfstring{reportId}{reportId}}
+{\footnotesize\ttfamily \label{struct_report_a3d74cdac5db4c12a6ef1529faba621a2} 
+int Report\+::report\+Id}
+
+Unique identifier for the report 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

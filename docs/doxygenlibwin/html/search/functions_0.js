@@ -1,0 +1,8 @@
+var searchData=
+[
+  ['addgraphedge_0',['addGraphEdge',['../pmanagement_8h.html#a6554d31ca3a5fff4bdc4fae6669a7c39',1,'addGraphEdge(Graph *graph, int from, int to):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a6554d31ca3a5fff4bdc4fae6669a7c39',1,'addGraphEdge(Graph *graph, int from, int to):&#160;pmanagement.cpp']]],
+  ['addgraphnode_1',['addGraphNode',['../pmanagement_8h.html#ae2012478084673c527657fe2c8044330',1,'addGraphNode(Graph *graph, int projectId):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#ae2012478084673c527657fe2c8044330',1,'addGraphNode(Graph *graph, int projectId):&#160;pmanagement.cpp']]],
+  ['addprogressrecord_2',['addProgressRecord',['../pmanagement_8h.html#a2518121e61b15a21ffeab23888285462',1,'addProgressRecord(int taskId, TaskStatus oldStatus, TaskStatus newStatus, int userId):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a2518121e61b15a21ffeab23888285462',1,'addProgressRecord(int taskId, TaskStatus oldStatus, TaskStatus newStatus, int userId):&#160;pmanagement.cpp']]],
+  ['assigntask_3',['assignTask',['../pmanagement_8h.html#a4490635c71405c045064835c079a4e08',1,'assignTask(void):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a4490635c71405c045064835c079a4e08',1,'assignTask(void):&#160;pmanagement.cpp']]],
+  ['authenticateuser_4',['authenticateUser',['../pmanagement_8h.html#a8970e87a88fcea43b4e43d670b0a5bec',1,'authenticateUser(const char *username, const char *password):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a8970e87a88fcea43b4e43d670b0a5bec',1,'authenticateUser(const char *username, const char *password):&#160;pmanagement.cpp']]]
+];

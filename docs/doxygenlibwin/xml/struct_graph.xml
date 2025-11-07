@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="struct_graph" kind="struct" language="C++" prot="public">
+    <compoundname>Graph</compoundname>
+    <includes refid="pmanagement_8h" local="no">pmanagement.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_graph_1ac489bc7b229cf850cc7b62f1aeb9a77e" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_graph_node" kindref="compound">GraphNode</ref> **</type>
+        <definition>GraphNode** Graph::nodes</definition>
+        <argsstring></argsstring>
+        <name>nodes</name>
+        <qualifiedname>Graph::nodes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Array of pointers to graph nodes </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="344" column="15" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="344" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_graph_1abd1614b0874e2b8133627a489f4621f0" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Graph::nodeCount</definition>
+        <argsstring></argsstring>
+        <name>nodeCount</name>
+        <qualifiedname>Graph::nodeCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Current number of nodes in the graph </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="345" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="345" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_graph_1a100df09c24a7ef55aa3281fdd1d19ae3" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Graph::capacity</definition>
+        <argsstring></argsstring>
+        <name>capacity</name>
+        <qualifiedname>Graph::capacity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Maximum capacity for nodes array </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="346" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="346" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="struct_graph" kindref="compound">Graph</ref> structure for project dependency analysis. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This structure implements a graph data structure for storing and analyzing project dependencies. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>Graph</label>
+        <link refid="struct_graph"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+nodes</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>GraphNode</label>
+        <link refid="struct_graph_node"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+neighbors</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="src/pmanagement/header/pmanagement.h" line="343" column="1" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="343" bodyend="347"/>
+    <listofallmembers>
+      <member refid="struct_graph_1a100df09c24a7ef55aa3281fdd1d19ae3" prot="public" virt="non-virtual"><scope>Graph</scope><name>capacity</name></member>
+      <member refid="struct_graph_1abd1614b0874e2b8133627a489f4621f0" prot="public" virt="non-virtual"><scope>Graph</scope><name>nodeCount</name></member>
+      <member refid="struct_graph_1ac489bc7b229cf850cc7b62f1aeb9a77e" prot="public" virt="non-virtual"><scope>Graph</scope><name>nodes</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

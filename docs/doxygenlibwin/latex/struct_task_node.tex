@@ -1,0 +1,63 @@
+\doxysection{Task\+Node Struct Reference}
+\hypertarget{struct_task_node}{}\label{struct_task_node}\index{TaskNode@{TaskNode}}
+
+
+Double Linked List node for tasks.  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for Task\+Node\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=203pt]{struct_task_node__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_task}{Task}} \mbox{\hyperlink{struct_task_node_abe593e0e9e6b5a738cf3a3d814e43c64}{data}}
+\item 
+struct \mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_task_node_a82d9e1a8fde4808faeffe0cf262f3bc5}{next}}
+\item 
+struct \mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_task_node_a55597c09a250c27e1550461e3175ef50}{prev}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Double Linked List node for tasks. 
+
+This structure represents a node in the doubly-\/linked list containing task data. Each node contains a \doxylink{struct_task}{Task} structure and pointers to adjacent nodes. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_task_node_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_task_node_abe593e0e9e6b5a738cf3a3d814e43c64}\index{TaskNode@{TaskNode}!data@{data}}
+\index{data@{data}!TaskNode@{TaskNode}}
+\doxysubsubsection{\texorpdfstring{data}{data}}
+{\footnotesize\ttfamily \label{struct_task_node_abe593e0e9e6b5a738cf3a3d814e43c64} 
+\mbox{\hyperlink{struct_task}{Task}} Task\+Node\+::data}
+
+\doxylink{struct_task}{Task} data stored in this node \Hypertarget{struct_task_node_a82d9e1a8fde4808faeffe0cf262f3bc5}\index{TaskNode@{TaskNode}!next@{next}}
+\index{next@{next}!TaskNode@{TaskNode}}
+\doxysubsubsection{\texorpdfstring{next}{next}}
+{\footnotesize\ttfamily \label{struct_task_node_a82d9e1a8fde4808faeffe0cf262f3bc5} 
+struct \mbox{\hyperlink{struct_task_node}{Task\+Node}}\texorpdfstring{$\ast$}{*} Task\+Node\+::next}
+
+Pointer to the next node in the list \Hypertarget{struct_task_node_a55597c09a250c27e1550461e3175ef50}\index{TaskNode@{TaskNode}!prev@{prev}}
+\index{prev@{prev}!TaskNode@{TaskNode}}
+\doxysubsubsection{\texorpdfstring{prev}{prev}}
+{\footnotesize\ttfamily \label{struct_task_node_a55597c09a250c27e1550461e3175ef50} 
+struct \mbox{\hyperlink{struct_task_node}{Task\+Node}}\texorpdfstring{$\ast$}{*} Task\+Node\+::prev}
+
+Pointer to the previous node in the list 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,24 @@
+[2025-11-07 04:18:50] [info] Load coverage file: utility_tests_unit_win.cov
+[2025-11-07 04:18:50] [info] Load coverage file: pmanagement_tests_unit_win.cov
+[2025-11-07 04:18:50] [info] Start Program:
+Path:"build_win\\build\\Debug\\pmanagementapp.exe"
+Arguments:
+Working directory: not set.
+Modules: Selected: * Excluded: 
+Sources: Selected: src\utility\src src\utility\header src\pmanagement\src src\pmanagement\header src\pmanagementapp\src src\pmanagementapp\header src\tests\utility src\tests\pmanagement Excluded: 
+Log Level: Normal
+Cover Children: 0
+Aggregate by file: 1
+Continue after C++ exception: 0
+Optimized build support: 0
+Export: cobertura pmanagementapp_unit_win_cobertura.xml 
+Input coverage: utility_tests_unit_win.cov pmanagement_tests_unit_win.cov 
+Unified diff: 
+Excluded line regular expressions: 
+Substitute pdb source paths: 
+[2025-11-07 04:18:51] [info] Module: C:\Users\YarenNisa\Desktop\cen-207-2025-2026-63-ahmeteren-yuksel-cpp\build_win\build\Debug\pmanagementapp.exe is selected because it matches selected pattern: *
+[2025-11-07 04:18:51] [info] Module: C:\Windows\System32\ntdll.dll is selected because it matches selected pattern: *
+[2025-11-07 04:18:51] [info] Module: C:\Windows\System32\kernel32.dll is selected because it matches selected pattern: *
+[2025-11-07 04:18:51] [info] Module: C:\Windows\System32\KernelBase.dll is selected because it matches selected pattern: *
+[2025-11-07 04:18:51] [info] Module: C:\Windows\System32\apphelp.dll is selected because it matches selected pattern: *
+[2025-11-07 04:18:51] [info] Module: C:\Windows\System32\sechost.dll is selected because it matches selected pattern: *

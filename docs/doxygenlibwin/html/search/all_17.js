@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['task_0',['Task',['../struct_task.html',1,'Task'],['../pmanagement_8h.html#a1d107d116293b1dddca4e5d3d2898d00',1,'Task:&#160;pmanagement.h']]],
+  ['task_5fcancelled_1',['TASK_CANCELLED',['../pmanagement_8h.html#aacda182df7dba8ce63a50654d7232ba8ac8b8f4a6773bf383d9cc26f32d9302c4',1,'pmanagement.h']]],
+  ['task_5fcompleted_2',['TASK_COMPLETED',['../pmanagement_8h.html#aacda182df7dba8ce63a50654d7232ba8a35400aa771594e7056ef4451e52368e1',1,'pmanagement.h']]],
+  ['task_5fin_5fprogress_3',['TASK_IN_PROGRESS',['../pmanagement_8h.html#aacda182df7dba8ce63a50654d7232ba8a0396713dcdf9457d576657ffb77f55bf',1,'pmanagement.h']]],
+  ['task_5fpending_4',['TASK_PENDING',['../pmanagement_8h.html#aacda182df7dba8ce63a50654d7232ba8a7c169d810155c026d36e14dbace569f8',1,'pmanagement.h']]],
+  ['taskassignmentmenu_5',['taskAssignmentMenu',['../pmanagement_8h.html#a69499ea9943aa6f1e14e776beb9ac859',1,'taskAssignmentMenu(void):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a69499ea9943aa6f1e14e776beb9ac859',1,'taskAssignmentMenu(void):&#160;pmanagement.cpp']]],
+  ['taskid_6',['taskId',['../struct_task.html#a87d5de620e54ab4882ca230b35ac377e',1,'Task::taskId'],['../struct_queue_node.html#a6cd724ac25fec2fe1a1576415c313ba2',1,'QueueNode::taskId'],['../struct_heap_node.html#a3cbbc9309c5e3787741e68ac0503297c',1,'HeapNode::taskId'],['../struct_progress_record.html#afcd92dac6ee9635ff8b7075c46ad0dc7',1,'ProgressRecord::taskId']]],
+  ['tasknode_7',['TaskNode',['../struct_task_node.html',1,'TaskNode'],['../pmanagement_8h.html#ad518a15829b30c5991fb3ea3754db57e',1,'TaskNode:&#160;pmanagement.h']]],
+  ['taskpriority_8',['TaskPriority',['../pmanagement_8h.html#aee057e5f06a7b2533e6f58bde34d15fa',1,'pmanagement.h']]],
+  ['tasks_5ffile_9',['TASKS_FILE',['../pmanagement_8h.html#a1c35cd4a211566178d1a496d8bc46c08',1,'pmanagement.h']]],
+  ['taskstatus_10',['TaskStatus',['../pmanagement_8h.html#aacda182df7dba8ce63a50654d7232ba8',1,'pmanagement.h']]],
+  ['template_11',['pmanagement Project Library Generation and Testing Template',['../index.html',1,'']]],
+  ['test_20and_20package_20application_20on_20windows_12',['Build, Test and Package Application on Windows',['../index.html#autotoc_md10',1,'']]],
+  ['test_20and_20package_20application_20on_20wsl_13',['Build, Test and Package Application on WSL',['../index.html#autotoc_md11',1,'']]],
+  ['test_20coverage_20ratios_14',['Test Coverage Ratios',['../index.html#autotoc_md14',1,'']]],
+  ['test_20results_20to_20html_20converter_15',['Install Test Results to HTML Converter',['../index.html#autotoc_md16',1,'']]],
+  ['testing_20template_16',['pmanagement Project Library Generation and Testing Template',['../index.html',1,'']]],
+  ['timestamp_17',['timestamp',['../struct_progress_record.html#a2bb607e6d6998201b2d0a02dc06fc387',1,'ProgressRecord']]],
+  ['title_18',['title',['../struct_task.html#ae1aae42a9095f3a1d7c8656f6b0f616c',1,'Task']]],
+  ['to_20html_20converter_19',['Install Test Results to HTML Converter',['../index.html#autotoc_md16',1,'']]],
+  ['top_20',['top',['../struct_stack.html#ad62fb36816185f3eef3a6f735a61f54a',1,'Stack']]],
+  ['traverseprojects_21',['traverseProjects',['../pmanagement_8h.html#ab180d0fab902ce0068c1636012560644',1,'traverseProjects(ProjectNode *head):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#ab180d0fab902ce0068c1636012560644',1,'traverseProjects(ProjectNode *head):&#160;pmanagement.cpp']]]
+];

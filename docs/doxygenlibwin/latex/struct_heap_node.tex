@@ -1,0 +1,63 @@
+\doxysection{Heap\+Node Struct Reference}
+\hypertarget{struct_heap_node}{}\label{struct_heap_node}\index{HeapNode@{HeapNode}}
+
+
+\doxylink{struct_heap}{Heap} node for priority-\/based task management.  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for Heap\+Node\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=135pt]{struct_heap_node__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{struct_heap_node_a3cbbc9309c5e3787741e68ac0503297c}{task\+Id}}
+\item 
+int \mbox{\hyperlink{struct_heap_node_abdbce6d9a72c5c23cdb2d1b942e18908}{priority}}
+\item 
+time\+\_\+t \mbox{\hyperlink{struct_heap_node_a1ad87e376669ffdf7d78f499797a99ec}{deadline}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{struct_heap}{Heap} node for priority-\/based task management. 
+
+This structure represents a node in the min-\/heap used for priority-\/based task management. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_heap_node_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_heap_node_a1ad87e376669ffdf7d78f499797a99ec}\index{HeapNode@{HeapNode}!deadline@{deadline}}
+\index{deadline@{deadline}!HeapNode@{HeapNode}}
+\doxysubsubsection{\texorpdfstring{deadline}{deadline}}
+{\footnotesize\ttfamily \label{struct_heap_node_a1ad87e376669ffdf7d78f499797a99ec} 
+time\+\_\+t Heap\+Node\+::deadline}
+
+\doxylink{struct_task}{Task} deadline \Hypertarget{struct_heap_node_abdbce6d9a72c5c23cdb2d1b942e18908}\index{HeapNode@{HeapNode}!priority@{priority}}
+\index{priority@{priority}!HeapNode@{HeapNode}}
+\doxysubsubsection{\texorpdfstring{priority}{priority}}
+{\footnotesize\ttfamily \label{struct_heap_node_abdbce6d9a72c5c23cdb2d1b942e18908} 
+int Heap\+Node\+::priority}
+
+Priority of the task \Hypertarget{struct_heap_node_a3cbbc9309c5e3787741e68ac0503297c}\index{HeapNode@{HeapNode}!taskId@{taskId}}
+\index{taskId@{taskId}!HeapNode@{HeapNode}}
+\doxysubsubsection{\texorpdfstring{taskId}{taskId}}
+{\footnotesize\ttfamily \label{struct_heap_node_a3cbbc9309c5e3787741e68ac0503297c} 
+int Heap\+Node\+::task\+Id}
+
+ID of the task 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

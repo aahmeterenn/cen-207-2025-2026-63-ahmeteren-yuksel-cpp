@@ -1,0 +1,95 @@
+\doxysection{User Struct Reference}
+\hypertarget{struct_user}{}\label{struct_user}\index{User@{User}}
+
+
+\doxylink{struct_user}{User} structure for authentication and authorization.  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for User\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=190pt]{struct_user__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{struct_user_a5986b220d29c26d9f8bcd8a31b404a76}{user\+Id}}
+\item 
+char \mbox{\hyperlink{struct_user_a3b7328baf0559600f463770a531d87ac}{username}} \mbox{[}\mbox{\hyperlink{pmanagement_8h_ac32ea00c03c9a9afd1ffc9e1627a8506}{MAX\+\_\+\+USERNAME\+\_\+\+LENGTH}}\mbox{]}
+\item 
+char \mbox{\hyperlink{struct_user_ab5be5b926bfd6a2bb4fc67d2387f6762}{password}} \mbox{[}\mbox{\hyperlink{pmanagement_8h_a7f264fafe78080f8ea68715854b9bc24}{MAX\+\_\+\+PASSWORD\+\_\+\+LENGTH}}\mbox{]}
+\item 
+char \mbox{\hyperlink{struct_user_ab991e7fe2b0925ea61a6b36ac062e5ac}{full\+Name}} \mbox{[}\mbox{\hyperlink{pmanagement_8h_a0c397a708cec89c74029582574516b30}{MAX\+\_\+\+NAME\+\_\+\+LENGTH}}\mbox{]}
+\item 
+int \mbox{\hyperlink{struct_user_a2ec7c3e3fddee7bd3d9ef64f7df3c808}{role}}
+\item 
+struct \mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_user_ae83adce10c90cd821090c855f2c46369}{next}}
+\item 
+struct \mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_user_ac2282ecce100c14a9e68d232e1a8ad17}{prev}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{struct_user}{User} structure for authentication and authorization. 
+
+This structure represents a user in the system and maintains user credentials and role information. Users are linked in a doubly-\/linked list structure. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_user_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_user_ab991e7fe2b0925ea61a6b36ac062e5ac}\index{User@{User}!fullName@{fullName}}
+\index{fullName@{fullName}!User@{User}}
+\doxysubsubsection{\texorpdfstring{fullName}{fullName}}
+{\footnotesize\ttfamily \label{struct_user_ab991e7fe2b0925ea61a6b36ac062e5ac} 
+char User\+::full\+Name\mbox{[}\mbox{\hyperlink{pmanagement_8h_a0c397a708cec89c74029582574516b30}{MAX\+\_\+\+NAME\+\_\+\+LENGTH}}\mbox{]}}
+
+Full name of the user \Hypertarget{struct_user_ae83adce10c90cd821090c855f2c46369}\index{User@{User}!next@{next}}
+\index{next@{next}!User@{User}}
+\doxysubsubsection{\texorpdfstring{next}{next}}
+{\footnotesize\ttfamily \label{struct_user_ae83adce10c90cd821090c855f2c46369} 
+struct \mbox{\hyperlink{struct_user}{User}}\texorpdfstring{$\ast$}{*} User\+::next}
+
+Pointer to the next user in the list \Hypertarget{struct_user_ab5be5b926bfd6a2bb4fc67d2387f6762}\index{User@{User}!password@{password}}
+\index{password@{password}!User@{User}}
+\doxysubsubsection{\texorpdfstring{password}{password}}
+{\footnotesize\ttfamily \label{struct_user_ab5be5b926bfd6a2bb4fc67d2387f6762} 
+char User\+::password\mbox{[}\mbox{\hyperlink{pmanagement_8h_a7f264fafe78080f8ea68715854b9bc24}{MAX\+\_\+\+PASSWORD\+\_\+\+LENGTH}}\mbox{]}}
+
+Password for authentication (should be hashed) \Hypertarget{struct_user_ac2282ecce100c14a9e68d232e1a8ad17}\index{User@{User}!prev@{prev}}
+\index{prev@{prev}!User@{User}}
+\doxysubsubsection{\texorpdfstring{prev}{prev}}
+{\footnotesize\ttfamily \label{struct_user_ac2282ecce100c14a9e68d232e1a8ad17} 
+struct \mbox{\hyperlink{struct_user}{User}}\texorpdfstring{$\ast$}{*} User\+::prev}
+
+Pointer to the previous user in the list \Hypertarget{struct_user_a2ec7c3e3fddee7bd3d9ef64f7df3c808}\index{User@{User}!role@{role}}
+\index{role@{role}!User@{User}}
+\doxysubsubsection{\texorpdfstring{role}{role}}
+{\footnotesize\ttfamily \label{struct_user_a2ec7c3e3fddee7bd3d9ef64f7df3c808} 
+int User\+::role}
+
+\doxylink{struct_user}{User} role\+: 0 = Team Member, 1 = Project Manager \Hypertarget{struct_user_a5986b220d29c26d9f8bcd8a31b404a76}\index{User@{User}!userId@{userId}}
+\index{userId@{userId}!User@{User}}
+\doxysubsubsection{\texorpdfstring{userId}{userId}}
+{\footnotesize\ttfamily \label{struct_user_a5986b220d29c26d9f8bcd8a31b404a76} 
+int User\+::user\+Id}
+
+Unique identifier for the user \Hypertarget{struct_user_a3b7328baf0559600f463770a531d87ac}\index{User@{User}!username@{username}}
+\index{username@{username}!User@{User}}
+\doxysubsubsection{\texorpdfstring{username}{username}}
+{\footnotesize\ttfamily \label{struct_user_a3b7328baf0559600f463770a531d87ac} 
+char User\+::username\mbox{[}\mbox{\hyperlink{pmanagement_8h_ac32ea00c03c9a9afd1ffc9e1627a8506}{MAX\+\_\+\+USERNAME\+\_\+\+LENGTH}}\mbox{]}}
+
+Username for authentication 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

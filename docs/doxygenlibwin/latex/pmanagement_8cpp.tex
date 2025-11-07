@@ -1,0 +1,2411 @@
+\doxysection{src/pmanagement/src/pmanagement.cpp File Reference}
+\hypertarget{pmanagement_8cpp}{}\label{pmanagement_8cpp}\index{src/pmanagement/src/pmanagement.cpp@{src/pmanagement/src/pmanagement.cpp}}
+
+
+Simple Project Management Tool -\/ Implementation file.  
+
+
+{\ttfamily \#include "{}../header/pmanagement.\+h"{}}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include $<$cstddef$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$ctype.\+h$>$}\newline
+{\ttfamily \#include $<$termios.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+Include dependency graph for pmanagement.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{pmanagement_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a1f808a996b0d8c98d817e1202f302e69}{init\+Global\+Structures}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize all global data structures This function can be called multiple times safely It checks if structures are already initialized before allocating. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a8ca264983c661f55f7df582da27812ee}{cleanup\+Global\+Structures}} (void)
+\begin{DoxyCompactList}\small\item\em Cleanup all global data structures This function frees all allocated memory and resets all global variables to NULL/0 Made non-\/static so it can be called from tests. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a1b1465e60a43f0169a605856dd747a67}{set\+Test\+Mode}} (int mode)
+\begin{DoxyCompactList}\small\item\em Set test mode flag. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a35d10ccef8a4ecba6514954ce98376c6}{get\+Test\+Mode}} (void)
+\begin{DoxyCompactList}\small\item\em Get test mode flag. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a96522a70d7018ffc81b2c51f212c3c3b}{force\+Global\+Variable\+Coverage}} (void)
+\begin{DoxyCompactList}\small\item\em Force coverage of global variable declarations by accessing them This function ensures all global variables are accessed, forcing coverage tool to mark their declaration lines as covered. This is a workaround for coverage tools that don\textquotesingle{}t track static global variable declarations. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a67e96e514d9f296c79378f7fbfba457a}{clear\+Screen}} (void)
+\begin{DoxyCompactList}\small\item\em Clear the console screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a8ce7c009d65b7247d384895b0fcdc9e9}{wait\+For\+Key\+Press}} (void)
+\begin{DoxyCompactList}\small\item\em Wait for user to press any key. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_ae4a48a6d30651dae64f3973b4d7cff96}{get\+Key\+Press}} (void)
+\begin{DoxyCompactList}\small\item\em Get a key press (for arrow keys and navigation) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a40a64e311204978439ee0b1d1a6d7f6a}{display\+Header}} (const char \texorpdfstring{$\ast$}{*}title)
+\begin{DoxyCompactList}\small\item\em Display a header with title. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a7296794878e3654c1865d3470743d14a}{update\+Selection}} (int selected, int key, int option\+Count)
+\begin{DoxyCompactList}\small\item\em Update menu selection based on key press (testable, no UI) Pure business logic function -\/ no I/O operations. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a388cf25e49b532c5b9c1bfd5ea5959c6}{handle\+Menu\+Key}} (int key, int selected, int option\+Count)
+\begin{DoxyCompactList}\small\item\em Handle menu key press and update selection (testable, no IO) \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a6c9f4b9b31923c316a98361324b8dc33}{process\+Number\+Selection}} (int key, int option\+Count)
+\begin{DoxyCompactList}\small\item\em Process number selection input (testable, no IO) \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a9add587e9783f23520ae394d36fddd7a}{is\+Selection\+Confirm\+Key}} (int key)
+\begin{DoxyCompactList}\small\item\em Check if key is a selection confirmation key. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_abcb5431e6dc2a53fde10847cb1413dc8}{is\+Cancel\+Key}} (int key)
+\begin{DoxyCompactList}\small\item\em Check if key is a cancel key. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_acb2775ee843b98983476f0e66b2e92f2}{draw\+Menu\+Options}} (const char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}options, int option\+Count, int selected)
+\begin{DoxyCompactList}\small\item\em Draw menu options to console (UI only) \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a52cde1178ef1471ded9fa57fb943329e}{get\+Menu\+Choice}} (const char \texorpdfstring{$\ast$}{*}menu\+Title, const char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}options, int option\+Count)
+\begin{DoxyCompactList}\small\item\em Get menu choice using arrow keys or numbers (UI wrapper) This function handles UI interactions and delegates logic to testable functions. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a00f4296e840322946d304d678a12834a}{format\+Date}} (time\+\_\+t date, char \texorpdfstring{$\ast$}{*}buffer, size\+\_\+t buffer\+Size)
+\begin{DoxyCompactList}\small\item\em Format date to string. \end{DoxyCompactList}\item 
+time\+\_\+t \mbox{\hyperlink{pmanagement_8cpp_a7a641b3ede0cfcca92735942bcb92719}{parse\+Date}} (const char \texorpdfstring{$\ast$}{*}date\+Str)
+\begin{DoxyCompactList}\small\item\em Parse date from string (simple format\+: YYYY-\/\+MM-\/\+DD) \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_ab61b5e35127eb5a6543949c54ee2522b}{write\+Binary\+File}} (const char \texorpdfstring{$\ast$}{*}filename, void \texorpdfstring{$\ast$}{*}data, size\+\_\+t data\+Size, size\+\_\+t count)
+\begin{DoxyCompactList}\small\item\em Write binary data to file. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a1352990a4640a559880ff8acef4e26b7}{read\+Binary\+File}} (const char \texorpdfstring{$\ast$}{*}filename, void \texorpdfstring{$\ast$}{*}data, size\+\_\+t data\+Size, size\+\_\+t count)
+\begin{DoxyCompactList}\small\item\em Read binary data from file. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a29c2128f12316ca1ce77fd1d686f6ec7}{main\+Menu}} (void)
+\begin{DoxyCompactList}\small\item\em Main menu function -\/ Entry point for the application. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_ac40297b19c8286b6243ccd2514bbc785}{user\+Authentication\+Menu}} (void)
+\begin{DoxyCompactList}\small\item\em \doxylink{struct_user}{User} Authentication Menu. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_aaee01ca4f6aab03e797278607ad3abce}{login\+User\+Logic}} (const char \texorpdfstring{$\ast$}{*}username, const char \texorpdfstring{$\ast$}{*}password)
+\begin{DoxyCompactList}\small\item\em Login user logic (testable, no UI) Uses Hash Table for O(1) average case lookup. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_a4409fc095d2adf31e28333942bd0f374}{login\+User}} (void)
+\begin{DoxyCompactList}\small\item\em Login user function (UI wrapper) Uses Hash Table for O(1) average case lookup. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_a0f374584f2d02092910065758ed0f6be}{register\+User\+Logic}} (const char \texorpdfstring{$\ast$}{*}full\+Name, const char \texorpdfstring{$\ast$}{*}username, const char \texorpdfstring{$\ast$}{*}password, int role)
+\begin{DoxyCompactList}\small\item\em Register new user logic (testable, no UI) Uses Double Linked List to store users. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_a10ba8c3d8dd3f0af8cd5ff09b05b1b2d}{register\+User}} (void)
+\begin{DoxyCompactList}\small\item\em Register new user function (UI wrapper) Uses Double Linked List to store users. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_ad0accf63b7d61d5c37e51eab21c65b3a}{guest\+Mode}} (void)
+\begin{DoxyCompactList}\small\item\em Guest mode access Allows limited access without authentication. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_a8970e87a88fcea43b4e43d670b0a5bec}{authenticate\+User}} (const char \texorpdfstring{$\ast$}{*}username, const char \texorpdfstring{$\ast$}{*}password)
+\begin{DoxyCompactList}\small\item\em Authenticate user by username and password. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a987ee74e07c86cd5add2e090df6f5899}{save\+Users\+To\+File}} (const char \texorpdfstring{$\ast$}{*}filename)
+\begin{DoxyCompactList}\small\item\em Save users to binary file Uses Double Linked List to iterate through users. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_afadd7be68cf7f08f9189f81e719560a9}{load\+Users\+From\+File}} (const char \texorpdfstring{$\ast$}{*}filename)
+\begin{DoxyCompactList}\small\item\em Load users from binary file Rebuilds Double Linked List and Hash Table. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_user_node}{User\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_aaf14d3f03ca53fc8810c4095de0434b0}{create\+User\+Node}} (\mbox{\hyperlink{struct_user}{User}} user)
+\begin{DoxyCompactList}\small\item\em Create a new user node for Double Linked List. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_adc909e42aeddd2c73805481de900a254}{insert\+User\+At\+End}} (\mbox{\hyperlink{struct_user_node}{User\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}head, \mbox{\hyperlink{struct_user}{User}} user)
+\begin{DoxyCompactList}\small\item\em Insert user at the end of Double Linked List. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a04a9dc07585969a957839bec9512da77}{delete\+User\+Node}} (\mbox{\hyperlink{struct_user_node}{User\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}head, int user\+Id)
+\begin{DoxyCompactList}\small\item\em Delete user node from Double Linked List. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_user_node}{User\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_ae6f931e1d40598b48d56f4e06330e290}{search\+User}} (\mbox{\hyperlink{struct_user_node}{User\+Node}} \texorpdfstring{$\ast$}{*}head, const char \texorpdfstring{$\ast$}{*}username)
+\begin{DoxyCompactList}\small\item\em Search for user in Double Linked List. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_aadc928bd23b3c3ff8ae6bcfc84346885}{display\+User\+List}} (\mbox{\hyperlink{struct_user_node}{User\+Node}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Display all users in Double Linked List. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a638175fa6b13161f03c834afb8e3f32d}{free\+User\+List}} (\mbox{\hyperlink{struct_user_node}{User\+Node}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Free all nodes in user Double Linked List. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{pmanagement_8cpp_ae00a24b2e4d6f3d264c944b36dec7150}{hash\+Function}} (const char \texorpdfstring{$\ast$}{*}username)
+\begin{DoxyCompactList}\small\item\em Hash function for username Uses simple division method. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_hash_table}{Hash\+Table}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_a8f57ed9cb6972927b6a18b4cf77c0103}{create\+Hash\+Table}} (void)
+\begin{DoxyCompactList}\small\item\em Create new hash table. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_ad900b9fe01ab490c4efa6ac642b17d70}{insert\+Hash\+Table}} (\mbox{\hyperlink{struct_hash_table}{Hash\+Table}} \texorpdfstring{$\ast$}{*}table, const char \texorpdfstring{$\ast$}{*}username, \mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*}user)
+\begin{DoxyCompactList}\small\item\em Insert user into hash table Uses chaining for collision resolution. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_afba453fbff09a7931cb3335468d2402b}{search\+Hash\+Table}} (\mbox{\hyperlink{struct_hash_table}{Hash\+Table}} \texorpdfstring{$\ast$}{*}table, const char \texorpdfstring{$\ast$}{*}username)
+\begin{DoxyCompactList}\small\item\em Search for user in hash table. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a6410e60a38e9e64b87d794eec0bd23df}{delete\+Hash\+Table\+Entry}} (\mbox{\hyperlink{struct_hash_table}{Hash\+Table}} \texorpdfstring{$\ast$}{*}table, const char \texorpdfstring{$\ast$}{*}username)
+\begin{DoxyCompactList}\small\item\em Delete entry from hash table. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a7cc9014d944314d5c066f40e73b1215e}{free\+Hash\+Table}} (\mbox{\hyperlink{struct_hash_table}{Hash\+Table}} \texorpdfstring{$\ast$}{*}table)
+\begin{DoxyCompactList}\small\item\em Free hash table memory. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_aade2e4ba43c9ed7fed620b5383154b5c}{project\+Setup\+Menu}} (void)
+\begin{DoxyCompactList}\small\item\em Project Setup Menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_ab7f823c6eb4358dc5e5d45ee097397d2}{create\+Project}} (void)
+\begin{DoxyCompactList}\small\item\em Create a new project Uses XOR Linked List for memory-\/efficient storage. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_aa2a96cac96776023076209d13fad8a85}{manage\+Projects}} (void)
+\begin{DoxyCompactList}\small\item\em Manage existing projects Display list and allow edit/delete operations. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_a33cef60578b839f57eddb83caca2fa24}{create\+Project\+Node}} (int id, const char \texorpdfstring{$\ast$}{*}name, const char \texorpdfstring{$\ast$}{*}desc, const char \texorpdfstring{$\ast$}{*}objectives, time\+\_\+t start, time\+\_\+t end)
+\begin{DoxyCompactList}\small\item\em Create project node for XOR Linked List. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a480042cbe675907d017e4d88a5c695f6}{display\+Project\+List}} (void)
+\begin{DoxyCompactList}\small\item\em Display all projects using XOR traversal. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a81eb673904d48ee700d492c050dd456e}{edit\+Project}} (int project\+Id)
+\begin{DoxyCompactList}\small\item\em Edit project information. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_ac91ffa74397cd6cba39eaf9925abe33d}{delete\+Project}} (int project\+Id)
+\begin{DoxyCompactList}\small\item\em Delete a project. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_af947f27e043267ffbf0fdb28b8f5a71b}{save\+Projects\+To\+File}} (const char \texorpdfstring{$\ast$}{*}filename)
+\begin{DoxyCompactList}\small\item\em Save projects to binary file. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_ac1d4629269db885ba37113d8f1cb7f8f}{load\+Projects\+From\+File}} (const char \texorpdfstring{$\ast$}{*}filename)
+\begin{DoxyCompactList}\small\item\em Load projects from binary file Rebuilds XOR Linked List. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_ad0338fd127b1a283b6bde0134a326ca8}{xor\+Project\+Nodes}} (\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}a, \mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}b)
+\begin{DoxyCompactList}\small\item\em XOR operation on two pointers. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_a083bcd886beea5223b550b71b33a48a6}{create\+Project\+Node\+XOR}} (int id, const char \texorpdfstring{$\ast$}{*}name, const char \texorpdfstring{$\ast$}{*}desc, const char \texorpdfstring{$\ast$}{*}objectives, time\+\_\+t start, time\+\_\+t end)
+\begin{DoxyCompactList}\small\item\em Create project node for XOR Linked List. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_ad530e79f3d01db73414f39635fdf2abd}{insert\+Project\+At\+End}} (\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}head, \mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}tail, int id, const char \texorpdfstring{$\ast$}{*}name, const char \texorpdfstring{$\ast$}{*}desc, const char \texorpdfstring{$\ast$}{*}objectives, time\+\_\+t start, time\+\_\+t end)
+\begin{DoxyCompactList}\small\item\em Insert project at end of XOR Linked List. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_ab180d0fab902ce0068c1636012560644}{traverse\+Projects}} (\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Traverse XOR Linked List and display projects. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_a865bfbcc42661c9fe42712c82e036085}{get\+Project\+By\+Id}} (\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}head, \mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}tail, int project\+Id)
+\begin{DoxyCompactList}\small\item\em Get project by ID using XOR traversal. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a239115fd728036ecbb60201f99e69bd8}{free\+Project\+List}} (\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}head, \mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}tail)
+\begin{DoxyCompactList}\small\item\em Free XOR Linked List. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a69499ea9943aa6f1e14e776beb9ac859}{task\+Assignment\+Menu}} (void)
+\begin{DoxyCompactList}\small\item\em \doxylink{struct_task}{Task} Assignment Menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a4490635c71405c045064835c079a4e08}{assign\+Task}} (void)
+\begin{DoxyCompactList}\small\item\em Assign a new task to a team member Uses Sparse Matrix to link tasks to projects. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a4c9cdd43f54dc7be909d375b75c2897b}{manage\+Tasks}} (void)
+\begin{DoxyCompactList}\small\item\em Manage existing tasks Display list and allow edit/delete operations. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_ae536c8d6dbdad377b4d439f68fcb3876}{create\+Task\+Node}} (int task\+Id, int project\+Id, const char \texorpdfstring{$\ast$}{*}title, const char \texorpdfstring{$\ast$}{*}desc, int assigned\+To, time\+\_\+t deadline, \mbox{\hyperlink{pmanagement_8h_aee057e5f06a7b2533e6f58bde34d15fa}{Task\+Priority}} priority)
+\begin{DoxyCompactList}\small\item\em Create task node for Double Linked List. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a57b027cf1f20e0c44313b5466ea5a0a7}{display\+Task\+List}} (void)
+\begin{DoxyCompactList}\small\item\em Display all tasks using Double Linked List. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_aed75a08d9fc2b133f55291c3d774c298}{edit\+Task}} (int task\+Id)
+\begin{DoxyCompactList}\small\item\em Edit task information. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_abf64425e272b767338058510b6f06452}{delete\+Task}} (int task\+Id)
+\begin{DoxyCompactList}\small\item\em Delete a task. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a29b7f9e6fb6a9ad24e9b61fda570c090}{save\+Tasks\+To\+File}} (const char \texorpdfstring{$\ast$}{*}filename)
+\begin{DoxyCompactList}\small\item\em Save tasks to binary file. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a3f67cd0b77df26df913e125d1ca72bee}{load\+Tasks\+From\+File}} (const char \texorpdfstring{$\ast$}{*}filename)
+\begin{DoxyCompactList}\small\item\em Load tasks from binary file Rebuilds Double Linked List and Sparse Matrix. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_a355fa46eeabb10f182b7467b9b855500}{create\+Task\+Node\+DLL}} (\mbox{\hyperlink{struct_task}{Task}} task)
+\begin{DoxyCompactList}\small\item\em Create a new task node for Double Linked List. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_af44edf45f0f57a57b62e086e8d0d5f59}{insert\+Task\+At\+End}} (\mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}head, \mbox{\hyperlink{struct_task}{Task}} task)
+\begin{DoxyCompactList}\small\item\em Insert task at the end of Double Linked List. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a4afaa9af63c5592fa0fcd3477862b817}{delete\+Task\+Node\+DLL}} (\mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}head, int task\+Id)
+\begin{DoxyCompactList}\small\item\em Delete task node from Double Linked List. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_a15b586006d1feb1d34b343c07f0a8dac}{search\+Task}} (\mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*}head, int task\+Id)
+\begin{DoxyCompactList}\small\item\em Search for task in Double Linked List. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_aa31c472702ab92910aaa6668db1008f7}{display\+Task\+List\+DLL}} (\mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Display all tasks in Double Linked List. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a576fb8b7d9cab10fc4edc42e4a7aabee}{free\+Task\+List}} (\mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Free all nodes in task Double Linked List. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_sparse_matrix_node}{Sparse\+Matrix\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_aab5941eab0ff7d420258f67774fdc495}{create\+Sparse\+Matrix\+Node}} (int row, int col, int value)
+\begin{DoxyCompactList}\small\item\em Create a new sparse matrix node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a323610c2729b512268a3ff89180e3db0}{insert\+Sparse\+Matrix}} (\mbox{\hyperlink{struct_sparse_matrix_node}{Sparse\+Matrix\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}head, int row, int col, int value)
+\begin{DoxyCompactList}\small\item\em Insert value into sparse matrix. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_aa09344134abda3bfd8a7d34f84cd3665}{get\+Sparse\+Matrix\+Value}} (\mbox{\hyperlink{struct_sparse_matrix_node}{Sparse\+Matrix\+Node}} \texorpdfstring{$\ast$}{*}head, int row, int col)
+\begin{DoxyCompactList}\small\item\em Get value from sparse matrix. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a54c84bb98876d2170b0b4fbe074b0985}{delete\+Sparse\+Matrix\+Node}} (\mbox{\hyperlink{struct_sparse_matrix_node}{Sparse\+Matrix\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}head, int row, int col)
+\begin{DoxyCompactList}\small\item\em Delete node from sparse matrix. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_ae2ff429dcbd601c8f85a9bec0227a8c8}{display\+Sparse\+Matrix}} (\mbox{\hyperlink{struct_sparse_matrix_node}{Sparse\+Matrix\+Node}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Display sparse matrix. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a19112cbd4da8e9a5b273a3b844b745dd}{free\+Sparse\+Matrix}} (\mbox{\hyperlink{struct_sparse_matrix_node}{Sparse\+Matrix\+Node}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Free sparse matrix. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a6caf3bacf07d7ffcaf25664d951253c6}{progress\+Tracking\+Menu}} (void)
+\begin{DoxyCompactList}\small\item\em Progress Tracking Menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a6c3b960884c73acb0d6d72974a849ad5}{update\+Task\+Status}} (void)
+\begin{DoxyCompactList}\small\item\em Update task status Uses \doxylink{struct_stack}{Stack} for undo operations. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a0dc2c650ff60e45b689dab291c2bf721}{view\+Progress\+Timeline}} (void)
+\begin{DoxyCompactList}\small\item\em View progress timeline Uses \doxylink{struct_queue}{Queue} to show scheduled tasks. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a2518121e61b15a21ffeab23888285462}{add\+Progress\+Record}} (int task\+Id, \mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8}{Task\+Status}} old\+Status, \mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8}{Task\+Status}} new\+Status, int user\+Id)
+\begin{DoxyCompactList}\small\item\em Add progress record. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{pmanagement_8cpp_a3429bcc68f0f704e8242160c48c24da4}{calculate\+Project\+Progress}} (int project\+Id)
+\begin{DoxyCompactList}\small\item\em Calculate project progress percentage. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a6a7769caf6089e937c67ee89279eff03}{save\+Progress\+To\+File}} (const char \texorpdfstring{$\ast$}{*}filename)
+\begin{DoxyCompactList}\small\item\em Save progress records to binary file. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a6f2348af46a46ef3421d313a6e4ccf3d}{load\+Progress\+From\+File}} (const char \texorpdfstring{$\ast$}{*}filename)
+\begin{DoxyCompactList}\small\item\em Load progress records from binary file. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_ac9585b2df5f1a9e24ece32e94e12effb}{generate\+Project\+Reports}} (void)
+\begin{DoxyCompactList}\small\item\em Generate project reports for all projects Generates reports for all active projects. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a146c6817ef52fb1eb56b392e04a97fa0}{reporting\+Menu}} (void)
+\begin{DoxyCompactList}\small\item\em Reporting Menu. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_report}{Report}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_a5ef0750a216e973ea50f2c11927e5c1c}{create\+Report}} (int project\+Id)
+\begin{DoxyCompactList}\small\item\em Generate project report Uses \doxylink{struct_heap}{Heap} to sort tasks by priority. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_abcebe8df59a52558fcac8f091f31e373}{display\+Report}} (\mbox{\hyperlink{struct_report}{Report}} \texorpdfstring{$\ast$}{*}report)
+\begin{DoxyCompactList}\small\item\em Display report. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a1fcf0e481f27b8759a9b9494dd5653a0}{save\+Reports\+To\+File}} (const char \texorpdfstring{$\ast$}{*}filename)
+\begin{DoxyCompactList}\small\item\em Save reports to binary file. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a497d44547d93793c27726c9c6e8a9e7f}{load\+Reports\+From\+File}} (const char \texorpdfstring{$\ast$}{*}filename)
+\begin{DoxyCompactList}\small\item\em Load reports from binary file. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_aade9c662f969998990f3346095e65570}{init\+Stack}} (\mbox{\hyperlink{struct_stack}{Stack}} \texorpdfstring{$\ast$}{*}stack)
+\begin{DoxyCompactList}\small\item\em Initialize stack. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a4eb96c8d980fd779ff89bacf5a7c0d1b}{is\+Stack\+Empty}} (\mbox{\hyperlink{struct_stack}{Stack}} \texorpdfstring{$\ast$}{*}stack)
+\begin{DoxyCompactList}\small\item\em Check if stack is empty. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a5d56ebe018aafa88de1bdbd348ab0c91}{is\+Stack\+Full}} (\mbox{\hyperlink{struct_stack}{Stack}} \texorpdfstring{$\ast$}{*}stack)
+\begin{DoxyCompactList}\small\item\em Check if stack is full. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_afa6529d413ea4d61964e065039c10068}{push\+Stack}} (\mbox{\hyperlink{struct_stack}{Stack}} \texorpdfstring{$\ast$}{*}stack, const char \texorpdfstring{$\ast$}{*}action, void \texorpdfstring{$\ast$}{*}data, size\+\_\+t data\+Size)
+\begin{DoxyCompactList}\small\item\em Push item onto stack. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_undo_stack_node}{Undo\+Stack\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_a9dc86ebf9dae98da8f959f5ceab1b879}{pop\+Stack}} (\mbox{\hyperlink{struct_stack}{Stack}} \texorpdfstring{$\ast$}{*}stack)
+\begin{DoxyCompactList}\small\item\em Pop item from stack. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_undo_stack_node}{Undo\+Stack\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_a69d13791ebfa1efb9351e521883433ac}{peek\+Stack}} (\mbox{\hyperlink{struct_stack}{Stack}} \texorpdfstring{$\ast$}{*}stack)
+\begin{DoxyCompactList}\small\item\em Peek at top of stack without removing. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_ad8e385164ddfa1c875196a1b6c6df814}{init\+Queue}} (\mbox{\hyperlink{struct_queue}{Queue}} \texorpdfstring{$\ast$}{*}queue)
+\begin{DoxyCompactList}\small\item\em Initialize queue. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a5202f46e8f5789ffe239ff23165e69e9}{is\+Queue\+Empty}} (\mbox{\hyperlink{struct_queue}{Queue}} \texorpdfstring{$\ast$}{*}queue)
+\begin{DoxyCompactList}\small\item\em Check if queue is empty. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_a3bafd028bd24a8514150b976834ba092}{is\+Queue\+Full}} (\mbox{\hyperlink{struct_queue}{Queue}} \texorpdfstring{$\ast$}{*}queue)
+\begin{DoxyCompactList}\small\item\em Check if queue is full. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a4829c4696440fbcfd879366bc0cd61a1}{enqueue\+Task}} (\mbox{\hyperlink{struct_queue}{Queue}} \texorpdfstring{$\ast$}{*}queue, int task\+Id, int priority, time\+\_\+t scheduled\+Time)
+\begin{DoxyCompactList}\small\item\em Enqueue task. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_queue_node}{Queue\+Node}} \mbox{\hyperlink{pmanagement_8cpp_a374ed2af3e34e4b7d077f2b83981e452}{dequeue\+Task}} (\mbox{\hyperlink{struct_queue}{Queue}} \texorpdfstring{$\ast$}{*}queue)
+\begin{DoxyCompactList}\small\item\em Dequeue task. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_queue_node}{Queue\+Node}} \mbox{\hyperlink{pmanagement_8cpp_a4b5fa3539aaa06aeb366a5acc3274b6d}{peek\+Queue}} (\mbox{\hyperlink{struct_queue}{Queue}} \texorpdfstring{$\ast$}{*}queue)
+\begin{DoxyCompactList}\small\item\em Peek at front of queue without removing. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_heap}{Heap}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_aacd2b2cc81a0fbeba02fe87dcdbc3794}{create\+Heap}} (int capacity)
+\begin{DoxyCompactList}\small\item\em Create min heap. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a35ec9d605f238541c06479e78adc3fe9}{heapify}} (\mbox{\hyperlink{struct_heap}{Heap}} \texorpdfstring{$\ast$}{*}heap, int index)
+\begin{DoxyCompactList}\small\item\em Heapify down (for min heap) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_adf3a7f3b48ee1cf876cfd7df0249856b}{insert\+Heap}} (\mbox{\hyperlink{struct_heap}{Heap}} \texorpdfstring{$\ast$}{*}heap, int task\+Id, int priority, time\+\_\+t deadline)
+\begin{DoxyCompactList}\small\item\em Insert into min heap. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_heap_node}{Heap\+Node}} \mbox{\hyperlink{pmanagement_8cpp_af37c8e16598daa7dab9b342a4df854e4}{extract\+Min\+Heap}} (\mbox{\hyperlink{struct_heap}{Heap}} \texorpdfstring{$\ast$}{*}heap)
+\begin{DoxyCompactList}\small\item\em Extract minimum from heap. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_heap_node}{Heap\+Node}} \mbox{\hyperlink{pmanagement_8cpp_a44068d3b928322e1160e587a07780dc8}{get\+Min\+Heap}} (\mbox{\hyperlink{struct_heap}{Heap}} \texorpdfstring{$\ast$}{*}heap)
+\begin{DoxyCompactList}\small\item\em Get minimum without removing. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement_8cpp_adaf4a89d83acadb906ca526f0d14b78c}{get\+Heap\+Size}} (\mbox{\hyperlink{struct_heap}{Heap}} \texorpdfstring{$\ast$}{*}heap)
+\begin{DoxyCompactList}\small\item\em Get heap size. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_af527c69bab3715c52756f53557643219}{free\+Heap}} (\mbox{\hyperlink{struct_heap}{Heap}} \texorpdfstring{$\ast$}{*}heap)
+\begin{DoxyCompactList}\small\item\em Free heap memory. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a1b7e401696312ca5509f6321eee69703}{heap\+Sort}} (\mbox{\hyperlink{struct_heap_node}{Heap\+Node}} \texorpdfstring{$\ast$}{*}array, int size)
+\begin{DoxyCompactList}\small\item\em \doxylink{struct_heap}{Heap} sort algorithm Sorts array by priority in ascending order. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_graph}{Graph}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pmanagement_8cpp_a78f796d5bfde889eba52224bdfad0ab9}{create\+Graph}} (int capacity)
+\begin{DoxyCompactList}\small\item\em Create graph. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_ae2012478084673c527657fe2c8044330}{add\+Graph\+Node}} (\mbox{\hyperlink{struct_graph}{Graph}} \texorpdfstring{$\ast$}{*}graph, int project\+Id)
+\begin{DoxyCompactList}\small\item\em Add node to graph. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a6554d31ca3a5fff4bdc4fae6669a7c39}{add\+Graph\+Edge}} (\mbox{\hyperlink{struct_graph}{Graph}} \texorpdfstring{$\ast$}{*}graph, int from, int to)
+\begin{DoxyCompactList}\small\item\em Add edge to graph (project dependency) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a81768de02ec8f35fbabcb3add03474dc}{BFS}} (\mbox{\hyperlink{struct_graph}{Graph}} \texorpdfstring{$\ast$}{*}graph, int start\+Project\+Id, int \texorpdfstring{$\ast$}{*}result, int \texorpdfstring{$\ast$}{*}result\+Size)
+\begin{DoxyCompactList}\small\item\em Breadth-\/\+First Search. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a06cc3f57f617a6d9f51b7f1da01d2cbb}{DFS}} (\mbox{\hyperlink{struct_graph}{Graph}} \texorpdfstring{$\ast$}{*}graph, int start\+Project\+Id, int \texorpdfstring{$\ast$}{*}result, int \texorpdfstring{$\ast$}{*}result\+Size)
+\begin{DoxyCompactList}\small\item\em Depth-\/\+First Search. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_a104ddec676bd6edc9e3df97364de5196}{reset\+Graph\+Visited}} (\mbox{\hyperlink{struct_graph}{Graph}} \texorpdfstring{$\ast$}{*}graph)
+\begin{DoxyCompactList}\small\item\em Reset visited flags in graph. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pmanagement_8cpp_ac503172ac443dd77a4dfc694e3df85af}{free\+Graph}} (\mbox{\hyperlink{struct_graph}{Graph}} \texorpdfstring{$\ast$}{*}graph)
+\begin{DoxyCompactList}\small\item\em Free graph memory. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Simple Project Management Tool -\/ Implementation file. 
+
+This file contains the implementation of all functions for the Simple Project Management Tool, including data structure operations and menu handling. 
+
+\label{doc-func-members}
+\Hypertarget{pmanagement_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{pmanagement_8cpp_a6554d31ca3a5fff4bdc4fae6669a7c39}\index{pmanagement.cpp@{pmanagement.cpp}!addGraphEdge@{addGraphEdge}}
+\index{addGraphEdge@{addGraphEdge}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{addGraphEdge()}{addGraphEdge()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a6554d31ca3a5fff4bdc4fae6669a7c39} 
+void add\+Graph\+Edge (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_graph}{Graph}} \texorpdfstring{$\ast$}{*}}]{graph}{, }\item[{int}]{from}{, }\item[{int}]{to}{}\end{DoxyParamCaption})}
+
+
+
+Add edge to graph (project dependency) 
+
+Add an edge between two nodes in the graph.
+
+
+\begin{DoxyParams}{Parameters}
+{\em graph} & \doxylink{struct_graph}{Graph} \\
+\hline
+{\em from} & Source project ID \\
+\hline
+{\em to} & Destination project ID \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_ae2012478084673c527657fe2c8044330}\index{pmanagement.cpp@{pmanagement.cpp}!addGraphNode@{addGraphNode}}
+\index{addGraphNode@{addGraphNode}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{addGraphNode()}{addGraphNode()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ae2012478084673c527657fe2c8044330} 
+void add\+Graph\+Node (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_graph}{Graph}} \texorpdfstring{$\ast$}{*}}]{graph}{, }\item[{int}]{project\+Id}{}\end{DoxyParamCaption})}
+
+
+
+Add node to graph. 
+
+Add a node to the graph.
+
+
+\begin{DoxyParams}{Parameters}
+{\em graph} & \doxylink{struct_graph}{Graph} \\
+\hline
+{\em project\+Id} & Project ID \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a2518121e61b15a21ffeab23888285462}\index{pmanagement.cpp@{pmanagement.cpp}!addProgressRecord@{addProgressRecord}}
+\index{addProgressRecord@{addProgressRecord}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{addProgressRecord()}{addProgressRecord()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a2518121e61b15a21ffeab23888285462} 
+void add\+Progress\+Record (\begin{DoxyParamCaption}\item[{int}]{task\+Id}{, }\item[{\mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8}{Task\+Status}}}]{old\+Status}{, }\item[{\mbox{\hyperlink{pmanagement_8h_aacda182df7dba8ce63a50654d7232ba8}{Task\+Status}}}]{new\+Status}{, }\item[{int}]{user\+Id}{}\end{DoxyParamCaption})}
+
+
+
+Add progress record. 
+
+Add a progress record for task status change.
+
+
+\begin{DoxyParams}{Parameters}
+{\em task\+Id} & \doxylink{struct_task}{Task} ID \\
+\hline
+{\em old\+Status} & Previous status \\
+\hline
+{\em new\+Status} & New status \\
+\hline
+{\em user\+Id} & \doxylink{struct_user}{User} who made the change \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a4490635c71405c045064835c079a4e08}\index{pmanagement.cpp@{pmanagement.cpp}!assignTask@{assignTask}}
+\index{assignTask@{assignTask}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{assignTask()}{assignTask()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a4490635c71405c045064835c079a4e08} 
+void assign\+Task (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Assign a new task to a team member Uses Sparse Matrix to link tasks to projects. 
+
+Assign a new task interface. \Hypertarget{pmanagement_8cpp_a8970e87a88fcea43b4e43d670b0a5bec}\index{pmanagement.cpp@{pmanagement.cpp}!authenticateUser@{authenticateUser}}
+\index{authenticateUser@{authenticateUser}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{authenticateUser()}{authenticateUser()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a8970e87a88fcea43b4e43d670b0a5bec} 
+\mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*} authenticate\+User (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{username}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{password}{}\end{DoxyParamCaption})}
+
+
+
+Authenticate user by username and password. 
+
+Authenticate user with username and password.
+
+
+\begin{DoxyParams}{Parameters}
+{\em username} & Username to authenticate \\
+\hline
+{\em password} & Password to verify \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to user if authenticated, NULL otherwise 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a81768de02ec8f35fbabcb3add03474dc}\index{pmanagement.cpp@{pmanagement.cpp}!BFS@{BFS}}
+\index{BFS@{BFS}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{BFS()}{BFS()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a81768de02ec8f35fbabcb3add03474dc} 
+void BFS (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_graph}{Graph}} \texorpdfstring{$\ast$}{*}}]{graph}{, }\item[{int}]{start\+Project\+Id}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{result}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{result\+Size}{}\end{DoxyParamCaption})}
+
+
+
+Breadth-\/\+First Search. 
+
+Breadth-\/\+First Search traversal of the graph.
+
+
+\begin{DoxyParams}{Parameters}
+{\em graph} & \doxylink{struct_graph}{Graph} \\
+\hline
+{\em start\+Project\+Id} & Starting project ID \\
+\hline
+{\em result} & Output array \\
+\hline
+{\em result\+Size} & Output size \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a3429bcc68f0f704e8242160c48c24da4}\index{pmanagement.cpp@{pmanagement.cpp}!calculateProjectProgress@{calculateProjectProgress}}
+\index{calculateProjectProgress@{calculateProjectProgress}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{calculateProjectProgress()}{calculateProjectProgress()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a3429bcc68f0f704e8242160c48c24da4} 
+double calculate\+Project\+Progress (\begin{DoxyParamCaption}\item[{int}]{project\+Id}{}\end{DoxyParamCaption})}
+
+
+
+Calculate project progress percentage. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em project\+Id} & Project ID \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Progress percentage (0.\+0 to 100.\+0) 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a8ca264983c661f55f7df582da27812ee}\index{pmanagement.cpp@{pmanagement.cpp}!cleanupGlobalStructures@{cleanupGlobalStructures}}
+\index{cleanupGlobalStructures@{cleanupGlobalStructures}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{cleanupGlobalStructures()}{cleanupGlobalStructures()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a8ca264983c661f55f7df582da27812ee} 
+void cleanup\+Global\+Structures (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Cleanup all global data structures This function frees all allocated memory and resets all global variables to NULL/0 Made non-\/static so it can be called from tests. 
+
+Cleanup all global data structures This function frees all allocated memory and resets all global variables to NULL/0. \Hypertarget{pmanagement_8cpp_a67e96e514d9f296c79378f7fbfba457a}\index{pmanagement.cpp@{pmanagement.cpp}!clearScreen@{clearScreen}}
+\index{clearScreen@{clearScreen}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{clearScreen()}{clearScreen()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a67e96e514d9f296c79378f7fbfba457a} 
+void clear\+Screen (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Clear the console screen. 
+
+\Hypertarget{pmanagement_8cpp_a78f796d5bfde889eba52224bdfad0ab9}\index{pmanagement.cpp@{pmanagement.cpp}!createGraph@{createGraph}}
+\index{createGraph@{createGraph}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{createGraph()}{createGraph()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a78f796d5bfde889eba52224bdfad0ab9} 
+\mbox{\hyperlink{struct_graph}{Graph}} \texorpdfstring{$\ast$}{*} create\+Graph (\begin{DoxyParamCaption}\item[{int}]{capacity}{}\end{DoxyParamCaption})}
+
+
+
+Create graph. 
+
+Create a graph structure.
+
+
+\begin{DoxyParams}{Parameters}
+{\em capacity} & Maximum capacity \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to new graph 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a8f57ed9cb6972927b6a18b4cf77c0103}\index{pmanagement.cpp@{pmanagement.cpp}!createHashTable@{createHashTable}}
+\index{createHashTable@{createHashTable}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{createHashTable()}{createHashTable()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a8f57ed9cb6972927b6a18b4cf77c0103} 
+\mbox{\hyperlink{struct_hash_table}{Hash\+Table}} \texorpdfstring{$\ast$}{*} create\+Hash\+Table (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Create new hash table. 
+
+Create a hash table.
+
+\begin{DoxyReturn}{Returns}
+Pointer to new hash table 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_aacd2b2cc81a0fbeba02fe87dcdbc3794}\index{pmanagement.cpp@{pmanagement.cpp}!createHeap@{createHeap}}
+\index{createHeap@{createHeap}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{createHeap()}{createHeap()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_aacd2b2cc81a0fbeba02fe87dcdbc3794} 
+\mbox{\hyperlink{struct_heap}{Heap}} \texorpdfstring{$\ast$}{*} create\+Heap (\begin{DoxyParamCaption}\item[{int}]{capacity}{}\end{DoxyParamCaption})}
+
+
+
+Create min heap. 
+
+Create a min-\/heap.
+
+
+\begin{DoxyParams}{Parameters}
+{\em capacity} & Maximum capacity \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to new heap 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_ab7f823c6eb4358dc5e5d45ee097397d2}\index{pmanagement.cpp@{pmanagement.cpp}!createProject@{createProject}}
+\index{createProject@{createProject}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{createProject()}{createProject()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ab7f823c6eb4358dc5e5d45ee097397d2} 
+void create\+Project (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Create a new project Uses XOR Linked List for memory-\/efficient storage. 
+
+Create a new project interface. \Hypertarget{pmanagement_8cpp_a33cef60578b839f57eddb83caca2fa24}\index{pmanagement.cpp@{pmanagement.cpp}!createProjectNode@{createProjectNode}}
+\index{createProjectNode@{createProjectNode}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{createProjectNode()}{createProjectNode()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a33cef60578b839f57eddb83caca2fa24} 
+\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*} create\+Project\+Node (\begin{DoxyParamCaption}\item[{int}]{id}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{desc}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{objectives}{, }\item[{time\+\_\+t}]{start}{, }\item[{time\+\_\+t}]{end}{}\end{DoxyParamCaption})}
+
+
+
+Create project node for XOR Linked List. 
+
+Create a project node for XOR Linked List.
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Project ID \\
+\hline
+{\em name} & Project name \\
+\hline
+{\em desc} & Project description \\
+\hline
+{\em objectives} & Project objectives \\
+\hline
+{\em start} & Start date \\
+\hline
+{\em end} & End date \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to new node 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a083bcd886beea5223b550b71b33a48a6}\index{pmanagement.cpp@{pmanagement.cpp}!createProjectNodeXOR@{createProjectNodeXOR}}
+\index{createProjectNodeXOR@{createProjectNodeXOR}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{createProjectNodeXOR()}{createProjectNodeXOR()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a083bcd886beea5223b550b71b33a48a6} 
+\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*} create\+Project\+Node\+XOR (\begin{DoxyParamCaption}\item[{int}]{id}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{desc}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{objectives}{, }\item[{time\+\_\+t}]{start}{, }\item[{time\+\_\+t}]{end}{}\end{DoxyParamCaption})}
+
+
+
+Create project node for XOR Linked List. 
+
+Create a project node for XOR Linked List.
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Project ID \\
+\hline
+{\em name} & Project name \\
+\hline
+{\em desc} & Project description \\
+\hline
+{\em objectives} & Project objectives \\
+\hline
+{\em start} & Start date \\
+\hline
+{\em end} & End date \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to new node 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a5ef0750a216e973ea50f2c11927e5c1c}\index{pmanagement.cpp@{pmanagement.cpp}!createReport@{createReport}}
+\index{createReport@{createReport}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{createReport()}{createReport()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a5ef0750a216e973ea50f2c11927e5c1c} 
+\mbox{\hyperlink{struct_report}{Report}} \texorpdfstring{$\ast$}{*} create\+Report (\begin{DoxyParamCaption}\item[{int}]{project\+Id}{}\end{DoxyParamCaption})}
+
+
+
+Generate project report Uses \doxylink{struct_heap}{Heap} to sort tasks by priority. 
+
+Generate project report.
+
+
+\begin{DoxyParams}{Parameters}
+{\em project\+Id} & Project ID \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to generated report 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_aab5941eab0ff7d420258f67774fdc495}\index{pmanagement.cpp@{pmanagement.cpp}!createSparseMatrixNode@{createSparseMatrixNode}}
+\index{createSparseMatrixNode@{createSparseMatrixNode}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{createSparseMatrixNode()}{createSparseMatrixNode()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_aab5941eab0ff7d420258f67774fdc495} 
+\mbox{\hyperlink{struct_sparse_matrix_node}{Sparse\+Matrix\+Node}} \texorpdfstring{$\ast$}{*} create\+Sparse\+Matrix\+Node (\begin{DoxyParamCaption}\item[{int}]{row}{, }\item[{int}]{col}{, }\item[{int}]{value}{}\end{DoxyParamCaption})}
+
+
+
+Create a new sparse matrix node. 
+
+Create a sparse matrix node.
+
+
+\begin{DoxyParams}{Parameters}
+{\em row} & Row index (Project ID) \\
+\hline
+{\em col} & Column index (\doxylink{struct_task}{Task} ID) \\
+\hline
+{\em value} & Value to store \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to new node 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_ae536c8d6dbdad377b4d439f68fcb3876}\index{pmanagement.cpp@{pmanagement.cpp}!createTaskNode@{createTaskNode}}
+\index{createTaskNode@{createTaskNode}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{createTaskNode()}{createTaskNode()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ae536c8d6dbdad377b4d439f68fcb3876} 
+\mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*} create\+Task\+Node (\begin{DoxyParamCaption}\item[{int}]{task\+Id}{, }\item[{int}]{project\+Id}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{title}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{desc}{, }\item[{int}]{assigned\+To}{, }\item[{time\+\_\+t}]{deadline}{, }\item[{\mbox{\hyperlink{pmanagement_8h_aee057e5f06a7b2533e6f58bde34d15fa}{Task\+Priority}}}]{priority}{}\end{DoxyParamCaption})}
+
+
+
+Create task node for Double Linked List. 
+
+Create a task node.
+
+
+\begin{DoxyParams}{Parameters}
+{\em task\+Id} & \doxylink{struct_task}{Task} ID \\
+\hline
+{\em project\+Id} & Project ID \\
+\hline
+{\em title} & \doxylink{struct_task}{Task} title \\
+\hline
+{\em desc} & \doxylink{struct_task}{Task} description \\
+\hline
+{\em assigned\+To} & Assigned user ID \\
+\hline
+{\em deadline} & \doxylink{struct_task}{Task} deadline \\
+\hline
+{\em priority} & \doxylink{struct_task}{Task} priority \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to new node 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a355fa46eeabb10f182b7467b9b855500}\index{pmanagement.cpp@{pmanagement.cpp}!createTaskNodeDLL@{createTaskNodeDLL}}
+\index{createTaskNodeDLL@{createTaskNodeDLL}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{createTaskNodeDLL()}{createTaskNodeDLL()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a355fa46eeabb10f182b7467b9b855500} 
+\mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*} create\+Task\+Node\+DLL (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_task}{Task}}}]{task}{}\end{DoxyParamCaption})}
+
+
+
+Create a new task node for Double Linked List. 
+
+Create a new task node for doubly-\/linked list.
+
+
+\begin{DoxyParams}{Parameters}
+{\em task} & \doxylink{struct_task}{Task} data \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to new node 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_aaf14d3f03ca53fc8810c4095de0434b0}\index{pmanagement.cpp@{pmanagement.cpp}!createUserNode@{createUserNode}}
+\index{createUserNode@{createUserNode}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{createUserNode()}{createUserNode()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_aaf14d3f03ca53fc8810c4095de0434b0} 
+\mbox{\hyperlink{struct_user_node}{User\+Node}} \texorpdfstring{$\ast$}{*} create\+User\+Node (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_user}{User}}}]{user}{}\end{DoxyParamCaption})}
+
+
+
+Create a new user node for Double Linked List. 
+
+Create a new user node.
+
+
+\begin{DoxyParams}{Parameters}
+{\em user} & \doxylink{struct_user}{User} data \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to new node 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a6410e60a38e9e64b87d794eec0bd23df}\index{pmanagement.cpp@{pmanagement.cpp}!deleteHashTableEntry@{deleteHashTableEntry}}
+\index{deleteHashTableEntry@{deleteHashTableEntry}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{deleteHashTableEntry()}{deleteHashTableEntry()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a6410e60a38e9e64b87d794eec0bd23df} 
+void delete\+Hash\+Table\+Entry (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_hash_table}{Hash\+Table}} \texorpdfstring{$\ast$}{*}}]{table}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{username}{}\end{DoxyParamCaption})}
+
+
+
+Delete entry from hash table. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em table} & Hash table \\
+\hline
+{\em username} & Username to delete \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_ac91ffa74397cd6cba39eaf9925abe33d}\index{pmanagement.cpp@{pmanagement.cpp}!deleteProject@{deleteProject}}
+\index{deleteProject@{deleteProject}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{deleteProject()}{deleteProject()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ac91ffa74397cd6cba39eaf9925abe33d} 
+void delete\+Project (\begin{DoxyParamCaption}\item[{int}]{project\+Id}{}\end{DoxyParamCaption})}
+
+
+
+Delete a project. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em project\+Id} & ID of project to delete \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a54c84bb98876d2170b0b4fbe074b0985}\index{pmanagement.cpp@{pmanagement.cpp}!deleteSparseMatrixNode@{deleteSparseMatrixNode}}
+\index{deleteSparseMatrixNode@{deleteSparseMatrixNode}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{deleteSparseMatrixNode()}{deleteSparseMatrixNode()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a54c84bb98876d2170b0b4fbe074b0985} 
+void delete\+Sparse\+Matrix\+Node (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_sparse_matrix_node}{Sparse\+Matrix\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{head}{, }\item[{int}]{row}{, }\item[{int}]{col}{}\end{DoxyParamCaption})}
+
+
+
+Delete node from sparse matrix. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Pointer to head pointer \\
+\hline
+{\em row} & Row index \\
+\hline
+{\em col} & Column index \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_abf64425e272b767338058510b6f06452}\index{pmanagement.cpp@{pmanagement.cpp}!deleteTask@{deleteTask}}
+\index{deleteTask@{deleteTask}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{deleteTask()}{deleteTask()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_abf64425e272b767338058510b6f06452} 
+void delete\+Task (\begin{DoxyParamCaption}\item[{int}]{task\+Id}{}\end{DoxyParamCaption})}
+
+
+
+Delete a task. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em task\+Id} & ID of task to delete \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a4afaa9af63c5592fa0fcd3477862b817}\index{pmanagement.cpp@{pmanagement.cpp}!deleteTaskNodeDLL@{deleteTaskNodeDLL}}
+\index{deleteTaskNodeDLL@{deleteTaskNodeDLL}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{deleteTaskNodeDLL()}{deleteTaskNodeDLL()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a4afaa9af63c5592fa0fcd3477862b817} 
+void delete\+Task\+Node\+DLL (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{head}{, }\item[{int}]{task\+Id}{}\end{DoxyParamCaption})}
+
+
+
+Delete task node from Double Linked List. 
+
+Delete task node from doubly-\/linked list.
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Pointer to head pointer \\
+\hline
+{\em task\+Id} & ID of task to delete \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a04a9dc07585969a957839bec9512da77}\index{pmanagement.cpp@{pmanagement.cpp}!deleteUserNode@{deleteUserNode}}
+\index{deleteUserNode@{deleteUserNode}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{deleteUserNode()}{deleteUserNode()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a04a9dc07585969a957839bec9512da77} 
+void delete\+User\+Node (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_user_node}{User\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{head}{, }\item[{int}]{user\+Id}{}\end{DoxyParamCaption})}
+
+
+
+Delete user node from Double Linked List. 
+
+Delete user node from doubly-\/linked list.
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Pointer to head pointer \\
+\hline
+{\em user\+Id} & ID of user to delete \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a374ed2af3e34e4b7d077f2b83981e452}\index{pmanagement.cpp@{pmanagement.cpp}!dequeueTask@{dequeueTask}}
+\index{dequeueTask@{dequeueTask}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{dequeueTask()}{dequeueTask()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a374ed2af3e34e4b7d077f2b83981e452} 
+\mbox{\hyperlink{struct_queue_node}{Queue\+Node}} dequeue\+Task (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_queue}{Queue}} \texorpdfstring{$\ast$}{*}}]{queue}{}\end{DoxyParamCaption})}
+
+
+
+Dequeue task. 
+
+Dequeue task from queue.
+
+
+\begin{DoxyParams}{Parameters}
+{\em queue} & \doxylink{struct_queue}{Queue} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Dequeued node 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a06cc3f57f617a6d9f51b7f1da01d2cbb}\index{pmanagement.cpp@{pmanagement.cpp}!DFS@{DFS}}
+\index{DFS@{DFS}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{DFS()}{DFS()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a06cc3f57f617a6d9f51b7f1da01d2cbb} 
+void DFS (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_graph}{Graph}} \texorpdfstring{$\ast$}{*}}]{graph}{, }\item[{int}]{start\+Project\+Id}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{result}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{result\+Size}{}\end{DoxyParamCaption})}
+
+
+
+Depth-\/\+First Search. 
+
+Depth-\/\+First Search traversal of the graph.
+
+
+\begin{DoxyParams}{Parameters}
+{\em graph} & \doxylink{struct_graph}{Graph} \\
+\hline
+{\em start\+Project\+Id} & Starting project ID \\
+\hline
+{\em result} & Output array \\
+\hline
+{\em result\+Size} & Output size \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a40a64e311204978439ee0b1d1a6d7f6a}\index{pmanagement.cpp@{pmanagement.cpp}!displayHeader@{displayHeader}}
+\index{displayHeader@{displayHeader}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{displayHeader()}{displayHeader()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a40a64e311204978439ee0b1d1a6d7f6a} 
+void display\+Header (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{title}{}\end{DoxyParamCaption})}
+
+
+
+Display a header with title. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em title} & The title to display \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a480042cbe675907d017e4d88a5c695f6}\index{pmanagement.cpp@{pmanagement.cpp}!displayProjectList@{displayProjectList}}
+\index{displayProjectList@{displayProjectList}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{displayProjectList()}{displayProjectList()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a480042cbe675907d017e4d88a5c695f6} 
+void display\+Project\+List (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Display all projects using XOR traversal. 
+
+Display all projects. \Hypertarget{pmanagement_8cpp_abcebe8df59a52558fcac8f091f31e373}\index{pmanagement.cpp@{pmanagement.cpp}!displayReport@{displayReport}}
+\index{displayReport@{displayReport}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{displayReport()}{displayReport()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_abcebe8df59a52558fcac8f091f31e373} 
+void display\+Report (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_report}{Report}} \texorpdfstring{$\ast$}{*}}]{report}{}\end{DoxyParamCaption})}
+
+
+
+Display report. 
+
+Display report information.
+
+
+\begin{DoxyParams}{Parameters}
+{\em report} & \doxylink{struct_report}{Report} to display \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_ae2ff429dcbd601c8f85a9bec0227a8c8}\index{pmanagement.cpp@{pmanagement.cpp}!displaySparseMatrix@{displaySparseMatrix}}
+\index{displaySparseMatrix@{displaySparseMatrix}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{displaySparseMatrix()}{displaySparseMatrix()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ae2ff429dcbd601c8f85a9bec0227a8c8} 
+void display\+Sparse\+Matrix (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_sparse_matrix_node}{Sparse\+Matrix\+Node}} \texorpdfstring{$\ast$}{*}}]{head}{}\end{DoxyParamCaption})}
+
+
+
+Display sparse matrix. 
+
+Display sparse matrix contents.
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Head of the list \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a57b027cf1f20e0c44313b5466ea5a0a7}\index{pmanagement.cpp@{pmanagement.cpp}!displayTaskList@{displayTaskList}}
+\index{displayTaskList@{displayTaskList}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{displayTaskList()}{displayTaskList()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a57b027cf1f20e0c44313b5466ea5a0a7} 
+void display\+Task\+List (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Display all tasks using Double Linked List. 
+
+Display all tasks. \Hypertarget{pmanagement_8cpp_aa31c472702ab92910aaa6668db1008f7}\index{pmanagement.cpp@{pmanagement.cpp}!displayTaskListDLL@{displayTaskListDLL}}
+\index{displayTaskListDLL@{displayTaskListDLL}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{displayTaskListDLL()}{displayTaskListDLL()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_aa31c472702ab92910aaa6668db1008f7} 
+void display\+Task\+List\+DLL (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*}}]{head}{}\end{DoxyParamCaption})}
+
+
+
+Display all tasks in Double Linked List. 
+
+Display all tasks in the list.
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Head of the list \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_aadc928bd23b3c3ff8ae6bcfc84346885}\index{pmanagement.cpp@{pmanagement.cpp}!displayUserList@{displayUserList}}
+\index{displayUserList@{displayUserList}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{displayUserList()}{displayUserList()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_aadc928bd23b3c3ff8ae6bcfc84346885} 
+void display\+User\+List (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_user_node}{User\+Node}} \texorpdfstring{$\ast$}{*}}]{head}{}\end{DoxyParamCaption})}
+
+
+
+Display all users in Double Linked List. 
+
+Display all users in the list.
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Head of the list \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_acb2775ee843b98983476f0e66b2e92f2}\index{pmanagement.cpp@{pmanagement.cpp}!drawMenuOptions@{drawMenuOptions}}
+\index{drawMenuOptions@{drawMenuOptions}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{drawMenuOptions()}{drawMenuOptions()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_acb2775ee843b98983476f0e66b2e92f2} 
+void draw\+Menu\+Options (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{options}{, }\item[{int}]{option\+Count}{, }\item[{int}]{selected}{}\end{DoxyParamCaption})}
+
+
+
+Draw menu options to console (UI only) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em options} & Array of option strings \\
+\hline
+{\em option\+Count} & Number of options \\
+\hline
+{\em selected} & Currently selected index \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a81eb673904d48ee700d492c050dd456e}\index{pmanagement.cpp@{pmanagement.cpp}!editProject@{editProject}}
+\index{editProject@{editProject}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{editProject()}{editProject()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a81eb673904d48ee700d492c050dd456e} 
+void edit\+Project (\begin{DoxyParamCaption}\item[{int}]{project\+Id}{}\end{DoxyParamCaption})}
+
+
+
+Edit project information. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em project\+Id} & ID of project to edit \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_aed75a08d9fc2b133f55291c3d774c298}\index{pmanagement.cpp@{pmanagement.cpp}!editTask@{editTask}}
+\index{editTask@{editTask}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{editTask()}{editTask()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_aed75a08d9fc2b133f55291c3d774c298} 
+void edit\+Task (\begin{DoxyParamCaption}\item[{int}]{task\+Id}{}\end{DoxyParamCaption})}
+
+
+
+Edit task information. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em task\+Id} & ID of task to edit \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a4829c4696440fbcfd879366bc0cd61a1}\index{pmanagement.cpp@{pmanagement.cpp}!enqueueTask@{enqueueTask}}
+\index{enqueueTask@{enqueueTask}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{enqueueTask()}{enqueueTask()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a4829c4696440fbcfd879366bc0cd61a1} 
+void enqueue\+Task (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_queue}{Queue}} \texorpdfstring{$\ast$}{*}}]{queue}{, }\item[{int}]{task\+Id}{, }\item[{int}]{priority}{, }\item[{time\+\_\+t}]{scheduled\+Time}{}\end{DoxyParamCaption})}
+
+
+
+Enqueue task. 
+
+Enqueue task into queue.
+
+
+\begin{DoxyParams}{Parameters}
+{\em queue} & \doxylink{struct_queue}{Queue} \\
+\hline
+{\em task\+Id} & \doxylink{struct_task}{Task} ID \\
+\hline
+{\em priority} & Priority \\
+\hline
+{\em scheduled\+Time} & Scheduled time \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_af37c8e16598daa7dab9b342a4df854e4}\index{pmanagement.cpp@{pmanagement.cpp}!extractMinHeap@{extractMinHeap}}
+\index{extractMinHeap@{extractMinHeap}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{extractMinHeap()}{extractMinHeap()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_af37c8e16598daa7dab9b342a4df854e4} 
+\mbox{\hyperlink{struct_heap_node}{Heap\+Node}} extract\+Min\+Heap (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_heap}{Heap}} \texorpdfstring{$\ast$}{*}}]{heap}{}\end{DoxyParamCaption})}
+
+
+
+Extract minimum from heap. 
+
+Extract minimum element from heap.
+
+
+\begin{DoxyParams}{Parameters}
+{\em heap} & \doxylink{struct_heap}{Heap} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Minimum node, or empty node if heap is empty 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a96522a70d7018ffc81b2c51f212c3c3b}\index{pmanagement.cpp@{pmanagement.cpp}!forceGlobalVariableCoverage@{forceGlobalVariableCoverage}}
+\index{forceGlobalVariableCoverage@{forceGlobalVariableCoverage}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{forceGlobalVariableCoverage()}{forceGlobalVariableCoverage()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a96522a70d7018ffc81b2c51f212c3c3b} 
+void force\+Global\+Variable\+Coverage (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Force coverage of global variable declarations by accessing them This function ensures all global variables are accessed, forcing coverage tool to mark their declaration lines as covered. This is a workaround for coverage tools that don\textquotesingle{}t track static global variable declarations. 
+
+Force coverage of global variable declarations by accessing them This function ensures all global variables are accessed, forcing coverage tool to mark their declaration lines as covered.
+
+\begin{DoxyNote}{Note}
+This function is called in tests to ensure global variable coverage 
+\end{DoxyNote}
+\Hypertarget{pmanagement_8cpp_a00f4296e840322946d304d678a12834a}\index{pmanagement.cpp@{pmanagement.cpp}!formatDate@{formatDate}}
+\index{formatDate@{formatDate}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{formatDate()}{formatDate()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a00f4296e840322946d304d678a12834a} 
+void format\+Date (\begin{DoxyParamCaption}\item[{time\+\_\+t}]{date}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{buffer}{, }\item[{size\+\_\+t}]{buffer\+Size}{}\end{DoxyParamCaption})}
+
+
+
+Format date to string. 
+
+Format time\+\_\+t to date string.
+
+
+\begin{DoxyParams}{Parameters}
+{\em date} & Time value to format \\
+\hline
+{\em buffer} & Output buffer \\
+\hline
+{\em buffer\+Size} & Size of buffer \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_ac503172ac443dd77a4dfc694e3df85af}\index{pmanagement.cpp@{pmanagement.cpp}!freeGraph@{freeGraph}}
+\index{freeGraph@{freeGraph}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{freeGraph()}{freeGraph()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ac503172ac443dd77a4dfc694e3df85af} 
+void free\+Graph (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_graph}{Graph}} \texorpdfstring{$\ast$}{*}}]{graph}{}\end{DoxyParamCaption})}
+
+
+
+Free graph memory. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em graph} & \doxylink{struct_graph}{Graph} to free \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a7cc9014d944314d5c066f40e73b1215e}\index{pmanagement.cpp@{pmanagement.cpp}!freeHashTable@{freeHashTable}}
+\index{freeHashTable@{freeHashTable}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{freeHashTable()}{freeHashTable()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a7cc9014d944314d5c066f40e73b1215e} 
+void free\+Hash\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_hash_table}{Hash\+Table}} \texorpdfstring{$\ast$}{*}}]{table}{}\end{DoxyParamCaption})}
+
+
+
+Free hash table memory. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em table} & Hash table to free \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_af527c69bab3715c52756f53557643219}\index{pmanagement.cpp@{pmanagement.cpp}!freeHeap@{freeHeap}}
+\index{freeHeap@{freeHeap}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{freeHeap()}{freeHeap()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_af527c69bab3715c52756f53557643219} 
+void free\+Heap (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_heap}{Heap}} \texorpdfstring{$\ast$}{*}}]{heap}{}\end{DoxyParamCaption})}
+
+
+
+Free heap memory. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em heap} & \doxylink{struct_heap}{Heap} to free \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a239115fd728036ecbb60201f99e69bd8}\index{pmanagement.cpp@{pmanagement.cpp}!freeProjectList@{freeProjectList}}
+\index{freeProjectList@{freeProjectList}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{freeProjectList()}{freeProjectList()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a239115fd728036ecbb60201f99e69bd8} 
+void free\+Project\+List (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}}]{head}{, }\item[{\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}}]{tail}{}\end{DoxyParamCaption})}
+
+
+
+Free XOR Linked List. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Head of the list \\
+\hline
+{\em tail} & Tail of the list \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a19112cbd4da8e9a5b273a3b844b745dd}\index{pmanagement.cpp@{pmanagement.cpp}!freeSparseMatrix@{freeSparseMatrix}}
+\index{freeSparseMatrix@{freeSparseMatrix}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{freeSparseMatrix()}{freeSparseMatrix()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a19112cbd4da8e9a5b273a3b844b745dd} 
+void free\+Sparse\+Matrix (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_sparse_matrix_node}{Sparse\+Matrix\+Node}} \texorpdfstring{$\ast$}{*}}]{head}{}\end{DoxyParamCaption})}
+
+
+
+Free sparse matrix. 
+
+Free all nodes in sparse matrix.
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Head of the list \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a576fb8b7d9cab10fc4edc42e4a7aabee}\index{pmanagement.cpp@{pmanagement.cpp}!freeTaskList@{freeTaskList}}
+\index{freeTaskList@{freeTaskList}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{freeTaskList()}{freeTaskList()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a576fb8b7d9cab10fc4edc42e4a7aabee} 
+void free\+Task\+List (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*}}]{head}{}\end{DoxyParamCaption})}
+
+
+
+Free all nodes in task Double Linked List. 
+
+Free all nodes in task list.
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Head of the list \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a638175fa6b13161f03c834afb8e3f32d}\index{pmanagement.cpp@{pmanagement.cpp}!freeUserList@{freeUserList}}
+\index{freeUserList@{freeUserList}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{freeUserList()}{freeUserList()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a638175fa6b13161f03c834afb8e3f32d} 
+void free\+User\+List (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_user_node}{User\+Node}} \texorpdfstring{$\ast$}{*}}]{head}{}\end{DoxyParamCaption})}
+
+
+
+Free all nodes in user Double Linked List. 
+
+Free all nodes in user list.
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Head of the list \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_ac9585b2df5f1a9e24ece32e94e12effb}\index{pmanagement.cpp@{pmanagement.cpp}!generateProjectReports@{generateProjectReports}}
+\index{generateProjectReports@{generateProjectReports}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{generateProjectReports()}{generateProjectReports()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ac9585b2df5f1a9e24ece32e94e12effb} 
+void generate\+Project\+Reports (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Generate project reports for all projects Generates reports for all active projects. 
+
+Generate project reports for all projects. \Hypertarget{pmanagement_8cpp_adaf4a89d83acadb906ca526f0d14b78c}\index{pmanagement.cpp@{pmanagement.cpp}!getHeapSize@{getHeapSize}}
+\index{getHeapSize@{getHeapSize}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{getHeapSize()}{getHeapSize()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_adaf4a89d83acadb906ca526f0d14b78c} 
+int get\+Heap\+Size (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_heap}{Heap}} \texorpdfstring{$\ast$}{*}}]{heap}{}\end{DoxyParamCaption})}
+
+
+
+Get heap size. 
+
+Get current size of heap.
+
+
+\begin{DoxyParams}{Parameters}
+{\em heap} & \doxylink{struct_heap}{Heap} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Size of heap 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_ae4a48a6d30651dae64f3973b4d7cff96}\index{pmanagement.cpp@{pmanagement.cpp}!getKeyPress@{getKeyPress}}
+\index{getKeyPress@{getKeyPress}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{getKeyPress()}{getKeyPress()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ae4a48a6d30651dae64f3973b4d7cff96} 
+int get\+Key\+Press (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Get a key press (for arrow keys and navigation) 
+
+\begin{DoxyReturn}{Returns}
+Key code of the pressed key 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a52cde1178ef1471ded9fa57fb943329e}\index{pmanagement.cpp@{pmanagement.cpp}!getMenuChoice@{getMenuChoice}}
+\index{getMenuChoice@{getMenuChoice}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{getMenuChoice()}{getMenuChoice()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a52cde1178ef1471ded9fa57fb943329e} 
+int get\+Menu\+Choice (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{menu\+Title}{, }\item[{const char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{options}{, }\item[{int}]{option\+Count}{}\end{DoxyParamCaption})}
+
+
+
+Get menu choice using arrow keys or numbers (UI wrapper) This function handles UI interactions and delegates logic to testable functions. 
+
+Get menu choice using arrow keys or numbers.
+
+
+\begin{DoxyParams}{Parameters}
+{\em menu\+Title} & Title of the menu \\
+\hline
+{\em options} & Array of option strings \\
+\hline
+{\em option\+Count} & Number of options \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Selected option index (0-\/based), or -\/1 on cancel 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a44068d3b928322e1160e587a07780dc8}\index{pmanagement.cpp@{pmanagement.cpp}!getMinHeap@{getMinHeap}}
+\index{getMinHeap@{getMinHeap}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{getMinHeap()}{getMinHeap()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a44068d3b928322e1160e587a07780dc8} 
+\mbox{\hyperlink{struct_heap_node}{Heap\+Node}} get\+Min\+Heap (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_heap}{Heap}} \texorpdfstring{$\ast$}{*}}]{heap}{}\end{DoxyParamCaption})}
+
+
+
+Get minimum without removing. 
+
+Get minimum element without removing it.
+
+
+\begin{DoxyParams}{Parameters}
+{\em heap} & \doxylink{struct_heap}{Heap} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Minimum node, or empty node if heap is empty 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a865bfbcc42661c9fe42712c82e036085}\index{pmanagement.cpp@{pmanagement.cpp}!getProjectById@{getProjectById}}
+\index{getProjectById@{getProjectById}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{getProjectById()}{getProjectById()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a865bfbcc42661c9fe42712c82e036085} 
+\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*} get\+Project\+By\+Id (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}}]{head}{, }\item[{\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}}]{tail}{, }\item[{int}]{project\+Id}{}\end{DoxyParamCaption})}
+
+
+
+Get project by ID using XOR traversal. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Head of the list \\
+\hline
+{\em tail} & Tail of the list \\
+\hline
+{\em project\+Id} & Project ID to search \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to project if found, NULL otherwise 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_aa09344134abda3bfd8a7d34f84cd3665}\index{pmanagement.cpp@{pmanagement.cpp}!getSparseMatrixValue@{getSparseMatrixValue}}
+\index{getSparseMatrixValue@{getSparseMatrixValue}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{getSparseMatrixValue()}{getSparseMatrixValue()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_aa09344134abda3bfd8a7d34f84cd3665} 
+int get\+Sparse\+Matrix\+Value (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_sparse_matrix_node}{Sparse\+Matrix\+Node}} \texorpdfstring{$\ast$}{*}}]{head}{, }\item[{int}]{row}{, }\item[{int}]{col}{}\end{DoxyParamCaption})}
+
+
+
+Get value from sparse matrix. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Head of the list \\
+\hline
+{\em row} & Row index \\
+\hline
+{\em col} & Column index \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value at position, or 0 if not found 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a35d10ccef8a4ecba6514954ce98376c6}\index{pmanagement.cpp@{pmanagement.cpp}!getTestMode@{getTestMode}}
+\index{getTestMode@{getTestMode}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{getTestMode()}{getTestMode()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a35d10ccef8a4ecba6514954ce98376c6} 
+int get\+Test\+Mode (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Get test mode flag. 
+
+\begin{DoxyReturn}{Returns}
+Current test mode (0\+: normal, 1\+: test) 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_ad0accf63b7d61d5c37e51eab21c65b3a}\index{pmanagement.cpp@{pmanagement.cpp}!guestMode@{guestMode}}
+\index{guestMode@{guestMode}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{guestMode()}{guestMode()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ad0accf63b7d61d5c37e51eab21c65b3a} 
+void guest\+Mode (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Guest mode access Allows limited access without authentication. 
+
+Enter guest mode (no authentication required) \Hypertarget{pmanagement_8cpp_a388cf25e49b532c5b9c1bfd5ea5959c6}\index{pmanagement.cpp@{pmanagement.cpp}!handleMenuKey@{handleMenuKey}}
+\index{handleMenuKey@{handleMenuKey}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{handleMenuKey()}{handleMenuKey()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a388cf25e49b532c5b9c1bfd5ea5959c6} 
+int handle\+Menu\+Key (\begin{DoxyParamCaption}\item[{int}]{key}{, }\item[{int}]{selected}{, }\item[{int}]{option\+Count}{}\end{DoxyParamCaption})}
+
+
+
+Handle menu key press and update selection (testable, no IO) 
+
+\begin{DoxyRefDesc}{Deprecated}
+\item[\mbox{\hyperlink{deprecated__deprecated000001}{Deprecated}}]Use \doxylink{pmanagement_8cpp_a7296794878e3654c1865d3470743d14a}{update\+Selection()} instead \end{DoxyRefDesc}
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Key code pressed \\
+\hline
+{\em selected} & Current selected index \\
+\hline
+{\em option\+Count} & Total number of options \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+New selected index after key handling 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_ae00a24b2e4d6f3d264c944b36dec7150}\index{pmanagement.cpp@{pmanagement.cpp}!hashFunction@{hashFunction}}
+\index{hashFunction@{hashFunction}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{hashFunction()}{hashFunction()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ae00a24b2e4d6f3d264c944b36dec7150} 
+unsigned int hash\+Function (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{username}{}\end{DoxyParamCaption})}
+
+
+
+Hash function for username Uses simple division method. 
+
+Hash function for username.
+
+
+\begin{DoxyParams}{Parameters}
+{\em username} & Username to hash \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Hash value 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a35ec9d605f238541c06479e78adc3fe9}\index{pmanagement.cpp@{pmanagement.cpp}!heapify@{heapify}}
+\index{heapify@{heapify}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{heapify()}{heapify()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a35ec9d605f238541c06479e78adc3fe9} 
+void heapify (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_heap}{Heap}} \texorpdfstring{$\ast$}{*}}]{heap}{, }\item[{int}]{index}{}\end{DoxyParamCaption})}
+
+
+
+Heapify down (for min heap) 
+
+Heapify operation to maintain heap property.
+
+
+\begin{DoxyParams}{Parameters}
+{\em heap} & \doxylink{struct_heap}{Heap} \\
+\hline
+{\em index} & Index to heapify from \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a1b7e401696312ca5509f6321eee69703}\index{pmanagement.cpp@{pmanagement.cpp}!heapSort@{heapSort}}
+\index{heapSort@{heapSort}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{heapSort()}{heapSort()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a1b7e401696312ca5509f6321eee69703} 
+void heap\+Sort (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_heap_node}{Heap\+Node}} \texorpdfstring{$\ast$}{*}}]{array}{, }\item[{int}]{size}{}\end{DoxyParamCaption})}
+
+
+
+\doxylink{struct_heap}{Heap} sort algorithm Sorts array by priority in ascending order. 
+
+Sort array using heap sort algorithm.
+
+
+\begin{DoxyParams}{Parameters}
+{\em array} & Array to sort \\
+\hline
+{\em size} & Size of array \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a1f808a996b0d8c98d817e1202f302e69}\index{pmanagement.cpp@{pmanagement.cpp}!initGlobalStructures@{initGlobalStructures}}
+\index{initGlobalStructures@{initGlobalStructures}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{initGlobalStructures()}{initGlobalStructures()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a1f808a996b0d8c98d817e1202f302e69} 
+void init\+Global\+Structures (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize all global data structures This function can be called multiple times safely It checks if structures are already initialized before allocating. 
+
+Initialize all global data structures.
+
+This function initializes all global variables to ensure coverage tracking. All global variable assignments are done here (not in declarations) for coverage. \Hypertarget{pmanagement_8cpp_ad8e385164ddfa1c875196a1b6c6df814}\index{pmanagement.cpp@{pmanagement.cpp}!initQueue@{initQueue}}
+\index{initQueue@{initQueue}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{initQueue()}{initQueue()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ad8e385164ddfa1c875196a1b6c6df814} 
+void init\+Queue (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_queue}{Queue}} \texorpdfstring{$\ast$}{*}}]{queue}{}\end{DoxyParamCaption})}
+
+
+
+Initialize queue. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em queue} & \doxylink{struct_queue}{Queue} to initialize \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_aade9c662f969998990f3346095e65570}\index{pmanagement.cpp@{pmanagement.cpp}!initStack@{initStack}}
+\index{initStack@{initStack}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{initStack()}{initStack()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_aade9c662f969998990f3346095e65570} 
+void init\+Stack (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_stack}{Stack}} \texorpdfstring{$\ast$}{*}}]{stack}{}\end{DoxyParamCaption})}
+
+
+
+Initialize stack. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em stack} & \doxylink{struct_stack}{Stack} to initialize \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_ad900b9fe01ab490c4efa6ac642b17d70}\index{pmanagement.cpp@{pmanagement.cpp}!insertHashTable@{insertHashTable}}
+\index{insertHashTable@{insertHashTable}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{insertHashTable()}{insertHashTable()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ad900b9fe01ab490c4efa6ac642b17d70} 
+void insert\+Hash\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_hash_table}{Hash\+Table}} \texorpdfstring{$\ast$}{*}}]{table}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{username}{, }\item[{\mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*}}]{user}{}\end{DoxyParamCaption})}
+
+
+
+Insert user into hash table Uses chaining for collision resolution. 
+
+Insert user into hash table.
+
+
+\begin{DoxyParams}{Parameters}
+{\em table} & Hash table \\
+\hline
+{\em username} & Username as key \\
+\hline
+{\em user} & Pointer to user data \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_adf3a7f3b48ee1cf876cfd7df0249856b}\index{pmanagement.cpp@{pmanagement.cpp}!insertHeap@{insertHeap}}
+\index{insertHeap@{insertHeap}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{insertHeap()}{insertHeap()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_adf3a7f3b48ee1cf876cfd7df0249856b} 
+void insert\+Heap (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_heap}{Heap}} \texorpdfstring{$\ast$}{*}}]{heap}{, }\item[{int}]{task\+Id}{, }\item[{int}]{priority}{, }\item[{time\+\_\+t}]{deadline}{}\end{DoxyParamCaption})}
+
+
+
+Insert into min heap. 
+
+Insert task into heap.
+
+
+\begin{DoxyParams}{Parameters}
+{\em heap} & \doxylink{struct_heap}{Heap} \\
+\hline
+{\em task\+Id} & \doxylink{struct_task}{Task} ID \\
+\hline
+{\em priority} & Priority \\
+\hline
+{\em deadline} & Deadline \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_ad530e79f3d01db73414f39635fdf2abd}\index{pmanagement.cpp@{pmanagement.cpp}!insertProjectAtEnd@{insertProjectAtEnd}}
+\index{insertProjectAtEnd@{insertProjectAtEnd}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{insertProjectAtEnd()}{insertProjectAtEnd()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ad530e79f3d01db73414f39635fdf2abd} 
+void insert\+Project\+At\+End (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{head}{, }\item[{\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{tail}{, }\item[{int}]{id}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{desc}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{objectives}{, }\item[{time\+\_\+t}]{start}{, }\item[{time\+\_\+t}]{end}{}\end{DoxyParamCaption})}
+
+
+
+Insert project at end of XOR Linked List. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Pointer to head pointer \\
+\hline
+{\em tail} & Pointer to tail pointer \\
+\hline
+{\em id} & Project ID \\
+\hline
+{\em name} & Project name \\
+\hline
+{\em desc} & Project description \\
+\hline
+{\em objectives} & Project objectives \\
+\hline
+{\em start} & Start date \\
+\hline
+{\em end} & End date \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a323610c2729b512268a3ff89180e3db0}\index{pmanagement.cpp@{pmanagement.cpp}!insertSparseMatrix@{insertSparseMatrix}}
+\index{insertSparseMatrix@{insertSparseMatrix}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{insertSparseMatrix()}{insertSparseMatrix()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a323610c2729b512268a3ff89180e3db0} 
+void insert\+Sparse\+Matrix (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_sparse_matrix_node}{Sparse\+Matrix\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{head}{, }\item[{int}]{row}{, }\item[{int}]{col}{, }\item[{int}]{value}{}\end{DoxyParamCaption})}
+
+
+
+Insert value into sparse matrix. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Pointer to head pointer \\
+\hline
+{\em row} & Row index \\
+\hline
+{\em col} & Column index \\
+\hline
+{\em value} & Value to insert \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_af44edf45f0f57a57b62e086e8d0d5f59}\index{pmanagement.cpp@{pmanagement.cpp}!insertTaskAtEnd@{insertTaskAtEnd}}
+\index{insertTaskAtEnd@{insertTaskAtEnd}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{insertTaskAtEnd()}{insertTaskAtEnd()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_af44edf45f0f57a57b62e086e8d0d5f59} 
+void insert\+Task\+At\+End (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{head}{, }\item[{\mbox{\hyperlink{struct_task}{Task}}}]{task}{}\end{DoxyParamCaption})}
+
+
+
+Insert task at the end of Double Linked List. 
+
+Insert task at end of doubly-\/linked list.
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Pointer to head pointer \\
+\hline
+{\em task} & \doxylink{struct_task}{Task} data to insert \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_adc909e42aeddd2c73805481de900a254}\index{pmanagement.cpp@{pmanagement.cpp}!insertUserAtEnd@{insertUserAtEnd}}
+\index{insertUserAtEnd@{insertUserAtEnd}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{insertUserAtEnd()}{insertUserAtEnd()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_adc909e42aeddd2c73805481de900a254} 
+void insert\+User\+At\+End (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_user_node}{User\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{head}{, }\item[{\mbox{\hyperlink{struct_user}{User}}}]{user}{}\end{DoxyParamCaption})}
+
+
+
+Insert user at the end of Double Linked List. 
+
+Insert user at end of doubly-\/linked list.
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Pointer to head pointer \\
+\hline
+{\em user} & \doxylink{struct_user}{User} data to insert \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_abcb5431e6dc2a53fde10847cb1413dc8}\index{pmanagement.cpp@{pmanagement.cpp}!isCancelKey@{isCancelKey}}
+\index{isCancelKey@{isCancelKey}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{isCancelKey()}{isCancelKey()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_abcb5431e6dc2a53fde10847cb1413dc8} 
+int is\+Cancel\+Key (\begin{DoxyParamCaption}\item[{int}]{key}{}\end{DoxyParamCaption})}
+
+
+
+Check if key is a cancel key. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Key code pressed \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 if key cancels selection, 0 otherwise 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a5202f46e8f5789ffe239ff23165e69e9}\index{pmanagement.cpp@{pmanagement.cpp}!isQueueEmpty@{isQueueEmpty}}
+\index{isQueueEmpty@{isQueueEmpty}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{isQueueEmpty()}{isQueueEmpty()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a5202f46e8f5789ffe239ff23165e69e9} 
+int is\+Queue\+Empty (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_queue}{Queue}} \texorpdfstring{$\ast$}{*}}]{queue}{}\end{DoxyParamCaption})}
+
+
+
+Check if queue is empty. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em queue} & \doxylink{struct_queue}{Queue} to check \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 if empty, 0 otherwise 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a3bafd028bd24a8514150b976834ba092}\index{pmanagement.cpp@{pmanagement.cpp}!isQueueFull@{isQueueFull}}
+\index{isQueueFull@{isQueueFull}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{isQueueFull()}{isQueueFull()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a3bafd028bd24a8514150b976834ba092} 
+int is\+Queue\+Full (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_queue}{Queue}} \texorpdfstring{$\ast$}{*}}]{queue}{}\end{DoxyParamCaption})}
+
+
+
+Check if queue is full. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em queue} & \doxylink{struct_queue}{Queue} to check \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 if full, 0 otherwise 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a9add587e9783f23520ae394d36fddd7a}\index{pmanagement.cpp@{pmanagement.cpp}!isSelectionConfirmKey@{isSelectionConfirmKey}}
+\index{isSelectionConfirmKey@{isSelectionConfirmKey}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{isSelectionConfirmKey()}{isSelectionConfirmKey()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a9add587e9783f23520ae394d36fddd7a} 
+int is\+Selection\+Confirm\+Key (\begin{DoxyParamCaption}\item[{int}]{key}{}\end{DoxyParamCaption})}
+
+
+
+Check if key is a selection confirmation key. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Key code pressed \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 if key confirms selection, 0 otherwise 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a4eb96c8d980fd779ff89bacf5a7c0d1b}\index{pmanagement.cpp@{pmanagement.cpp}!isStackEmpty@{isStackEmpty}}
+\index{isStackEmpty@{isStackEmpty}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{isStackEmpty()}{isStackEmpty()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a4eb96c8d980fd779ff89bacf5a7c0d1b} 
+int is\+Stack\+Empty (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_stack}{Stack}} \texorpdfstring{$\ast$}{*}}]{stack}{}\end{DoxyParamCaption})}
+
+
+
+Check if stack is empty. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em stack} & \doxylink{struct_stack}{Stack} to check \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 if empty, 0 otherwise 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a5d56ebe018aafa88de1bdbd348ab0c91}\index{pmanagement.cpp@{pmanagement.cpp}!isStackFull@{isStackFull}}
+\index{isStackFull@{isStackFull}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{isStackFull()}{isStackFull()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a5d56ebe018aafa88de1bdbd348ab0c91} 
+int is\+Stack\+Full (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_stack}{Stack}} \texorpdfstring{$\ast$}{*}}]{stack}{}\end{DoxyParamCaption})}
+
+
+
+Check if stack is full. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em stack} & \doxylink{struct_stack}{Stack} to check \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 if full, 0 otherwise 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a6f2348af46a46ef3421d313a6e4ccf3d}\index{pmanagement.cpp@{pmanagement.cpp}!loadProgressFromFile@{loadProgressFromFile}}
+\index{loadProgressFromFile@{loadProgressFromFile}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{loadProgressFromFile()}{loadProgressFromFile()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a6f2348af46a46ef3421d313a6e4ccf3d} 
+int load\+Progress\+From\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Load progress records from binary file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Binary file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 on success, 0 on failure 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_ac1d4629269db885ba37113d8f1cb7f8f}\index{pmanagement.cpp@{pmanagement.cpp}!loadProjectsFromFile@{loadProjectsFromFile}}
+\index{loadProjectsFromFile@{loadProjectsFromFile}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{loadProjectsFromFile()}{loadProjectsFromFile()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ac1d4629269db885ba37113d8f1cb7f8f} 
+int load\+Projects\+From\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Load projects from binary file Rebuilds XOR Linked List. 
+
+Load projects from binary file.
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Binary file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 on success, 0 on failure 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a497d44547d93793c27726c9c6e8a9e7f}\index{pmanagement.cpp@{pmanagement.cpp}!loadReportsFromFile@{loadReportsFromFile}}
+\index{loadReportsFromFile@{loadReportsFromFile}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{loadReportsFromFile()}{loadReportsFromFile()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a497d44547d93793c27726c9c6e8a9e7f} 
+int load\+Reports\+From\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Load reports from binary file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Binary file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 on success, 0 on failure 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a3f67cd0b77df26df913e125d1ca72bee}\index{pmanagement.cpp@{pmanagement.cpp}!loadTasksFromFile@{loadTasksFromFile}}
+\index{loadTasksFromFile@{loadTasksFromFile}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{loadTasksFromFile()}{loadTasksFromFile()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a3f67cd0b77df26df913e125d1ca72bee} 
+int load\+Tasks\+From\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Load tasks from binary file Rebuilds Double Linked List and Sparse Matrix. 
+
+Load tasks from binary file.
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Binary file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 on success, 0 on failure 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_afadd7be68cf7f08f9189f81e719560a9}\index{pmanagement.cpp@{pmanagement.cpp}!loadUsersFromFile@{loadUsersFromFile}}
+\index{loadUsersFromFile@{loadUsersFromFile}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{loadUsersFromFile()}{loadUsersFromFile()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_afadd7be68cf7f08f9189f81e719560a9} 
+int load\+Users\+From\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Load users from binary file Rebuilds Double Linked List and Hash Table. 
+
+Load users from binary file.
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Binary file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 on success, 0 on failure 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a4409fc095d2adf31e28333942bd0f374}\index{pmanagement.cpp@{pmanagement.cpp}!loginUser@{loginUser}}
+\index{loginUser@{loginUser}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{loginUser()}{loginUser()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a4409fc095d2adf31e28333942bd0f374} 
+\mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*} login\+User (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Login user function (UI wrapper) Uses Hash Table for O(1) average case lookup. 
+
+Login user interface (UI wrapper)
+
+\begin{DoxyReturn}{Returns}
+Pointer to authenticated user, or NULL on failure 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_aaee01ca4f6aab03e797278607ad3abce}\index{pmanagement.cpp@{pmanagement.cpp}!loginUserLogic@{loginUserLogic}}
+\index{loginUserLogic@{loginUserLogic}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{loginUserLogic()}{loginUserLogic()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_aaee01ca4f6aab03e797278607ad3abce} 
+\mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*} login\+User\+Logic (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{username}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{password}{}\end{DoxyParamCaption})}
+
+
+
+Login user logic (testable, no UI) Uses Hash Table for O(1) average case lookup. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em username} & Username to authenticate \\
+\hline
+{\em password} & Password to verify \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to authenticated user, or NULL on failure 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a29c2128f12316ca1ce77fd1d686f6ec7}\index{pmanagement.cpp@{pmanagement.cpp}!mainMenu@{mainMenu}}
+\index{mainMenu@{mainMenu}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{mainMenu()}{mainMenu()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a29c2128f12316ca1ce77fd1d686f6ec7} 
+void main\+Menu (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Main menu function -\/ Entry point for the application. 
+
+This function displays the main menu with 5 main modules\+:
+\begin{DoxyEnumerate}
+\item \doxylink{struct_user}{User} Authentication
+\item Project Setup
+\item \doxylink{struct_task}{Task} Assignment
+\item Progress Tracking
+\item Reporting 
+\end{DoxyEnumerate}\Hypertarget{pmanagement_8cpp_aa2a96cac96776023076209d13fad8a85}\index{pmanagement.cpp@{pmanagement.cpp}!manageProjects@{manageProjects}}
+\index{manageProjects@{manageProjects}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{manageProjects()}{manageProjects()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_aa2a96cac96776023076209d13fad8a85} 
+void manage\+Projects (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Manage existing projects Display list and allow edit/delete operations. 
+
+Manage existing projects interface. \Hypertarget{pmanagement_8cpp_a4c9cdd43f54dc7be909d375b75c2897b}\index{pmanagement.cpp@{pmanagement.cpp}!manageTasks@{manageTasks}}
+\index{manageTasks@{manageTasks}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{manageTasks()}{manageTasks()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a4c9cdd43f54dc7be909d375b75c2897b} 
+void manage\+Tasks (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Manage existing tasks Display list and allow edit/delete operations. 
+
+Manage existing tasks interface. \Hypertarget{pmanagement_8cpp_a7a641b3ede0cfcca92735942bcb92719}\index{pmanagement.cpp@{pmanagement.cpp}!parseDate@{parseDate}}
+\index{parseDate@{parseDate}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{parseDate()}{parseDate()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a7a641b3ede0cfcca92735942bcb92719} 
+time\+\_\+t parse\+Date (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{date\+Str}{}\end{DoxyParamCaption})}
+
+
+
+Parse date from string (simple format\+: YYYY-\/\+MM-\/\+DD) 
+
+Parse date string to time\+\_\+t.
+
+
+\begin{DoxyParams}{Parameters}
+{\em date\+Str} & Date string \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Time value, or current time on error 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a4b5fa3539aaa06aeb366a5acc3274b6d}\index{pmanagement.cpp@{pmanagement.cpp}!peekQueue@{peekQueue}}
+\index{peekQueue@{peekQueue}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{peekQueue()}{peekQueue()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a4b5fa3539aaa06aeb366a5acc3274b6d} 
+\mbox{\hyperlink{struct_queue_node}{Queue\+Node}} peek\+Queue (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_queue}{Queue}} \texorpdfstring{$\ast$}{*}}]{queue}{}\end{DoxyParamCaption})}
+
+
+
+Peek at front of queue without removing. 
+
+Peek at front item of queue without removing it.
+
+
+\begin{DoxyParams}{Parameters}
+{\em queue} & \doxylink{struct_queue}{Queue} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Front node, or empty node if queue is empty 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a69d13791ebfa1efb9351e521883433ac}\index{pmanagement.cpp@{pmanagement.cpp}!peekStack@{peekStack}}
+\index{peekStack@{peekStack}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{peekStack()}{peekStack()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a69d13791ebfa1efb9351e521883433ac} 
+\mbox{\hyperlink{struct_undo_stack_node}{Undo\+Stack\+Node}} \texorpdfstring{$\ast$}{*} peek\+Stack (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_stack}{Stack}} \texorpdfstring{$\ast$}{*}}]{stack}{}\end{DoxyParamCaption})}
+
+
+
+Peek at top of stack without removing. 
+
+Peek at top item of stack without removing it.
+
+
+\begin{DoxyParams}{Parameters}
+{\em stack} & \doxylink{struct_stack}{Stack} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to top item, or NULL if empty 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a9dc86ebf9dae98da8f959f5ceab1b879}\index{pmanagement.cpp@{pmanagement.cpp}!popStack@{popStack}}
+\index{popStack@{popStack}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{popStack()}{popStack()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a9dc86ebf9dae98da8f959f5ceab1b879} 
+\mbox{\hyperlink{struct_undo_stack_node}{Undo\+Stack\+Node}} \texorpdfstring{$\ast$}{*} pop\+Stack (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_stack}{Stack}} \texorpdfstring{$\ast$}{*}}]{stack}{}\end{DoxyParamCaption})}
+
+
+
+Pop item from stack. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em stack} & \doxylink{struct_stack}{Stack} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to popped item, or NULL if empty 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a6c9f4b9b31923c316a98361324b8dc33}\index{pmanagement.cpp@{pmanagement.cpp}!processNumberSelection@{processNumberSelection}}
+\index{processNumberSelection@{processNumberSelection}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{processNumberSelection()}{processNumberSelection()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a6c9f4b9b31923c316a98361324b8dc33} 
+int process\+Number\+Selection (\begin{DoxyParamCaption}\item[{int}]{key}{, }\item[{int}]{option\+Count}{}\end{DoxyParamCaption})}
+
+
+
+Process number selection input (testable, no IO) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Key code pressed (numeric character \textquotesingle{}1\textquotesingle{}-\/\textquotesingle{}9\textquotesingle{}) \\
+\hline
+{\em option\+Count} & Total number of options \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Selected index (0-\/based) if valid, -\/2 if invalid 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a6caf3bacf07d7ffcaf25664d951253c6}\index{pmanagement.cpp@{pmanagement.cpp}!progressTrackingMenu@{progressTrackingMenu}}
+\index{progressTrackingMenu@{progressTrackingMenu}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{progressTrackingMenu()}{progressTrackingMenu()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a6caf3bacf07d7ffcaf25664d951253c6} 
+void progress\+Tracking\+Menu (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Progress Tracking Menu. 
+
+Display progress tracking menu.
+
+Provides two options\+:
+\begin{DoxyItemize}
+\item Update \doxylink{struct_task}{Task} Status\+: Mark tasks as completed or change status
+\item View Progress Timeline\+: Visualize project progress over time 
+\end{DoxyItemize}\Hypertarget{pmanagement_8cpp_aade2e4ba43c9ed7fed620b5383154b5c}\index{pmanagement.cpp@{pmanagement.cpp}!projectSetupMenu@{projectSetupMenu}}
+\index{projectSetupMenu@{projectSetupMenu}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{projectSetupMenu()}{projectSetupMenu()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_aade2e4ba43c9ed7fed620b5383154b5c} 
+void project\+Setup\+Menu (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Project Setup Menu. 
+
+Display project setup menu.
+
+Provides two options\+:
+\begin{DoxyItemize}
+\item Create Project\+: Define new project scope and objectives
+\item Manage Projects\+: View, edit, or delete existing projects 
+\end{DoxyItemize}\Hypertarget{pmanagement_8cpp_afa6529d413ea4d61964e065039c10068}\index{pmanagement.cpp@{pmanagement.cpp}!pushStack@{pushStack}}
+\index{pushStack@{pushStack}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{pushStack()}{pushStack()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_afa6529d413ea4d61964e065039c10068} 
+void push\+Stack (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_stack}{Stack}} \texorpdfstring{$\ast$}{*}}]{stack}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{action}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{size\+\_\+t}]{data\+Size}{}\end{DoxyParamCaption})}
+
+
+
+Push item onto stack. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em stack} & \doxylink{struct_stack}{Stack} \\
+\hline
+{\em action} & Action description \\
+\hline
+{\em data} & Pointer to data \\
+\hline
+{\em data\+Size} & Size of data \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a1352990a4640a559880ff8acef4e26b7}\index{pmanagement.cpp@{pmanagement.cpp}!readBinaryFile@{readBinaryFile}}
+\index{readBinaryFile@{readBinaryFile}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{readBinaryFile()}{readBinaryFile()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a1352990a4640a559880ff8acef4e26b7} 
+int read\+Binary\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{size\+\_\+t}]{data\+Size}{, }\item[{size\+\_\+t}]{count}{}\end{DoxyParamCaption})}
+
+
+
+Read binary data from file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & File name \\
+\hline
+{\em data} & Pointer to data buffer \\
+\hline
+{\em data\+Size} & Size of each element \\
+\hline
+{\em count} & Number of elements to read \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of elements read 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a10ba8c3d8dd3f0af8cd5ff09b05b1b2d}\index{pmanagement.cpp@{pmanagement.cpp}!registerUser@{registerUser}}
+\index{registerUser@{registerUser}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{registerUser()}{registerUser()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a10ba8c3d8dd3f0af8cd5ff09b05b1b2d} 
+\mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*} register\+User (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Register new user function (UI wrapper) Uses Double Linked List to store users. 
+
+Register new user interface (UI wrapper)
+
+\begin{DoxyReturn}{Returns}
+Pointer to new user, or NULL on failure 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a0f374584f2d02092910065758ed0f6be}\index{pmanagement.cpp@{pmanagement.cpp}!registerUserLogic@{registerUserLogic}}
+\index{registerUserLogic@{registerUserLogic}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{registerUserLogic()}{registerUserLogic()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a0f374584f2d02092910065758ed0f6be} 
+\mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*} register\+User\+Logic (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{full\+Name}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{username}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{password}{, }\item[{int}]{role}{}\end{DoxyParamCaption})}
+
+
+
+Register new user logic (testable, no UI) Uses Double Linked List to store users. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em full\+Name} & Full name of user \\
+\hline
+{\em username} & Username \\
+\hline
+{\em password} & Password \\
+\hline
+{\em role} & \doxylink{struct_user}{User} role (0\+: Team Member, 1\+: Project Manager) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to new user, or NULL on failure 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a146c6817ef52fb1eb56b392e04a97fa0}\index{pmanagement.cpp@{pmanagement.cpp}!reportingMenu@{reportingMenu}}
+\index{reportingMenu@{reportingMenu}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{reportingMenu()}{reportingMenu()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a146c6817ef52fb1eb56b392e04a97fa0} 
+void reporting\+Menu (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Reporting Menu. 
+
+Display reporting menu.
+
+Generates project status reports including\+:
+\begin{DoxyItemize}
+\item Project timelines
+\item \doxylink{struct_task}{Task} statuses
+\item Completed tasks
+\item Remaining work 
+\end{DoxyItemize}\Hypertarget{pmanagement_8cpp_a104ddec676bd6edc9e3df97364de5196}\index{pmanagement.cpp@{pmanagement.cpp}!resetGraphVisited@{resetGraphVisited}}
+\index{resetGraphVisited@{resetGraphVisited}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{resetGraphVisited()}{resetGraphVisited()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a104ddec676bd6edc9e3df97364de5196} 
+void reset\+Graph\+Visited (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_graph}{Graph}} \texorpdfstring{$\ast$}{*}}]{graph}{}\end{DoxyParamCaption})}
+
+
+
+Reset visited flags in graph. 
+
+Reset visited flags for all nodes.
+
+
+\begin{DoxyParams}{Parameters}
+{\em graph} & \doxylink{struct_graph}{Graph} \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a6a7769caf6089e937c67ee89279eff03}\index{pmanagement.cpp@{pmanagement.cpp}!saveProgressToFile@{saveProgressToFile}}
+\index{saveProgressToFile@{saveProgressToFile}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{saveProgressToFile()}{saveProgressToFile()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a6a7769caf6089e937c67ee89279eff03} 
+int save\+Progress\+To\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Save progress records to binary file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Binary file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 on success, 0 on failure 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_af947f27e043267ffbf0fdb28b8f5a71b}\index{pmanagement.cpp@{pmanagement.cpp}!saveProjectsToFile@{saveProjectsToFile}}
+\index{saveProjectsToFile@{saveProjectsToFile}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{saveProjectsToFile()}{saveProjectsToFile()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_af947f27e043267ffbf0fdb28b8f5a71b} 
+int save\+Projects\+To\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Save projects to binary file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Binary file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 on success, 0 on failure 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a1fcf0e481f27b8759a9b9494dd5653a0}\index{pmanagement.cpp@{pmanagement.cpp}!saveReportsToFile@{saveReportsToFile}}
+\index{saveReportsToFile@{saveReportsToFile}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{saveReportsToFile()}{saveReportsToFile()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a1fcf0e481f27b8759a9b9494dd5653a0} 
+int save\+Reports\+To\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Save reports to binary file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Binary file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 on success, 0 on failure 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a29b7f9e6fb6a9ad24e9b61fda570c090}\index{pmanagement.cpp@{pmanagement.cpp}!saveTasksToFile@{saveTasksToFile}}
+\index{saveTasksToFile@{saveTasksToFile}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{saveTasksToFile()}{saveTasksToFile()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a29b7f9e6fb6a9ad24e9b61fda570c090} 
+int save\+Tasks\+To\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Save tasks to binary file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Binary file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 on success, 0 on failure 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a987ee74e07c86cd5add2e090df6f5899}\index{pmanagement.cpp@{pmanagement.cpp}!saveUsersToFile@{saveUsersToFile}}
+\index{saveUsersToFile@{saveUsersToFile}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{saveUsersToFile()}{saveUsersToFile()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a987ee74e07c86cd5add2e090df6f5899} 
+int save\+Users\+To\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Save users to binary file Uses Double Linked List to iterate through users. 
+
+Save users to binary file.
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Binary file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 on success, 0 on failure 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_afba453fbff09a7931cb3335468d2402b}\index{pmanagement.cpp@{pmanagement.cpp}!searchHashTable@{searchHashTable}}
+\index{searchHashTable@{searchHashTable}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{searchHashTable()}{searchHashTable()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_afba453fbff09a7931cb3335468d2402b} 
+\mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*} search\+Hash\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_hash_table}{Hash\+Table}} \texorpdfstring{$\ast$}{*}}]{table}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{username}{}\end{DoxyParamCaption})}
+
+
+
+Search for user in hash table. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em table} & Hash table \\
+\hline
+{\em username} & Username to search \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to user if found, NULL otherwise 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a15b586006d1feb1d34b343c07f0a8dac}\index{pmanagement.cpp@{pmanagement.cpp}!searchTask@{searchTask}}
+\index{searchTask@{searchTask}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{searchTask()}{searchTask()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a15b586006d1feb1d34b343c07f0a8dac} 
+\mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*} search\+Task (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_task_node}{Task\+Node}} \texorpdfstring{$\ast$}{*}}]{head}{, }\item[{int}]{task\+Id}{}\end{DoxyParamCaption})}
+
+
+
+Search for task in Double Linked List. 
+
+Search for task by ID.
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Head of the list \\
+\hline
+{\em task\+Id} & \doxylink{struct_task}{Task} ID to search \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to node if found, NULL otherwise 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_ae6f931e1d40598b48d56f4e06330e290}\index{pmanagement.cpp@{pmanagement.cpp}!searchUser@{searchUser}}
+\index{searchUser@{searchUser}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{searchUser()}{searchUser()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ae6f931e1d40598b48d56f4e06330e290} 
+\mbox{\hyperlink{struct_user_node}{User\+Node}} \texorpdfstring{$\ast$}{*} search\+User (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_user_node}{User\+Node}} \texorpdfstring{$\ast$}{*}}]{head}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{username}{}\end{DoxyParamCaption})}
+
+
+
+Search for user in Double Linked List. 
+
+Search for user by username.
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Head of the list \\
+\hline
+{\em username} & Username to search \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to node if found, NULL otherwise 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a1b1465e60a43f0169a605856dd747a67}\index{pmanagement.cpp@{pmanagement.cpp}!setTestMode@{setTestMode}}
+\index{setTestMode@{setTestMode}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{setTestMode()}{setTestMode()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a1b1465e60a43f0169a605856dd747a67} 
+void set\+Test\+Mode (\begin{DoxyParamCaption}\item[{int}]{mode}{}\end{DoxyParamCaption})}
+
+
+
+Set test mode flag. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em mode} & 0 for normal mode, 1 for test mode (skips interactive I/O) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a69499ea9943aa6f1e14e776beb9ac859}\index{pmanagement.cpp@{pmanagement.cpp}!taskAssignmentMenu@{taskAssignmentMenu}}
+\index{taskAssignmentMenu@{taskAssignmentMenu}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{taskAssignmentMenu()}{taskAssignmentMenu()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a69499ea9943aa6f1e14e776beb9ac859} 
+void task\+Assignment\+Menu (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+\doxylink{struct_task}{Task} Assignment Menu. 
+
+Display task assignment menu.
+
+Provides two options\+:
+\begin{DoxyItemize}
+\item Assign Tasks\+: Allocate tasks to team members
+\item Manage Tasks\+: View, edit, or delete existing tasks 
+\end{DoxyItemize}\Hypertarget{pmanagement_8cpp_ab180d0fab902ce0068c1636012560644}\index{pmanagement.cpp@{pmanagement.cpp}!traverseProjects@{traverseProjects}}
+\index{traverseProjects@{traverseProjects}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{traverseProjects()}{traverseProjects()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ab180d0fab902ce0068c1636012560644} 
+void traverse\+Projects (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}}]{head}{}\end{DoxyParamCaption})}
+
+
+
+Traverse XOR Linked List and display projects. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em head} & Head of the list \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pmanagement_8cpp_a7296794878e3654c1865d3470743d14a}\index{pmanagement.cpp@{pmanagement.cpp}!updateSelection@{updateSelection}}
+\index{updateSelection@{updateSelection}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{updateSelection()}{updateSelection()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a7296794878e3654c1865d3470743d14a} 
+int update\+Selection (\begin{DoxyParamCaption}\item[{int}]{selected}{, }\item[{int}]{key}{, }\item[{int}]{option\+Count}{}\end{DoxyParamCaption})}
+
+
+
+Update menu selection based on key press (testable, no UI) Pure business logic function -\/ no I/O operations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em selected} & Current selected index \\
+\hline
+{\em key} & Key code pressed \\
+\hline
+{\em option\+Count} & Total number of options \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+New selected index after key handling 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_a6c3b960884c73acb0d6d72974a849ad5}\index{pmanagement.cpp@{pmanagement.cpp}!updateTaskStatus@{updateTaskStatus}}
+\index{updateTaskStatus@{updateTaskStatus}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{updateTaskStatus()}{updateTaskStatus()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a6c3b960884c73acb0d6d72974a849ad5} 
+void update\+Task\+Status (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Update task status Uses \doxylink{struct_stack}{Stack} for undo operations. 
+
+Update task status interface. \Hypertarget{pmanagement_8cpp_ac40297b19c8286b6243ccd2514bbc785}\index{pmanagement.cpp@{pmanagement.cpp}!userAuthenticationMenu@{userAuthenticationMenu}}
+\index{userAuthenticationMenu@{userAuthenticationMenu}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{userAuthenticationMenu()}{userAuthenticationMenu()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ac40297b19c8286b6243ccd2514bbc785} 
+void user\+Authentication\+Menu (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+\doxylink{struct_user}{User} Authentication Menu. 
+
+Display user authentication menu.
+
+Provides three options\+:
+\begin{DoxyItemize}
+\item Login\+: Authenticate existing user using Hash Table
+\item Register\+: Create new user account using Double Linked List
+\item Guest Mode\+: Access without authentication 
+\end{DoxyItemize}\Hypertarget{pmanagement_8cpp_a0dc2c650ff60e45b689dab291c2bf721}\index{pmanagement.cpp@{pmanagement.cpp}!viewProgressTimeline@{viewProgressTimeline}}
+\index{viewProgressTimeline@{viewProgressTimeline}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{viewProgressTimeline()}{viewProgressTimeline()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a0dc2c650ff60e45b689dab291c2bf721} 
+void view\+Progress\+Timeline (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+View progress timeline Uses \doxylink{struct_queue}{Queue} to show scheduled tasks. 
+
+View progress timeline. \Hypertarget{pmanagement_8cpp_a8ce7c009d65b7247d384895b0fcdc9e9}\index{pmanagement.cpp@{pmanagement.cpp}!waitForKeyPress@{waitForKeyPress}}
+\index{waitForKeyPress@{waitForKeyPress}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{waitForKeyPress()}{waitForKeyPress()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_a8ce7c009d65b7247d384895b0fcdc9e9} 
+void wait\+For\+Key\+Press (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Wait for user to press any key. 
+
+\Hypertarget{pmanagement_8cpp_ab61b5e35127eb5a6543949c54ee2522b}\index{pmanagement.cpp@{pmanagement.cpp}!writeBinaryFile@{writeBinaryFile}}
+\index{writeBinaryFile@{writeBinaryFile}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{writeBinaryFile()}{writeBinaryFile()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ab61b5e35127eb5a6543949c54ee2522b} 
+int write\+Binary\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{size\+\_\+t}]{data\+Size}{, }\item[{size\+\_\+t}]{count}{}\end{DoxyParamCaption})}
+
+
+
+Write binary data to file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & File name \\
+\hline
+{\em data} & Pointer to data \\
+\hline
+{\em data\+Size} & Size of each element \\
+\hline
+{\em count} & Number of elements \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 on success, 0 on failure 
+\end{DoxyReturn}
+\Hypertarget{pmanagement_8cpp_ad0338fd127b1a283b6bde0134a326ca8}\index{pmanagement.cpp@{pmanagement.cpp}!xorProjectNodes@{xorProjectNodes}}
+\index{xorProjectNodes@{xorProjectNodes}!pmanagement.cpp@{pmanagement.cpp}}
+\doxysubsubsection{\texorpdfstring{xorProjectNodes()}{xorProjectNodes()}}
+{\footnotesize\ttfamily \label{pmanagement_8cpp_ad0338fd127b1a283b6bde0134a326ca8} 
+\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*} xor\+Project\+Nodes (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}}]{a}{, }\item[{\mbox{\hyperlink{struct_project_node}{Project\+Node}} \texorpdfstring{$\ast$}{*}}]{b}{}\end{DoxyParamCaption})}
+
+
+
+XOR operation on two pointers. 
+
+XOR operation on two project node pointers.
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & First pointer \\
+\hline
+{\em b} & Second pointer \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+XOR result 
+\end{DoxyReturn}

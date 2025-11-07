@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['saveprogresstofile_0',['saveProgressToFile',['../pmanagement_8h.html#a6a7769caf6089e937c67ee89279eff03',1,'saveProgressToFile(const char *filename):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a6a7769caf6089e937c67ee89279eff03',1,'saveProgressToFile(const char *filename):&#160;pmanagement.cpp']]],
+  ['saveprojectstofile_1',['saveProjectsToFile',['../pmanagement_8h.html#af947f27e043267ffbf0fdb28b8f5a71b',1,'saveProjectsToFile(const char *filename):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#af947f27e043267ffbf0fdb28b8f5a71b',1,'saveProjectsToFile(const char *filename):&#160;pmanagement.cpp']]],
+  ['savereportstofile_2',['saveReportsToFile',['../pmanagement_8h.html#a1fcf0e481f27b8759a9b9494dd5653a0',1,'saveReportsToFile(const char *filename):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a1fcf0e481f27b8759a9b9494dd5653a0',1,'saveReportsToFile(const char *filename):&#160;pmanagement.cpp']]],
+  ['savetaskstofile_3',['saveTasksToFile',['../pmanagement_8h.html#a29b7f9e6fb6a9ad24e9b61fda570c090',1,'saveTasksToFile(const char *filename):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a29b7f9e6fb6a9ad24e9b61fda570c090',1,'saveTasksToFile(const char *filename):&#160;pmanagement.cpp']]],
+  ['saveuserstofile_4',['saveUsersToFile',['../pmanagement_8h.html#a987ee74e07c86cd5add2e090df6f5899',1,'saveUsersToFile(const char *filename):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a987ee74e07c86cd5add2e090df6f5899',1,'saveUsersToFile(const char *filename):&#160;pmanagement.cpp']]],
+  ['scheduledtime_5',['scheduledTime',['../struct_queue_node.html#a28a51858452c2b348786c939a8635f5d',1,'QueueNode']]],
+  ['searchhashtable_6',['searchHashTable',['../pmanagement_8h.html#afba453fbff09a7931cb3335468d2402b',1,'searchHashTable(HashTable *table, const char *username):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#afba453fbff09a7931cb3335468d2402b',1,'searchHashTable(HashTable *table, const char *username):&#160;pmanagement.cpp']]],
+  ['searchtask_7',['searchTask',['../pmanagement_8h.html#a15b586006d1feb1d34b343c07f0a8dac',1,'searchTask(TaskNode *head, int taskId):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a15b586006d1feb1d34b343c07f0a8dac',1,'searchTask(TaskNode *head, int taskId):&#160;pmanagement.cpp']]],
+  ['searchuser_8',['searchUser',['../pmanagement_8h.html#ae6f931e1d40598b48d56f4e06330e290',1,'searchUser(UserNode *head, const char *username):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#ae6f931e1d40598b48d56f4e06330e290',1,'searchUser(UserNode *head, const char *username):&#160;pmanagement.cpp']]],
+  ['settestmode_9',['setTestMode',['../pmanagement_8cpp.html#a1b1465e60a43f0169a605856dd747a67',1,'pmanagement.cpp']]],
+  ['setup_20development_20environment_10',['Setup Development Environment',['../index.html#autotoc_md3',1,'']]],
+  ['size_11',['size',['../struct_queue.html#ac7d9701d244e3ba255ef8556e0562dc6',1,'Queue::size'],['../struct_heap.html#ac291cf589f86e95198621d33e21a05a6',1,'Heap::size']]],
+  ['sparsematrixnode_12',['SparseMatrixNode',['../struct_sparse_matrix_node.html',1,'SparseMatrixNode'],['../pmanagement_8h.html#a7956cf34a92a7d64e7dc5bfd6182c4aa',1,'SparseMatrixNode:&#160;pmanagement.h']]],
+  ['stack_13',['Stack',['../struct_stack.html',1,'Stack'],['../pmanagement_8h.html#acccdaeb94a63f3757825012007215c0d',1,'Stack:&#160;pmanagement.h']]],
+  ['startdate_14',['startDate',['../struct_project_node.html#ab06f9868de2c5fbb0d03a819616eab45',1,'ProjectNode']]],
+  ['status_15',['status',['../struct_project_node.html#a07baa39ee1b4faf8d57d150825152f1e',1,'ProjectNode::status'],['../struct_task.html#aa54d3376b4b07ca6c9f80537c40ba5e7',1,'Task::status']]],
+  ['step_201_20run_20on_20windows_20can_20effect_20on_20wsl_16',['Step-1 (Run on Windows, Can Effect on WSL)',['../index.html#autotoc_md4',1,'']]],
+  ['step_202_20run_20on_20windows_20can_20effect_20on_20wsl_17',['Step-2 (Run on Windows, Can Effect on WSL)',['../index.html#autotoc_md5',1,'']]],
+  ['step_203_20only_20windows_18',['Step-3 (Only Windows)',['../index.html#autotoc_md6',1,'']]],
+  ['step_204_20only_20windows_19',['Step-4 (Only Windows)',['../index.html#autotoc_md7',1,'']]],
+  ['step_205_20only_20wsl_20',['Step-5 (Only WSL)',['../index.html#autotoc_md8',1,'']]],
+  ['supported_20platforms_21',['Supported Platforms',['../index.html#autotoc_md13',1,'']]]
+];

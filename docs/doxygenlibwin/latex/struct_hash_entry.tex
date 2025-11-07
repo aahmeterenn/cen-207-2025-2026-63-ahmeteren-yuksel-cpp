@@ -1,0 +1,63 @@
+\doxysection{Hash\+Entry Struct Reference}
+\hypertarget{struct_hash_entry}{}\label{struct_hash_entry}\index{HashEntry@{HashEntry}}
+
+
+Hash table entry for user authentication.  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for Hash\+Entry\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=190pt]{struct_hash_entry__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+char \mbox{\hyperlink{struct_hash_entry_aeaa438fbf9f5e5d5ba6445a59dba1466}{username}} \mbox{[}\mbox{\hyperlink{pmanagement_8h_ac32ea00c03c9a9afd1ffc9e1627a8506}{MAX\+\_\+\+USERNAME\+\_\+\+LENGTH}}\mbox{]}
+\item 
+\mbox{\hyperlink{struct_user}{User}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_hash_entry_a545897fe1ec9fbb037e7436150841b6d}{user}}
+\item 
+struct \mbox{\hyperlink{struct_hash_entry}{Hash\+Entry}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_hash_entry_aebaa91e676cc52b668a64f6799a1260b}{next}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Hash table entry for user authentication. 
+
+This structure represents an entry in the hash table, used for efficient user lookup by username. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_hash_entry_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_hash_entry_aebaa91e676cc52b668a64f6799a1260b}\index{HashEntry@{HashEntry}!next@{next}}
+\index{next@{next}!HashEntry@{HashEntry}}
+\doxysubsubsection{\texorpdfstring{next}{next}}
+{\footnotesize\ttfamily \label{struct_hash_entry_aebaa91e676cc52b668a64f6799a1260b} 
+struct \mbox{\hyperlink{struct_hash_entry}{Hash\+Entry}}\texorpdfstring{$\ast$}{*} Hash\+Entry\+::next}
+
+Pointer to next entry in collision chain \Hypertarget{struct_hash_entry_a545897fe1ec9fbb037e7436150841b6d}\index{HashEntry@{HashEntry}!user@{user}}
+\index{user@{user}!HashEntry@{HashEntry}}
+\doxysubsubsection{\texorpdfstring{user}{user}}
+{\footnotesize\ttfamily \label{struct_hash_entry_a545897fe1ec9fbb037e7436150841b6d} 
+\mbox{\hyperlink{struct_user}{User}}\texorpdfstring{$\ast$}{*} Hash\+Entry\+::user}
+
+Pointer to the user data \Hypertarget{struct_hash_entry_aeaa438fbf9f5e5d5ba6445a59dba1466}\index{HashEntry@{HashEntry}!username@{username}}
+\index{username@{username}!HashEntry@{HashEntry}}
+\doxysubsubsection{\texorpdfstring{username}{username}}
+{\footnotesize\ttfamily \label{struct_hash_entry_aeaa438fbf9f5e5d5ba6445a59dba1466} 
+char Hash\+Entry\+::username\mbox{[}\mbox{\hyperlink{pmanagement_8h_ac32ea00c03c9a9afd1ffc9e1627a8506}{MAX\+\_\+\+USERNAME\+\_\+\+LENGTH}}\mbox{]}}
+
+Username key 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

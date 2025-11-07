@@ -1,0 +1,63 @@
+\doxysection{Graph Struct Reference}
+\hypertarget{struct_graph}{}\label{struct_graph}\index{Graph@{Graph}}
+
+
+\doxylink{struct_graph}{Graph} structure for project dependency analysis.  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for Graph\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=233pt]{struct_graph__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_graph_node}{Graph\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_graph_ac489bc7b229cf850cc7b62f1aeb9a77e}{nodes}}
+\item 
+int \mbox{\hyperlink{struct_graph_abd1614b0874e2b8133627a489f4621f0}{node\+Count}}
+\item 
+int \mbox{\hyperlink{struct_graph_a100df09c24a7ef55aa3281fdd1d19ae3}{capacity}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{struct_graph}{Graph} structure for project dependency analysis. 
+
+This structure implements a graph data structure for storing and analyzing project dependencies. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_graph_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_graph_a100df09c24a7ef55aa3281fdd1d19ae3}\index{Graph@{Graph}!capacity@{capacity}}
+\index{capacity@{capacity}!Graph@{Graph}}
+\doxysubsubsection{\texorpdfstring{capacity}{capacity}}
+{\footnotesize\ttfamily \label{struct_graph_a100df09c24a7ef55aa3281fdd1d19ae3} 
+int Graph\+::capacity}
+
+Maximum capacity for nodes array \Hypertarget{struct_graph_abd1614b0874e2b8133627a489f4621f0}\index{Graph@{Graph}!nodeCount@{nodeCount}}
+\index{nodeCount@{nodeCount}!Graph@{Graph}}
+\doxysubsubsection{\texorpdfstring{nodeCount}{nodeCount}}
+{\footnotesize\ttfamily \label{struct_graph_abd1614b0874e2b8133627a489f4621f0} 
+int Graph\+::node\+Count}
+
+Current number of nodes in the graph \Hypertarget{struct_graph_ac489bc7b229cf850cc7b62f1aeb9a77e}\index{Graph@{Graph}!nodes@{nodes}}
+\index{nodes@{nodes}!Graph@{Graph}}
+\doxysubsubsection{\texorpdfstring{nodes}{nodes}}
+{\footnotesize\ttfamily \label{struct_graph_ac489bc7b229cf850cc7b62f1aeb9a77e} 
+\mbox{\hyperlink{struct_graph_node}{Graph\+Node}}\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} Graph\+::nodes}
+
+Array of pointers to graph nodes 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,5 @@
+<map id="Stack" name="Stack">
+<area shape="rect" id="Node000001" title="Stack structure for undo/redo operations." alt="" coords="36,189,81,259"/>
+<area shape="rect" id="Node000002" href="$struct_undo_stack_node.html" title="Stack node for undo operations." alt="" coords="5,5,112,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,117,61,172,56,172,56,117"/>
+</map>

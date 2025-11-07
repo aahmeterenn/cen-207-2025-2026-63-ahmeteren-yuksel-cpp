@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="struct_queue" kind="struct" language="C++" prot="public">
+    <compoundname>Queue</compoundname>
+    <includes refid="pmanagement_8h" local="no">pmanagement.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_queue_1a9c293aec02d881cf411705731930bc95" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_queue_node" kindref="compound">QueueNode</ref></type>
+        <definition>QueueNode Queue::items[QUEUE_SIZE]</definition>
+        <argsstring>[QUEUE_SIZE]</argsstring>
+        <name>items</name>
+        <qualifiedname>Queue::items</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Array of queue nodes </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="289" column="15" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="289" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_queue_1aa14801d5c5fea47f3d08483d103e0b57" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Queue::front</definition>
+        <argsstring></argsstring>
+        <name>front</name>
+        <qualifiedname>Queue::front</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Index of the front element </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="290" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="290" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_queue_1a8303807ce298d63d958f7e5765034d70" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Queue::rear</definition>
+        <argsstring></argsstring>
+        <name>rear</name>
+        <qualifiedname>Queue::rear</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Index of the rear element </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="291" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="291" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_queue_1ac7d9701d244e3ba255ef8556e0562dc6" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Queue::size</definition>
+        <argsstring></argsstring>
+        <name>size</name>
+        <qualifiedname>Queue::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Current number of elements in the queue </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="292" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="292" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="struct_queue" kindref="compound">Queue</ref> structure for task scheduling (FIFO) </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This structure implements a circular queue data structure for managing task scheduling in FIFO (First In First Out) order. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>Queue</label>
+        <link refid="struct_queue"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+items</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QueueNode</label>
+        <link refid="struct_queue_node"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/pmanagement/header/pmanagement.h" line="288" column="1" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="288" bodyend="293"/>
+    <listofallmembers>
+      <member refid="struct_queue_1aa14801d5c5fea47f3d08483d103e0b57" prot="public" virt="non-virtual"><scope>Queue</scope><name>front</name></member>
+      <member refid="struct_queue_1a9c293aec02d881cf411705731930bc95" prot="public" virt="non-virtual"><scope>Queue</scope><name>items</name></member>
+      <member refid="struct_queue_1a8303807ce298d63d958f7e5765034d70" prot="public" virt="non-virtual"><scope>Queue</scope><name>rear</name></member>
+      <member refid="struct_queue_1ac7d9701d244e3ba255ef8556e0562dc6" prot="public" virt="non-virtual"><scope>Queue</scope><name>size</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

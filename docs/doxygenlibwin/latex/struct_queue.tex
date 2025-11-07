@@ -1,0 +1,71 @@
+\doxysection{Queue Struct Reference}
+\hypertarget{struct_queue}{}\label{struct_queue}\index{Queue@{Queue}}
+
+
+\doxylink{struct_queue}{Queue} structure for task scheduling (FIFO)  
+
+
+
+
+{\ttfamily \#include $<$pmanagement.\+h$>$}
+
+
+
+Collaboration diagram for Queue\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=164pt]{struct_queue__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_queue_node}{Queue\+Node}} \mbox{\hyperlink{struct_queue_a9c293aec02d881cf411705731930bc95}{items}} \mbox{[}\mbox{\hyperlink{pmanagement_8h_a142810068f1b99cd93d3fc9f0e160e02}{QUEUE\+\_\+\+SIZE}}\mbox{]}
+\item 
+int \mbox{\hyperlink{struct_queue_aa14801d5c5fea47f3d08483d103e0b57}{front}}
+\item 
+int \mbox{\hyperlink{struct_queue_a8303807ce298d63d958f7e5765034d70}{rear}}
+\item 
+int \mbox{\hyperlink{struct_queue_ac7d9701d244e3ba255ef8556e0562dc6}{size}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{struct_queue}{Queue} structure for task scheduling (FIFO) 
+
+This structure implements a circular queue data structure for managing task scheduling in FIFO (First In First Out) order. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_queue_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_queue_aa14801d5c5fea47f3d08483d103e0b57}\index{Queue@{Queue}!front@{front}}
+\index{front@{front}!Queue@{Queue}}
+\doxysubsubsection{\texorpdfstring{front}{front}}
+{\footnotesize\ttfamily \label{struct_queue_aa14801d5c5fea47f3d08483d103e0b57} 
+int Queue\+::front}
+
+Index of the front element \Hypertarget{struct_queue_a9c293aec02d881cf411705731930bc95}\index{Queue@{Queue}!items@{items}}
+\index{items@{items}!Queue@{Queue}}
+\doxysubsubsection{\texorpdfstring{items}{items}}
+{\footnotesize\ttfamily \label{struct_queue_a9c293aec02d881cf411705731930bc95} 
+\mbox{\hyperlink{struct_queue_node}{Queue\+Node}} Queue\+::items\mbox{[}\mbox{\hyperlink{pmanagement_8h_a142810068f1b99cd93d3fc9f0e160e02}{QUEUE\+\_\+\+SIZE}}\mbox{]}}
+
+Array of queue nodes \Hypertarget{struct_queue_a8303807ce298d63d958f7e5765034d70}\index{Queue@{Queue}!rear@{rear}}
+\index{rear@{rear}!Queue@{Queue}}
+\doxysubsubsection{\texorpdfstring{rear}{rear}}
+{\footnotesize\ttfamily \label{struct_queue_a8303807ce298d63d958f7e5765034d70} 
+int Queue\+::rear}
+
+Index of the rear element \Hypertarget{struct_queue_ac7d9701d244e3ba255ef8556e0562dc6}\index{Queue@{Queue}!size@{size}}
+\index{size@{size}!Queue@{Queue}}
+\doxysubsubsection{\texorpdfstring{size}{size}}
+{\footnotesize\ttfamily \label{struct_queue_ac7d9701d244e3ba255ef8556e0562dc6} 
+int Queue\+::size}
+
+Current number of elements in the queue 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/pmanagement/header/\mbox{\hyperlink{pmanagement_8h}{pmanagement.\+h}}\end{DoxyCompactItemize}

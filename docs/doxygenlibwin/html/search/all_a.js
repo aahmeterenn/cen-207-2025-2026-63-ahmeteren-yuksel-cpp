@@ -1,0 +1,14 @@
+var searchData=
+[
+  ['forceglobalvariablecoverage_0',['forceGlobalVariableCoverage',['../pmanagement_8h.html#a96522a70d7018ffc81b2c51f212c3c3b',1,'forceGlobalVariableCoverage(void):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a96522a70d7018ffc81b2c51f212c3c3b',1,'forceGlobalVariableCoverage(void):&#160;pmanagement.cpp']]],
+  ['formatdate_1',['formatDate',['../pmanagement_8h.html#a00f4296e840322946d304d678a12834a',1,'formatDate(time_t date, char *buffer, size_t bufferSize):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a00f4296e840322946d304d678a12834a',1,'formatDate(time_t date, char *buffer, size_t bufferSize):&#160;pmanagement.cpp']]],
+  ['freegraph_2',['freeGraph',['../pmanagement_8h.html#ac503172ac443dd77a4dfc694e3df85af',1,'freeGraph(Graph *graph):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#ac503172ac443dd77a4dfc694e3df85af',1,'freeGraph(Graph *graph):&#160;pmanagement.cpp']]],
+  ['freehashtable_3',['freeHashTable',['../pmanagement_8h.html#a7cc9014d944314d5c066f40e73b1215e',1,'freeHashTable(HashTable *table):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a7cc9014d944314d5c066f40e73b1215e',1,'freeHashTable(HashTable *table):&#160;pmanagement.cpp']]],
+  ['freeheap_4',['freeHeap',['../pmanagement_8h.html#af527c69bab3715c52756f53557643219',1,'freeHeap(Heap *heap):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#af527c69bab3715c52756f53557643219',1,'freeHeap(Heap *heap):&#160;pmanagement.cpp']]],
+  ['freeprojectlist_5',['freeProjectList',['../pmanagement_8h.html#a239115fd728036ecbb60201f99e69bd8',1,'freeProjectList(ProjectNode *head, ProjectNode *tail):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a239115fd728036ecbb60201f99e69bd8',1,'freeProjectList(ProjectNode *head, ProjectNode *tail):&#160;pmanagement.cpp']]],
+  ['freesparsematrix_6',['freeSparseMatrix',['../pmanagement_8h.html#a19112cbd4da8e9a5b273a3b844b745dd',1,'freeSparseMatrix(SparseMatrixNode *head):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a19112cbd4da8e9a5b273a3b844b745dd',1,'freeSparseMatrix(SparseMatrixNode *head):&#160;pmanagement.cpp']]],
+  ['freetasklist_7',['freeTaskList',['../pmanagement_8h.html#a576fb8b7d9cab10fc4edc42e4a7aabee',1,'freeTaskList(TaskNode *head):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a576fb8b7d9cab10fc4edc42e4a7aabee',1,'freeTaskList(TaskNode *head):&#160;pmanagement.cpp']]],
+  ['freeuserlist_8',['freeUserList',['../pmanagement_8h.html#a638175fa6b13161f03c834afb8e3f32d',1,'freeUserList(UserNode *head):&#160;pmanagement.cpp'],['../pmanagement_8cpp.html#a638175fa6b13161f03c834afb8e3f32d',1,'freeUserList(UserNode *head):&#160;pmanagement.cpp']]],
+  ['front_9',['front',['../struct_queue.html#aa14801d5c5fea47f3d08483d103e0b57',1,'Queue']]],
+  ['fullname_10',['fullName',['../struct_user.html#ab991e7fe2b0925ea61a6b36ac062e5ac',1,'User']]]
+];

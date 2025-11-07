@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="namespacetesting" kind="namespace" language="C++">
+    <compoundname>testing</compoundname>
+    <innerclass refid="classtesting_1_1_test" prot="public">testing::Test</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacetesting_1a42f20838f1c7cdbd77f33fa0b684974f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void testing::InitGoogleTest</definition>
+        <argsstring>(int *, char ***)</argsstring>
+        <name>InitGoogleTest</name>
+        <qualifiedname>testing::InitGoogleTest</qualifiedname>
+        <param>
+          <type>int *</type>
+        </param>
+        <param>
+          <type>char ***</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Mock InitGoogleTest function </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/pmanagement/pmanagement_test.cpp" line="37" column="21" bodyfile="src/tests/pmanagement/pmanagement_test.cpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacetesting_1af30288c9edc175a746d0473e24c9c089" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int testing::RUN_ALL_TESTS</definition>
+        <argsstring>()</argsstring>
+        <name>RUN_ALL_TESTS</name>
+        <qualifiedname>testing::RUN_ALL_TESTS</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Mock RUN_ALL_TESTS function </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/pmanagement/pmanagement_test.cpp" line="38" column="9" bodyfile="src/tests/pmanagement/pmanagement_test.cpp" bodystart="38" bodyend="37"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/tests/pmanagement/pmanagement_test.cpp" line="30" column="1"/>
+  </compounddef>
+</doxygen>

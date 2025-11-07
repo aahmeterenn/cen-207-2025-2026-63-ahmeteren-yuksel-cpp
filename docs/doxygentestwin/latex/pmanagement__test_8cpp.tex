@@ -1,0 +1,2474 @@
+\doxysection{src/tests/pmanagement/pmanagement\+\_\+test.cpp File Reference}
+\hypertarget{pmanagement__test_8cpp}{}\label{pmanagement__test_8cpp}\index{src/tests/pmanagement/pmanagement\_test.cpp@{src/tests/pmanagement/pmanagement\_test.cpp}}
+
+
+Unit tests for Simple Project Management Tool.  
+
+
+{\ttfamily \#include "{}../../pmanagement/header/pmanagement.\+h"{}}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$time.\+h$>$}\newline
+{\ttfamily \#include $<$cstddef$>$}\newline
+Include dependency graph for pmanagement\+\_\+test.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{pmanagement__test_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classtesting_1_1_test}{testing\+::\+Test}}
+\item 
+class \mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}
+\begin{DoxyCompactList}\small\item\em Test fixture class for Project Management Tool tests. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacetesting}{testing}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{pmanagement__test_8cpp_a070d2ce7b6bb7e5c05602aa8c308d0c4}{NULL}}~((void\texorpdfstring{$\ast$}{*})0)
+\item 
+\#define \mbox{\hyperlink{pmanagement__test_8cpp_a0ee66d464d1a06c20c1929cae09d8758}{TEST\+\_\+F}}(test\+\_\+fixture,  test\+\_\+name)
+\item 
+\#define \mbox{\hyperlink{pmanagement__test_8cpp_a7c198106d8a380a0b194d16c918943d2}{EXPECT\+\_\+\+EQ}}(a,  b)
+\item 
+\#define \mbox{\hyperlink{pmanagement__test_8cpp_a0828352e85c58571df671b7d8a590317}{EXPECT\+\_\+\+NE}}(a,  b)
+\item 
+\#define \mbox{\hyperlink{pmanagement__test_8cpp_a0e8b36d5a4554ae268094ed02bc648ee}{EXPECT\+\_\+\+STREQ}}(a,  b)
+\item 
+\#define \mbox{\hyperlink{pmanagement__test_8cpp_a66099ac13c5104bc9f3ee117cf45cdc5}{EXPECT\+\_\+\+GT}}(a,  b)
+\item 
+\#define \mbox{\hyperlink{pmanagement__test_8cpp_afe95b1112b277565564fe107b98663b0}{EXPECT\+\_\+\+LT}}(a,  b)
+\item 
+\#define \mbox{\hyperlink{pmanagement__test_8cpp_aea029ae8e61931219efd329a76f85ec7}{EXPECT\+\_\+\+GE}}(a,  b)
+\item 
+\#define \mbox{\hyperlink{pmanagement__test_8cpp_a859ff1f860a77733e95e00a6de1931dc}{EXPECT\+\_\+\+LE}}(a,  b)
+\item 
+\#define \mbox{\hyperlink{pmanagement__test_8cpp_a9e185d35bb59c02b828387164ad825bd}{EXPECT\+\_\+\+NEAR}}(a,  b,  c)
+\item 
+\#define \mbox{\hyperlink{pmanagement__test_8cpp_a0ee79fede54efb948b0f6559c273617a}{EXPECT\+\_\+\+TRUE}}(a)
+\item 
+\#define \mbox{\hyperlink{pmanagement__test_8cpp_a222ad46bcab13b3a5d1beb14e97b554b}{EXPECT\+\_\+\+FALSE}}(a)
+\item 
+\#define \mbox{\hyperlink{pmanagement__test_8cpp_a0086e0b898cbf7a680ba24ed898edb1f}{ASSERT\+\_\+\+NE}}(a,  b)
+\item 
+\#define \mbox{\hyperlink{pmanagement__test_8cpp_a9cc34fd87cb865c77439a5d39b3b111b}{ASSERT\+\_\+\+EQ}}(a,  b)
+\item 
+\#define \mbox{\hyperlink{pmanagement__test_8cpp_a75adcdf89f69b0b615e395daafc315af}{SUCCEED}}()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename T$>$ }\\void \mbox{\hyperlink{namespacetesting_a42f20838f1c7cdbd77f33fa0b684974f}{testing\+::\+Init\+Google\+Test}} (int \texorpdfstring{$\ast$}{*}, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*})
+\item 
+int \mbox{\hyperlink{namespacetesting_af30288c9edc175a746d0473e24c9c089}{testing\+::\+RUN\+\_\+\+ALL\+\_\+\+TESTS}} ()
+\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a236ece028db67dd9eb41c4ed61bfbed3}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Mock\+Google\+Test\+Definitions\+Coverage)
+\begin{DoxyCompactList}\small\item\em Test mock Google Test framework definitions for coverage This test ensures that mock definitions are covered even though they are conditionally compiled out during actual test execution. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a1971e557449f1f8c5081a14d34c6d4b7}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Create\+User\+Node)
+\begin{DoxyCompactList}\small\item\em Test creating a user node. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a01b9adf34be23489f963b24bf2b2d644}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Insert\+User\+At\+End)
+\begin{DoxyCompactList}\small\item\em Test inserting user at end of list. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a6e54d46beb18a01b4afd944b0eb4745f}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Search\+User)
+\begin{DoxyCompactList}\small\item\em Test searching for user in list. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ad8bc14a28851fa2012a6d68f49cf26ac}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Delete\+User\+Node)
+\begin{DoxyCompactList}\small\item\em Test deleting user node. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ab9e967cce810d1f23f63223796f6e3ee}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Create\+Task\+Node\+DLL)
+\begin{DoxyCompactList}\small\item\em Test creating a task node. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a85fabc69e31d572ccb219a832f6509d4}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Insert\+Task\+At\+End)
+\begin{DoxyCompactList}\small\item\em Test inserting task at end of list. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a66eb422d851d1281435b4a0049aecaa7}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Search\+Task)
+\begin{DoxyCompactList}\small\item\em Test searching for task in list. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ade2f33865a09a4a996ae7036b06fa70b}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Create\+Project\+Node\+XOR)
+\begin{DoxyCompactList}\small\item\em Test creating project node. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ac546168ac5618f983e4d8a85eb003c58}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Insert\+Project\+At\+End\+XOR)
+\begin{DoxyCompactList}\small\item\em Test inserting project at end using XOR list. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a848fa33cb12b2246f40ac4f8aac1accc}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Get\+Project\+By\+Id)
+\begin{DoxyCompactList}\small\item\em Test getting project by ID using XOR traversal. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a0faf756c528baf0df913acd839be85e0}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Create\+Sparse\+Matrix\+Node)
+\begin{DoxyCompactList}\small\item\em Test creating sparse matrix node. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a154c34851eb646a5538e10511e972f9c}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Insert\+Sparse\+Matrix)
+\begin{DoxyCompactList}\small\item\em Test inserting into sparse matrix. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a1485e3234463aa2978410d7f2101c84a}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Get\+Sparse\+Matrix\+Value)
+\begin{DoxyCompactList}\small\item\em Test getting value from sparse matrix. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a4e744d29f459845a5918910b8b896974}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Delete\+Sparse\+Matrix\+Node)
+\begin{DoxyCompactList}\small\item\em Test deleting sparse matrix node. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a33bfccacc384c75e52a08c26c4c64d97}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Init\+Stack)
+\begin{DoxyCompactList}\small\item\em Test stack initialization. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ac2e1a625a7ddc225df0dde61bcaafeca}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Push\+Stack)
+\begin{DoxyCompactList}\small\item\em Test pushing onto stack. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_aba6d71a70eebe825dd06116fd74d8a3b}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Pop\+Stack)
+\begin{DoxyCompactList}\small\item\em Test popping from stack. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_afc6e9ab317697221a1f21b82d0812c6c}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Stack\+Full)
+\begin{DoxyCompactList}\small\item\em Test stack full condition. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_af0c68c2cef44cc3fcdaa078a323a8ab1}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Init\+Queue)
+\begin{DoxyCompactList}\small\item\em Test queue initialization. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a827f0943cc16de558571ea4463bd76e9}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Enqueue\+Task)
+\begin{DoxyCompactList}\small\item\em Test enqueue operation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a5324ff75fd094078f969ff9cb033a410}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Dequeue\+Task)
+\begin{DoxyCompactList}\small\item\em Test dequeue operation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ac5df53ebd964189005c9430e68d735a1}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Peek\+Queue)
+\begin{DoxyCompactList}\small\item\em Test peeking queue. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a62f6a7b8225a122b75645e9687710774}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Queue\+Full)
+\begin{DoxyCompactList}\small\item\em Test queue full condition. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a213a654d2c5da0ff06b5d87351a2e2e0}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Create\+Heap)
+\begin{DoxyCompactList}\small\item\em Test creating heap. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_afe528c6747cc7286b2719235863892d1}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Insert\+Heap)
+\begin{DoxyCompactList}\small\item\em Test inserting into heap. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a5455f8359184dac3edf90598d8698092}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Extract\+Min\+Heap)
+\begin{DoxyCompactList}\small\item\em Test extracting minimum from heap. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a3b09155587113fb421e6905485be6802}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Heap\+Sort)
+\begin{DoxyCompactList}\small\item\em Test heap sort. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ada75dcaae182023458ded7a2fe4d3dae}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Hash\+Function)
+\begin{DoxyCompactList}\small\item\em Test hash function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a93ce59d393cca9ef6eb9e2ba523f40fc}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Create\+Hash\+Table)
+\begin{DoxyCompactList}\small\item\em Test creating hash table. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a1e389410893da82eefd5772e102c5b7a}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Insert\+Hash\+Table)
+\begin{DoxyCompactList}\small\item\em Test inserting into hash table. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a485dae371adeada9a345aead2f8e2b3a}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Search\+Hash\+Table)
+\begin{DoxyCompactList}\small\item\em Test searching hash table. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a78bc2f03f94bc8bbd6ef2e2c245e0add}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Delete\+Hash\+Table\+Entry)
+\begin{DoxyCompactList}\small\item\em Test deleting from hash table. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_abfe9463da7d528ae359b1fc5944cb6da}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Create\+Graph)
+\begin{DoxyCompactList}\small\item\em Test creating graph. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_afe6b4f9c0cc9583f6d3420be80c95326}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Add\+Graph\+Node)
+\begin{DoxyCompactList}\small\item\em Test adding graph node. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_aa5cc2d69f2525584ce742a9dbb61b5d7}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Add\+Graph\+Edge)
+\begin{DoxyCompactList}\small\item\em Test adding graph edge. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a1f522cb444775a7c30b7aa9a242d9e1a}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, BFSTraversal)
+\begin{DoxyCompactList}\small\item\em Test BFS traversal. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a7d78c7bff60bf058718967fd61597cd2}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, DFSTraversal)
+\begin{DoxyCompactList}\small\item\em Test DFS traversal. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ab4ca9851cbce9752a1e899bbfcd71a17}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Reset\+Graph\+Visited)
+\begin{DoxyCompactList}\small\item\em Test resetting graph visited flags. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_aedc2c1aaa563d2eccbe6d2ccc1b076c7}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Update\+Selection\+Move\+Up\+Wrap)
+\begin{DoxyCompactList}\small\item\em Test update\+Selection -\/ Move up with wrap around. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a94e8b8818190d534ea107f862777e62b}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Update\+Selection\+Move\+Down)
+\begin{DoxyCompactList}\small\item\em Test update\+Selection -\/ Move down. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a40ac6bbfeaceeea6837e9be3c3c0081a}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Update\+Selection\+Stay\+Same\+On\+Other\+Key)
+\begin{DoxyCompactList}\small\item\em Test update\+Selection -\/ Stay same on other key. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a0b5f7ae10a763c502f92a5ea21719c1d}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Update\+Selection\+Wrap\+Around\+Up)
+\begin{DoxyCompactList}\small\item\em Test update\+Selection -\/ Wrap around up (from first to last) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_af30b8551ef9ae8bfa39979aff5d25a4d}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Update\+Selection\+Wrap\+Around\+Down)
+\begin{DoxyCompactList}\small\item\em Test update\+Selection -\/ Wrap around down (from last to first) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_aae8a7e490cb05431e6cbb31fa3ee0368}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Update\+Selection\+Tab)
+\begin{DoxyCompactList}\small\item\em Test update\+Selection -\/ Tab key (same as down) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ac3a56bb77e741beb3f511aa8c558711e}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Update\+Selection\+Single\+Option)
+\begin{DoxyCompactList}\small\item\em Test update\+Selection -\/ Edge case\+: single option. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_afe8572c3deced4eb6e79c8c50a735346}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Handle\+Menu\+Key\+Move\+Up)
+\begin{DoxyCompactList}\small\item\em Test handle\+Menu\+Key -\/ Move up (backward compatibility) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a79cafe85038be1eea4a2c1d64a255430}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Handle\+Menu\+Key\+Move\+Down)
+\begin{DoxyCompactList}\small\item\em Test handle\+Menu\+Key -\/ Move down (backward compatibility) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_abdcd5cecc010ba4af6595aeda5fde031}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Handle\+Menu\+Key\+Invalid\+Key)
+\begin{DoxyCompactList}\small\item\em Test handle\+Menu\+Key -\/ Invalid key (should return same selected) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a283be09fb7c091c666e62b4e0be78acf}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Process\+Number\+Selection\+Valid)
+\begin{DoxyCompactList}\small\item\em Test process\+Number\+Selection -\/ Valid number selection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a0e9807a6e3a16ce9001aa4e15cc70f82}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Process\+Number\+Selection\+Invalid)
+\begin{DoxyCompactList}\small\item\em Test process\+Number\+Selection -\/ Invalid number selection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a00187577f2027652d07a37e6cdea8df2}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Is\+Selection\+Confirm\+Key\+Valid)
+\begin{DoxyCompactList}\small\item\em Test is\+Selection\+Confirm\+Key -\/ Valid confirm keys. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_adeebc139665d701886db873f11b3c290}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Is\+Selection\+Confirm\+Key\+Invalid)
+\begin{DoxyCompactList}\small\item\em Test is\+Selection\+Confirm\+Key -\/ Invalid confirm keys. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_aaee7fe0202ac62fd5aa3ea08595098d1}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Is\+Cancel\+Key\+Valid)
+\begin{DoxyCompactList}\small\item\em Test is\+Cancel\+Key -\/ Valid cancel keys. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a810e2d213cb62d4b9a7f42053c74e5c3}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Is\+Cancel\+Key\+Invalid)
+\begin{DoxyCompactList}\small\item\em Test is\+Cancel\+Key -\/ Invalid cancel keys. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a35ec0c91b4d1033c82e1b50b754daf22}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Format\+Date)
+\begin{DoxyCompactList}\small\item\em Test format date function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a3cab79f63910a49b36418e73c1a2a581}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Parse\+Date)
+\begin{DoxyCompactList}\small\item\em Test parse date function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a597aa7d72426c6402a459cceb5f33ff5}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Write\+Binary\+File)
+\begin{DoxyCompactList}\small\item\em Test write binary file. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ac027f8643a34957066e42f2015ce7651}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Read\+Binary\+File)
+\begin{DoxyCompactList}\small\item\em Test read binary file. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ada25ef72cdb2b9f03c25d48d1e7c093a}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Authenticate\+User)
+\begin{DoxyCompactList}\small\item\em Test authenticate user function Note\+: This function uses global hash table, so it may need initialization. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_afe2d6c202c4779bc1ed129772bbf331c}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Save\+Users\+To\+File)
+\begin{DoxyCompactList}\small\item\em Test save users to file (binary) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a7c7672abea48994359ae91a26794f4e8}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Calculate\+Project\+Progress)
+\begin{DoxyCompactList}\small\item\em Test calculate project progress Note\+: This function uses global task list, so we test with local list. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a4604a9290bd297fb4e74aaf9f13b087c}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Load\+Users\+From\+File)
+\begin{DoxyCompactList}\small\item\em Test load users from file. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ac8f5a5dd169647302b768a11ce9e7fd6}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Save\+Projects\+To\+File)
+\begin{DoxyCompactList}\small\item\em Test save projects to file (binary) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a1bf2fef14677203863f81d66a153ea9b}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Save\+Tasks\+To\+File)
+\begin{DoxyCompactList}\small\item\em Test save tasks to file (binary) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a2fe24a3070b2f5632976e32a4a7caa67}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Add\+Progress\+Record)
+\begin{DoxyCompactList}\small\item\em Test add progress record. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_afac2021eaec99c398277a0cd7b58aac9}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Create\+Report)
+\begin{DoxyCompactList}\small\item\em Test create report. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a944995a32685aaebf08f0f8261cf1313}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Display\+User\+List)
+\begin{DoxyCompactList}\small\item\em Test display user list (calls function without error) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a08ab3e696378de2f863ff0468084b8cd}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Display\+Task\+List\+DLL)
+\begin{DoxyCompactList}\small\item\em Test display task list DLL (calls function without error) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a031fc5f9b5d399ac17ea83cef37c6ab6}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Display\+Sparse\+Matrix)
+\begin{DoxyCompactList}\small\item\em Test display sparse matrix (calls function without error) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_aef7187230e6da52b7b173e11983868bb}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Peek\+Stack)
+\begin{DoxyCompactList}\small\item\em Test peek stack. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a29a37d1ec9ba3472ae03c13e175090c6}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Is\+Stack\+Empty)
+\begin{DoxyCompactList}\small\item\em Test is stack empty. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ab2d6d5c1c57b5a9e798bcf84a1e896e7}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Is\+Stack\+Full)
+\begin{DoxyCompactList}\small\item\em Test is stack full. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a290af5b3b44222ae2ece21b37bab2b3d}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Is\+Queue\+Empty)
+\begin{DoxyCompactList}\small\item\em Test is queue empty. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a0d7a4b52c17e2084b91e478be2cb5f2d}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Is\+Queue\+Full)
+\begin{DoxyCompactList}\small\item\em Test is queue full. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a755bd82170d28ca1d992188aecab8ff6}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Get\+Min\+Heap)
+\begin{DoxyCompactList}\small\item\em Test get min heap. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a22e8b953de755f269bd67f7bad9e5f20}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Delete\+Task\+Node\+DLL)
+\begin{DoxyCompactList}\small\item\em Test delete task node DLL. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a8b3978e6c4ef4a6c2f2d933cf2c03a20}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Traverse\+Projects)
+\begin{DoxyCompactList}\small\item\em Test traverse projects. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a8f7169f31e529fa0c61907f74ae7a4e8}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Format\+Date\+With\+Buffer)
+\begin{DoxyCompactList}\small\item\em Test format date with buffer. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_aa567219d27bd625b8f5b792a8e4ea793}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Parse\+Date\+Formats)
+\begin{DoxyCompactList}\small\item\em Test parse date with various formats. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a06e3d29e996875d96bec1bbfc66b46cd}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Header\+File\+Definitions)
+\begin{DoxyCompactList}\small\item\em Test header file definitions and types. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a182774181c674d1b311b00950cd12dfc}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Global\+Variables\+Usage)
+\begin{DoxyCompactList}\small\item\em Test global variables initialization by calling functions that use them This test ensures that global variables (lines 21-\/33 in pmanagement.\+cpp) are covered. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a9c5692f877c0c7c7d6aabfe6f5613685}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Globals\+Initialized\+Correctly)
+\begin{DoxyCompactList}\small\item\em Test that global variables are initialized correctly Tests init\+Global\+Structures() and verifies each global variable is properly initialized by calling functions that use them. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a42e3f7acc39b55f1ada6fbb52c2751d7}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Draw\+Menu\+Options)
+\begin{DoxyCompactList}\small\item\em Test draw\+Menu\+Options function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a441ed88b390e88e29d4e9c8e7b79f77d}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Display\+Header)
+\begin{DoxyCompactList}\small\item\em Test display\+Header function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a08695db546efce2e7c4dc974b346ffc9}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Clear\+Screen)
+\begin{DoxyCompactList}\small\item\em Test clear\+Screen function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a85b57700abf0947d9f365e68255e402f}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Create\+Project\+Node)
+\begin{DoxyCompactList}\small\item\em Test create\+Project\+Node function (different from create\+Project\+Node\+XOR) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ad0a50f3189321ebac0f4ca4d730eb944}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Create\+Task\+Node)
+\begin{DoxyCompactList}\small\item\em Test create\+Task\+Node function (different from create\+Task\+Node\+DLL) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a746a07753f4c9c2069cd366b99fd9c34}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Display\+Project\+List)
+\begin{DoxyCompactList}\small\item\em Test display\+Project\+List function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a46aa1a7a99c95495811614499b765154}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Display\+Task\+List)
+\begin{DoxyCompactList}\small\item\em Test display\+Task\+List function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_abe937284732a8ae979662b414ca86a0d}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Calculate\+Project\+Progress\+Global)
+\begin{DoxyCompactList}\small\item\em Test calculate\+Project\+Progress function with global structures. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a7262759460c32d94726df8cf9aaa71df}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Heapify\+Function)
+\begin{DoxyCompactList}\small\item\em Test heapify function directly. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a6e57fed2ad8beb2f8a53b6fd842394c3}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, DFSUtil\+Coverage)
+\begin{DoxyCompactList}\small\item\em Test DFS with DFSUtil coverage. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a899c73585b21c6960be4d2d3f1a1460a}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Force\+Global\+Variable\+Coverage)
+\begin{DoxyCompactList}\small\item\em Test force\+Global\+Variable\+Coverage function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_af23ec7224a3fde215fb681b4cccb0878}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Init\+And\+Cleanup\+Globals)
+\begin{DoxyCompactList}\small\item\em Test cleanup and re-\/initialization of global variables Tests that cleanup\+Global\+Structures() properly resets all globals. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a6a79e71490960d43666833eab9ece69f}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Task\+List\+Complete\+Operations)
+\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_adf504bf208e326215740f0bc69a75d58}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Sparse\+Matrix\+Complete\+Operations)
+\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_aa548332270bc2ae54755669200c71284}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Stack\+Complete\+Operations)
+\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a2d616e7978a61ada8174524b862cc87d}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Queue\+Complete\+Operations)
+\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a747ffe0381f6cfddf0fad9fc8296e461}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Heap\+Complete\+Operations)
+\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a34bdc1723f1517652428220e2d608156}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Graph\+Complete\+Operations)
+\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a89b9ea52c88984f6782f8f831555a666}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Report\+Complete\+Operations)
+\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a43cdb5d6035d9a91389b3d9c51adafe4}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Progress\+Record\+Complete\+Operations)
+\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a0d4b5b6c9e864b3270ec6959d8d44096}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Display\+Report)
+\begin{DoxyCompactList}\small\item\em Test display\+Report function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a85eb7c580bb0459fdaf529d09e12996c}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Traverse\+Projects\+Function)
+\begin{DoxyCompactList}\small\item\em Test traverse\+Projects function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ac12a60720c3be34ff02faadfce3cdd13}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Format\+Date\+Null\+Buffer)
+\begin{DoxyCompactList}\small\item\em Test format\+Date with NULL buffer. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_af2d93d1e98939d3eda5fe371d9008ba7}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Parse\+Date\+Invalid\+Format)
+\begin{DoxyCompactList}\small\item\em Test parse\+Date with invalid format. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ac256187a5fda281b4e0f8a55e06fcce7}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Load\+Users\+From\+File\+Invalid\+Count)
+\begin{DoxyCompactList}\small\item\em Test load\+Users\+From\+File with invalid count. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a821bb30a68d42dc3e22dc72255e08ecd}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Load\+Projects\+From\+File\+Invalid\+Count)
+\begin{DoxyCompactList}\small\item\em Test load\+Projects\+From\+File with invalid count. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_aa246c6109b0c7051b4f10428b3fb8c6b}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Load\+Tasks\+From\+File\+Invalid\+Count)
+\begin{DoxyCompactList}\small\item\em Test load\+Tasks\+From\+File with invalid count. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ac32cb57a253fe08d59f7321ef693edad}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Load\+Progress\+From\+File\+Edge\+Cases)
+\begin{DoxyCompactList}\small\item\em Test load\+Progress\+From\+File edge cases. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a04d5f3c0d89ceb61838c8323cfd838cb}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Add\+Progress\+Record\+Edge\+Cases)
+\begin{DoxyCompactList}\small\item\em Test add\+Progress\+Record edge cases. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_abb7252ccad60f9f9253ff15830ebbdce}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Save\+Progress\+To\+File\+Null\+Records)
+\begin{DoxyCompactList}\small\item\em Test save\+Progress\+To\+File with NULL progress records. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a153f87efa006aad8782445cef8127273}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, BFSEdge\+Cases)
+\begin{DoxyCompactList}\small\item\em Test BFS with edge cases. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a4a9e1d461e92e90bfedb5ef639e5a904}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, DFSEdge\+Cases)
+\begin{DoxyCompactList}\small\item\em Test DFS with edge cases. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ae08ba72318597976f8bc0048cb697c93}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Reset\+Graph\+Visited\+Edge\+Cases)
+\begin{DoxyCompactList}\small\item\em Test reset\+Graph\+Visited edge cases. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a6452e18a57a3bc971dfc029ef91255ec}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Free\+Graph\+Edge\+Cases)
+\begin{DoxyCompactList}\small\item\em Test free\+Graph edge cases. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a19062aff211ab35f7fa6112adae5103f}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Free\+Hash\+Table\+Edge\+Cases)
+\begin{DoxyCompactList}\small\item\em Test free\+Hash\+Table edge cases. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ae7a5b6655adf1e6c90c7c5e224f525f1}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Free\+Sparse\+Matrix\+Edge\+Cases)
+\begin{DoxyCompactList}\small\item\em Test free\+Sparse\+Matrix edge cases. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a75a255f0134935e745c86b9f2170ae57}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Wait\+For\+Key\+Press\+Coverage)
+\begin{DoxyCompactList}\small\item\em Test wait\+For\+Key\+Press function Note\+: This function is interactive but we can call it to ensure coverage. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ae3a0f05142c63ca3b85f4cac51b90d78}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Get\+Key\+Press\+Coverage)
+\begin{DoxyCompactList}\small\item\em Test get\+Key\+Press function -\/ Windows path Note\+: On Windows, this tests \+\_\+getch() path. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a5313eda6c80a1fab0906dc4492095775}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Write\+Binary\+File\+Null\+File)
+\begin{DoxyCompactList}\small\item\em Test write\+Binary\+File with NULL file pointer. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a54336754128b1d5c3d760c63101a9bfd}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Read\+Binary\+File\+Null\+File)
+\begin{DoxyCompactList}\small\item\em Test read\+Binary\+File with NULL file pointer. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_aebcbbdcda6251ae845526dda1a08f2a8}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Login\+User\+Logic)
+\begin{DoxyCompactList}\small\item\em Test login\+User\+Logic function (testable, no UI) Tests the business logic of user authentication without UI dependencies. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_ab552bd71be961b2f0248f89f7c8e6ac2}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Register\+User\+Logic)
+\begin{DoxyCompactList}\small\item\em Test register\+User\+Logic function (testable, no UI) Tests the business logic of user registration without UI dependencies. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_aa0931d4f9ad7b06fbdc5c37d18daa53f}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Guest\+Mode\+Coverage)
+\begin{DoxyCompactList}\small\item\em Test guest\+Mode function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a56bdde34bb2b1261e8cafa6be4b4cef5}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, User\+Authentication\+Menu\+Coverage)
+\begin{DoxyCompactList}\small\item\em Test user\+Authentication\+Menu function coverage. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a4c8b2d9cf3a24c8dd414d5199b7f4988}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Get\+Menu\+Choice\+Arrow\+Key\+Navigation)
+\begin{DoxyCompactList}\small\item\em Test get\+Menu\+Choice else branch (arrow key navigation) This tests the else branch in get\+Menu\+Choice where use\+Numbers = 0. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_adbbd20d7492e0871a93d1d9dee025b3a}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Get\+Menu\+Choice\+Invalid\+Choice)
+\begin{DoxyCompactList}\small\item\em Test get\+Menu\+Choice invalid choice path. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a104ebb79a03d359ae49ea3e1531b9fb9}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Main\+Menu\+Coverage)
+\begin{DoxyCompactList}\small\item\em Test main\+Menu function coverage Note\+: main\+Menu is interactive and contains infinite loop, but we ensure function reference. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_af62cef62e51ad3332c7bdf440fa703f6}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Project\+Setup\+Menu\+Coverage)
+\begin{DoxyCompactList}\small\item\em Test project\+Setup\+Menu function coverage. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_acaa1b3c9dac5a78693f13c44d8160075}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Task\+Assignment\+Menu\+Coverage)
+\begin{DoxyCompactList}\small\item\em Test task\+Assignment\+Menu function coverage. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a7c439845e7ac50cbf3eff58f7a36a875}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Progress\+Tracking\+Menu\+Coverage)
+\begin{DoxyCompactList}\small\item\em Test progress\+Tracking\+Menu function coverage. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{pmanagement__test_8cpp_a9392c2129518740ecc66a2d4d3cd49f0}{TEST\+\_\+F}} (\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}, Reporting\+Menu\+Coverage)
+\begin{DoxyCompactList}\small\item\em Test reporting\+Menu function coverage. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pmanagement__test_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}{main}} (int argc, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}argv)
+\begin{DoxyCompactList}\small\item\em The main function of the test program. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Unit tests for Simple Project Management Tool. 
+
+This file contains comprehensive unit tests for all functions in the Project Management Tool using Google Test framework.
+
+\begin{DoxyAuthor}{Author}
+Project Team 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+2025 
+\end{DoxyDate}
+
+
+Definition in file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+
+
+\label{doc-define-members}
+\Hypertarget{pmanagement__test_8cpp_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{pmanagement__test_8cpp_a9cc34fd87cb865c77439a5d39b3b111b}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!ASSERT\_EQ@{ASSERT\_EQ}}
+\index{ASSERT\_EQ@{ASSERT\_EQ}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{ASSERT\_EQ}{ASSERT\_EQ}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a9cc34fd87cb865c77439a5d39b3b111b} 
+\#define ASSERT\+\_\+\+EQ(\begin{DoxyParamCaption}\item[{}]{a}{, }\item[{}]{b}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((void)0)}
+
+\end{DoxyCode}
+Mock ASSERT\+\_\+\+EQ macro 
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00055}{55}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a0086e0b898cbf7a680ba24ed898edb1f}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!ASSERT\_NE@{ASSERT\_NE}}
+\index{ASSERT\_NE@{ASSERT\_NE}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{ASSERT\_NE}{ASSERT\_NE}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a0086e0b898cbf7a680ba24ed898edb1f} 
+\#define ASSERT\+\_\+\+NE(\begin{DoxyParamCaption}\item[{}]{a}{, }\item[{}]{b}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((void)0)}
+
+\end{DoxyCode}
+Mock ASSERT\+\_\+\+NE macro 
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00054}{54}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a7c198106d8a380a0b194d16c918943d2}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!EXPECT\_EQ@{EXPECT\_EQ}}
+\index{EXPECT\_EQ@{EXPECT\_EQ}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{EXPECT\_EQ}{EXPECT\_EQ}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a7c198106d8a380a0b194d16c918943d2} 
+\#define EXPECT\+\_\+\+EQ(\begin{DoxyParamCaption}\item[{}]{a}{, }\item[{}]{b}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((void)0)}
+
+\end{DoxyCode}
+Mock EXPECT\+\_\+\+EQ macro 
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00044}{44}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a222ad46bcab13b3a5d1beb14e97b554b}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!EXPECT\_FALSE@{EXPECT\_FALSE}}
+\index{EXPECT\_FALSE@{EXPECT\_FALSE}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{EXPECT\_FALSE}{EXPECT\_FALSE}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a222ad46bcab13b3a5d1beb14e97b554b} 
+\#define EXPECT\+\_\+\+FALSE(\begin{DoxyParamCaption}\item[{}]{a}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((void)0)}
+
+\end{DoxyCode}
+Mock EXPECT\+\_\+\+FALSE macro 
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00053}{53}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_aea029ae8e61931219efd329a76f85ec7}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!EXPECT\_GE@{EXPECT\_GE}}
+\index{EXPECT\_GE@{EXPECT\_GE}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{EXPECT\_GE}{EXPECT\_GE}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_aea029ae8e61931219efd329a76f85ec7} 
+\#define EXPECT\+\_\+\+GE(\begin{DoxyParamCaption}\item[{}]{a}{, }\item[{}]{b}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((void)0)}
+
+\end{DoxyCode}
+Mock EXPECT\+\_\+\+GE macro 
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00049}{49}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a66099ac13c5104bc9f3ee117cf45cdc5}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!EXPECT\_GT@{EXPECT\_GT}}
+\index{EXPECT\_GT@{EXPECT\_GT}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{EXPECT\_GT}{EXPECT\_GT}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a66099ac13c5104bc9f3ee117cf45cdc5} 
+\#define EXPECT\+\_\+\+GT(\begin{DoxyParamCaption}\item[{}]{a}{, }\item[{}]{b}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((void)0)}
+
+\end{DoxyCode}
+Mock EXPECT\+\_\+\+GT macro 
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00047}{47}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a859ff1f860a77733e95e00a6de1931dc}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!EXPECT\_LE@{EXPECT\_LE}}
+\index{EXPECT\_LE@{EXPECT\_LE}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{EXPECT\_LE}{EXPECT\_LE}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a859ff1f860a77733e95e00a6de1931dc} 
+\#define EXPECT\+\_\+\+LE(\begin{DoxyParamCaption}\item[{}]{a}{, }\item[{}]{b}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((void)0)}
+
+\end{DoxyCode}
+Mock EXPECT\+\_\+\+LE macro 
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00050}{50}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_afe95b1112b277565564fe107b98663b0}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!EXPECT\_LT@{EXPECT\_LT}}
+\index{EXPECT\_LT@{EXPECT\_LT}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{EXPECT\_LT}{EXPECT\_LT}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_afe95b1112b277565564fe107b98663b0} 
+\#define EXPECT\+\_\+\+LT(\begin{DoxyParamCaption}\item[{}]{a}{, }\item[{}]{b}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((void)0)}
+
+\end{DoxyCode}
+Mock EXPECT\+\_\+\+LT macro 
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00048}{48}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a0828352e85c58571df671b7d8a590317}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!EXPECT\_NE@{EXPECT\_NE}}
+\index{EXPECT\_NE@{EXPECT\_NE}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{EXPECT\_NE}{EXPECT\_NE}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a0828352e85c58571df671b7d8a590317} 
+\#define EXPECT\+\_\+\+NE(\begin{DoxyParamCaption}\item[{}]{a}{, }\item[{}]{b}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((void)0)}
+
+\end{DoxyCode}
+Mock EXPECT\+\_\+\+NE macro 
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00045}{45}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a9e185d35bb59c02b828387164ad825bd}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!EXPECT\_NEAR@{EXPECT\_NEAR}}
+\index{EXPECT\_NEAR@{EXPECT\_NEAR}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{EXPECT\_NEAR}{EXPECT\_NEAR}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a9e185d35bb59c02b828387164ad825bd} 
+\#define EXPECT\+\_\+\+NEAR(\begin{DoxyParamCaption}\item[{}]{a}{, }\item[{}]{b}{, }\item[{}]{c}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((void)0)}
+
+\end{DoxyCode}
+Mock EXPECT\+\_\+\+NEAR macro 
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00051}{51}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a0e8b36d5a4554ae268094ed02bc648ee}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!EXPECT\_STREQ@{EXPECT\_STREQ}}
+\index{EXPECT\_STREQ@{EXPECT\_STREQ}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{EXPECT\_STREQ}{EXPECT\_STREQ}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a0e8b36d5a4554ae268094ed02bc648ee} 
+\#define EXPECT\+\_\+\+STREQ(\begin{DoxyParamCaption}\item[{}]{a}{, }\item[{}]{b}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((void)0)}
+
+\end{DoxyCode}
+Mock EXPECT\+\_\+\+STREQ macro 
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00046}{46}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a0ee79fede54efb948b0f6559c273617a}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!EXPECT\_TRUE@{EXPECT\_TRUE}}
+\index{EXPECT\_TRUE@{EXPECT\_TRUE}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{EXPECT\_TRUE}{EXPECT\_TRUE}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a0ee79fede54efb948b0f6559c273617a} 
+\#define EXPECT\+\_\+\+TRUE(\begin{DoxyParamCaption}\item[{}]{a}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((void)0)}
+
+\end{DoxyCode}
+Mock EXPECT\+\_\+\+TRUE macro 
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00052}{52}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a070d2ce7b6bb7e5c05602aa8c308d0c4}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!NULL@{NULL}}
+\index{NULL@{NULL}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{NULL}{NULL}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a070d2ce7b6bb7e5c05602aa8c308d0c4} 
+\#define NULL~((void\texorpdfstring{$\ast$}{*})0)}
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00028}{28}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a75adcdf89f69b0b615e395daafc315af}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!SUCCEED@{SUCCEED}}
+\index{SUCCEED@{SUCCEED}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{SUCCEED}{SUCCEED}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a75adcdf89f69b0b615e395daafc315af} 
+\#define SUCCEED(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((void)0)}
+
+\end{DoxyCode}
+Mock SUCCEED macro 
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00056}{56}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a0ee66d464d1a06c20c1929cae09d8758}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F}{TEST\_F}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a0ee66d464d1a06c20c1929cae09d8758} 
+\#define TEST\+\_\+F(\begin{DoxyParamCaption}\item[{}]{test\+\_\+fixture}{, }\item[{}]{test\+\_\+name}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{void}\ test\_name\#\#\_Body();\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{void}\ test\_name()\ \{\ test\_name\#\#\_Body();\ \}\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{void}\ test\_name\#\#\_Body()}
+
+\end{DoxyCode}
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00040}{40}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+
+
+\label{doc-func-members}
+\Hypertarget{pmanagement__test_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{pmanagement__test_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!main@{main}}
+\index{main@{main}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a3c04138a5bfe5d72780bb7e82a18e627} 
+int main (\begin{DoxyParamCaption}\item[{int}]{argc}{, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{argv}{}\end{DoxyParamCaption})}
+
+
+
+The main function of the test program. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em argc} & The number of command-\/line arguments. \\
+\hline
+{\em argv} & An array of command-\/line argument strings. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int The exit status of the program. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03655}{3655}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_aa5cc2d69f2525584ce742a9dbb61b5d7}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [1/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_aa5cc2d69f2525584ce742a9dbb61b5d7} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Add\+Graph\+Edge}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test adding graph edge. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01014}{1014}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_afe6b4f9c0cc9583f6d3420be80c95326}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [2/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_afe6b4f9c0cc9583f6d3420be80c95326} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Add\+Graph\+Node}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test adding graph node. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00998}{998}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a2fe24a3070b2f5632976e32a4a7caa67}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [3/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a2fe24a3070b2f5632976e32a4a7caa67} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Add\+Progress\+Record}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test add progress record. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01632}{1632}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a04d5f3c0d89ceb61838c8323cfd838cb}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [4/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a04d5f3c0d89ceb61838c8323cfd838cb} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Add\+Progress\+Record\+Edge\+Cases}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test add\+Progress\+Record edge cases. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03023}{3023}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ada25ef72cdb2b9f03c25d48d1e7c093a}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [5/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ada25ef72cdb2b9f03c25d48d1e7c093a} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Authenticate\+User}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test authenticate user function Note\+: This function uses global hash table, so it may need initialization. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01306}{1306}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a153f87efa006aad8782445cef8127273}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [6/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a153f87efa006aad8782445cef8127273} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{BFSEdge\+Cases}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test BFS with edge cases. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03063}{3063}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a1f522cb444775a7c30b7aa9a242d9e1a}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [7/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a1f522cb444775a7c30b7aa9a242d9e1a} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{BFSTraversal}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test BFS traversal. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01030}{1030}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a7c7672abea48994359ae91a26794f4e8}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [8/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a7c7672abea48994359ae91a26794f4e8} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Calculate\+Project\+Progress}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test calculate project progress Note\+: This function uses global task list, so we test with local list. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01411}{1411}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_abe937284732a8ae979662b414ca86a0d}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [9/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_abe937284732a8ae979662b414ca86a0d} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Calculate\+Project\+Progress\+Global}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test calculate\+Project\+Progress function with global structures. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02252}{2252}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a08695db546efce2e7c4dc974b346ffc9}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [10/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a08695db546efce2e7c4dc974b346ffc9} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Clear\+Screen}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test clear\+Screen function. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02177}{2177}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_abfe9463da7d528ae359b1fc5944cb6da}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [11/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_abfe9463da7d528ae359b1fc5944cb6da} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Create\+Graph}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test creating graph. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00987}{987}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a93ce59d393cca9ef6eb9e2ba523f40fc}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [12/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a93ce59d393cca9ef6eb9e2ba523f40fc} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Create\+Hash\+Table}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test creating hash table. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00910}{910}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a213a654d2c5da0ff06b5d87351a2e2e0}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [13/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a213a654d2c5da0ff06b5d87351a2e2e0} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Create\+Heap}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test creating heap. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00797}{797}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a85b57700abf0947d9f365e68255e402f}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [14/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a85b57700abf0947d9f365e68255e402f} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Create\+Project\+Node}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test create\+Project\+Node function (different from create\+Project\+Node\+XOR) 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02186}{2186}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ade2f33865a09a4a996ae7036b06fa70b}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [15/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ade2f33865a09a4a996ae7036b06fa70b} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Create\+Project\+Node\+XOR}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test creating project node. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00490}{490}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_afac2021eaec99c398277a0cd7b58aac9}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [16/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_afac2021eaec99c398277a0cd7b58aac9} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Create\+Report}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test create report. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01658}{1658}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a0faf756c528baf0df913acd839be85e0}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [17/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a0faf756c528baf0df913acd839be85e0} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Create\+Sparse\+Matrix\+Node}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test creating sparse matrix node. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00556}{556}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ad0a50f3189321ebac0f4ca4d730eb944}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [18/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ad0a50f3189321ebac0f4ca4d730eb944} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Create\+Task\+Node}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test create\+Task\+Node function (different from create\+Task\+Node\+DLL) 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02205}{2205}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ab9e967cce810d1f23f63223796f6e3ee}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [19/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ab9e967cce810d1f23f63223796f6e3ee} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Create\+Task\+Node\+DLL}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test creating a task node. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00420}{420}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a1971e557449f1f8c5081a14d34c6d4b7}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [20/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a1971e557449f1f8c5081a14d34c6d4b7} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Create\+User\+Node}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test creating a user node. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00333}{333}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a78bc2f03f94bc8bbd6ef2e2c245e0add}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [21/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a78bc2f03f94bc8bbd6ef2e2c245e0add} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Delete\+Hash\+Table\+Entry}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test deleting from hash table. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00960}{960}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a4e744d29f459845a5918910b8b896974}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [22/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a4e744d29f459845a5918910b8b896974} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Delete\+Sparse\+Matrix\+Node}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test deleting sparse matrix node. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00613}{613}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a22e8b953de755f269bd67f7bad9e5f20}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [23/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a22e8b953de755f269bd67f7bad9e5f20} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Delete\+Task\+Node\+DLL}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test delete task node DLL. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01886}{1886}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ad8bc14a28851fa2012a6d68f49cf26ac}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [24/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ad8bc14a28851fa2012a6d68f49cf26ac} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Delete\+User\+Node}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test deleting user node. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00399}{399}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a5324ff75fd094078f969ff9cb033a410}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [25/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a5324ff75fd094078f969ff9cb033a410} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Dequeue\+Task}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test dequeue operation. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00740}{740}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a4a9e1d461e92e90bfedb5ef639e5a904}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [26/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a4a9e1d461e92e90bfedb5ef639e5a904} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{DFSEdge\+Cases}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test DFS with edge cases. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03093}{3093}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a7d78c7bff60bf058718967fd61597cd2}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [27/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a7d78c7bff60bf058718967fd61597cd2} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{DFSTraversal}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test DFS traversal. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01052}{1052}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a6e57fed2ad8beb2f8a53b6fd842394c3}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [28/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a6e57fed2ad8beb2f8a53b6fd842394c3} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{DFSUtil\+Coverage}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test DFS with DFSUtil coverage. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02307}{2307}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a441ed88b390e88e29d4e9c8e7b79f77d}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [29/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a441ed88b390e88e29d4e9c8e7b79f77d} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Display\+Header}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test display\+Header function. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02168}{2168}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a746a07753f4c9c2069cd366b99fd9c34}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [30/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a746a07753f4c9c2069cd366b99fd9c34} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Display\+Project\+List}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test display\+Project\+List function. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02224}{2224}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a0d4b5b6c9e864b3270ec6959d8d44096}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [31/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a0d4b5b6c9e864b3270ec6959d8d44096} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Display\+Report}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test display\+Report function. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02834}{2834}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a031fc5f9b5d399ac17ea83cef37c6ab6}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [32/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a031fc5f9b5d399ac17ea83cef37c6ab6} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Display\+Sparse\+Matrix}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test display sparse matrix (calls function without error) 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01730}{1730}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a46aa1a7a99c95495811614499b765154}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [33/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a46aa1a7a99c95495811614499b765154} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Display\+Task\+List}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test display\+Task\+List function. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02238}{2238}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a08ab3e696378de2f863ff0468084b8cd}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [34/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a08ab3e696378de2f863ff0468084b8cd} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Display\+Task\+List\+DLL}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test display task list DLL (calls function without error) 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01706}{1706}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a944995a32685aaebf08f0f8261cf1313}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [35/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a944995a32685aaebf08f0f8261cf1313} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Display\+User\+List}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test display user list (calls function without error) 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01681}{1681}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a42e3f7acc39b55f1ada6fbb52c2751d7}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [36/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a42e3f7acc39b55f1ada6fbb52c2751d7} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Draw\+Menu\+Options}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test draw\+Menu\+Options function. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02150}{2150}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a827f0943cc16de558571ea4463bd76e9}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [37/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a827f0943cc16de558571ea4463bd76e9} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Enqueue\+Task}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test enqueue operation. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00726}{726}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a5455f8359184dac3edf90598d8698092}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [38/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a5455f8359184dac3edf90598d8698092} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Extract\+Min\+Heap}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test extracting minimum from heap. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00827}{827}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a899c73585b21c6960be4d2d3f1a1460a}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [39/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a899c73585b21c6960be4d2d3f1a1460a} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Force\+Global\+Variable\+Coverage}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test force\+Global\+Variable\+Coverage function. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02344}{2344}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a35ec0c91b4d1033c82e1b50b754daf22}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [40/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a35ec0c91b4d1033c82e1b50b754daf22} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Format\+Date}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test format date function. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01244}{1244}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ac12a60720c3be34ff02faadfce3cdd13}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [41/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ac12a60720c3be34ff02faadfce3cdd13} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Format\+Date\+Null\+Buffer}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test format\+Date with NULL buffer. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02876}{2876}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a8f7169f31e529fa0c61907f74ae7a4e8}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [42/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a8f7169f31e529fa0c61907f74ae7a4e8} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Format\+Date\+With\+Buffer}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test format date with buffer. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01957}{1957}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a6452e18a57a3bc971dfc029ef91255ec}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [43/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a6452e18a57a3bc971dfc029ef91255ec} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Free\+Graph\+Edge\+Cases}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test free\+Graph edge cases. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03141}{3141}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a19062aff211ab35f7fa6112adae5103f}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [44/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a19062aff211ab35f7fa6112adae5103f} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Free\+Hash\+Table\+Edge\+Cases}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test free\+Hash\+Table edge cases. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03164}{3164}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ae7a5b6655adf1e6c90c7c5e224f525f1}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [45/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ae7a5b6655adf1e6c90c7c5e224f525f1} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Free\+Sparse\+Matrix\+Edge\+Cases}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test free\+Sparse\+Matrix edge cases. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03182}{3182}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ae3a0f05142c63ca3b85f4cac51b90d78}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [46/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ae3a0f05142c63ca3b85f4cac51b90d78} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Get\+Key\+Press\+Coverage}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test get\+Key\+Press function -\/ Windows path Note\+: On Windows, this tests \+\_\+getch() path. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03208}{3208}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a4c8b2d9cf3a24c8dd414d5199b7f4988}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [47/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a4c8b2d9cf3a24c8dd414d5199b7f4988} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Get\+Menu\+Choice\+Arrow\+Key\+Navigation}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test get\+Menu\+Choice else branch (arrow key navigation) This tests the else branch in get\+Menu\+Choice where use\+Numbers = 0. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03425}{3425}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_adbbd20d7492e0871a93d1d9dee025b3a}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [48/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_adbbd20d7492e0871a93d1d9dee025b3a} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Get\+Menu\+Choice\+Invalid\+Choice}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test get\+Menu\+Choice invalid choice path. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03456}{3456}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a755bd82170d28ca1d992188aecab8ff6}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [49/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a755bd82170d28ca1d992188aecab8ff6} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Get\+Min\+Heap}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test get min heap. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01864}{1864}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a848fa33cb12b2246f40ac4f8aac1accc}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [50/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a848fa33cb12b2246f40ac4f8aac1accc} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Get\+Project\+By\+Id}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test getting project by ID using XOR traversal. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00529}{529}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a1485e3234463aa2978410d7f2101c84a}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [51/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a1485e3234463aa2978410d7f2101c84a} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Get\+Sparse\+Matrix\+Value}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test getting value from sparse matrix. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00592}{592}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a9c5692f877c0c7c7d6aabfe6f5613685}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [52/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a9c5692f877c0c7c7d6aabfe6f5613685} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Globals\+Initialized\+Correctly}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test that global variables are initialized correctly Tests init\+Global\+Structures() and verifies each global variable is properly initialized by calling functions that use them. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02053}{2053}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a182774181c674d1b311b00950cd12dfc}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [53/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a182774181c674d1b311b00950cd12dfc} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Global\+Variables\+Usage}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test global variables initialization by calling functions that use them This test ensures that global variables (lines 21-\/33 in pmanagement.\+cpp) are covered. 
+
+Global variables that need coverage\+:
+\begin{DoxyItemize}
+\item g\+\_\+user\+List (line 21)
+\item g\+\_\+project\+Head (line 22)
+\item g\+\_\+project\+Tail (line 23)
+\item g\+\_\+task\+List (line 24)
+\item g\+\_\+project\+Task\+Matrix (line 25)
+\item g\+\_\+undo\+Stack (line 26)
+\item g\+\_\+task\+Queue (line 27)
+\item g\+\_\+task\+Heap (line 28)
+\item g\+\_\+project\+Graph (line 29)
+\item g\+\_\+user\+Hash\+Table (line 30)
+\item g\+\_\+progress\+Records (line 31)
+\item g\+\_\+progress\+Record\+Count (line 32)
+\item g\+\_\+max\+Progress\+Records (line 33) 
+\end{DoxyItemize}
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02014}{2014}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a34bdc1723f1517652428220e2d608156}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [54/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a34bdc1723f1517652428220e2d608156} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Graph\+Complete\+Operations}]{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02752}{2752}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_aa0931d4f9ad7b06fbdc5c37d18daa53f}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [55/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_aa0931d4f9ad7b06fbdc5c37d18daa53f} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Guest\+Mode\+Coverage}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test guest\+Mode function. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03353}{3353}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_abdcd5cecc010ba4af6595aeda5fde031}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [56/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_abdcd5cecc010ba4af6595aeda5fde031} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Handle\+Menu\+Key\+Invalid\+Key}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test handle\+Menu\+Key -\/ Invalid key (should return same selected) 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01169}{1169}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a79cafe85038be1eea4a2c1d64a255430}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [57/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a79cafe85038be1eea4a2c1d64a255430} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Handle\+Menu\+Key\+Move\+Down}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test handle\+Menu\+Key -\/ Move down (backward compatibility) 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01161}{1161}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_afe8572c3deced4eb6e79c8c50a735346}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [58/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_afe8572c3deced4eb6e79c8c50a735346} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Handle\+Menu\+Key\+Move\+Up}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test handle\+Menu\+Key -\/ Move up (backward compatibility) 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01153}{1153}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ada75dcaae182023458ded7a2fe4d3dae}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [59/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ada75dcaae182023458ded7a2fe4d3dae} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Hash\+Function}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test hash function. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00897}{897}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a06e3d29e996875d96bec1bbfc66b46cd}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [60/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a06e3d29e996875d96bec1bbfc66b46cd} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Header\+File\+Definitions}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test header file definitions and types. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01983}{1983}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a747ffe0381f6cfddf0fad9fc8296e461}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [61/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a747ffe0381f6cfddf0fad9fc8296e461} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Heap\+Complete\+Operations}]{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02709}{2709}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a7262759460c32d94726df8cf9aaa71df}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [62/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a7262759460c32d94726df8cf9aaa71df} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Heapify\+Function}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test heapify function directly. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02271}{2271}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a3b09155587113fb421e6905485be6802}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [63/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a3b09155587113fb421e6905485be6802} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Heap\+Sort}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test heap sort. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00852}{852}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_af23ec7224a3fde215fb681b4cccb0878}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [64/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_af23ec7224a3fde215fb681b4cccb0878} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Init\+And\+Cleanup\+Globals}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test cleanup and re-\/initialization of global variables Tests that cleanup\+Global\+Structures() properly resets all globals. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02359}{2359}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_af0c68c2cef44cc3fcdaa078a323a8ab1}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [65/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_af0c68c2cef44cc3fcdaa078a323a8ab1} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Init\+Queue}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test queue initialization. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00717}{717}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a33bfccacc384c75e52a08c26c4c64d97}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [66/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a33bfccacc384c75e52a08c26c4c64d97} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Init\+Stack}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test stack initialization. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00633}{633}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a1e389410893da82eefd5772e102c5b7a}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [67/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a1e389410893da82eefd5772e102c5b7a} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Insert\+Hash\+Table}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test inserting into hash table. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00920}{920}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_afe528c6747cc7286b2719235863892d1}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [68/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_afe528c6747cc7286b2719235863892d1} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Insert\+Heap}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test inserting into heap. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00807}{807}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ac546168ac5618f983e4d8a85eb003c58}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [69/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ac546168ac5618f983e4d8a85eb003c58} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Insert\+Project\+At\+End\+XOR}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test inserting project at end using XOR list. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00507}{507}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a154c34851eb646a5538e10511e972f9c}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [70/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a154c34851eb646a5538e10511e972f9c} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Insert\+Sparse\+Matrix}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test inserting into sparse matrix. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00568}{568}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a85fabc69e31d572ccb219a832f6509d4}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [71/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a85fabc69e31d572ccb219a832f6509d4} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Insert\+Task\+At\+End}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test inserting task at end of list. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00439}{439}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a01b9adf34be23489f963b24bf2b2d644}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [72/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a01b9adf34be23489f963b24bf2b2d644} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Insert\+User\+At\+End}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test inserting user at end of list. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00352}{352}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a810e2d213cb62d4b9a7f42053c74e5c3}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [73/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a810e2d213cb62d4b9a7f42053c74e5c3} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Is\+Cancel\+Key\+Invalid}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test is\+Cancel\+Key -\/ Invalid cancel keys. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01231}{1231}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_aaee7fe0202ac62fd5aa3ea08595098d1}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [74/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_aaee7fe0202ac62fd5aa3ea08595098d1} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Is\+Cancel\+Key\+Valid}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test is\+Cancel\+Key -\/ Valid cancel keys. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01222}{1222}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a290af5b3b44222ae2ece21b37bab2b3d}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [75/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a290af5b3b44222ae2ece21b37bab2b3d} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Is\+Queue\+Empty}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test is queue empty. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01826}{1826}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a0d7a4b52c17e2084b91e478be2cb5f2d}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [76/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a0d7a4b52c17e2084b91e478be2cb5f2d} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Is\+Queue\+Full}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test is queue full. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01842}{1842}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_adeebc139665d701886db873f11b3c290}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [77/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_adeebc139665d701886db873f11b3c290} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Is\+Selection\+Confirm\+Key\+Invalid}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test is\+Selection\+Confirm\+Key -\/ Invalid confirm keys. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01213}{1213}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a00187577f2027652d07a37e6cdea8df2}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [78/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a00187577f2027652d07a37e6cdea8df2} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Is\+Selection\+Confirm\+Key\+Valid}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test is\+Selection\+Confirm\+Key -\/ Valid confirm keys. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01205}{1205}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a29a37d1ec9ba3472ae03c13e175090c6}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [79/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a29a37d1ec9ba3472ae03c13e175090c6} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Is\+Stack\+Empty}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test is stack empty. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01781}{1781}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ab2d6d5c1c57b5a9e798bcf84a1e896e7}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [80/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ab2d6d5c1c57b5a9e798bcf84a1e896e7} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Is\+Stack\+Full}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test is stack full. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01801}{1801}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ac32cb57a253fe08d59f7321ef693edad}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [81/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ac32cb57a253fe08d59f7321ef693edad} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Load\+Progress\+From\+File\+Edge\+Cases}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test load\+Progress\+From\+File edge cases. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03000}{3000}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a821bb30a68d42dc3e22dc72255e08ecd}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [82/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a821bb30a68d42dc3e22dc72255e08ecd} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Load\+Projects\+From\+File\+Invalid\+Count}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test load\+Projects\+From\+File with invalid count. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02938}{2938}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_aa246c6109b0c7051b4f10428b3fb8c6b}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [83/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_aa246c6109b0c7051b4f10428b3fb8c6b} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Load\+Tasks\+From\+File\+Invalid\+Count}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test load\+Tasks\+From\+File with invalid count. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02969}{2969}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a4604a9290bd297fb4e74aaf9f13b087c}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [84/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a4604a9290bd297fb4e74aaf9f13b087c} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Load\+Users\+From\+File}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test load users from file. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01464}{1464}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ac256187a5fda281b4e0f8a55e06fcce7}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [85/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ac256187a5fda281b4e0f8a55e06fcce7} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Load\+Users\+From\+File\+Invalid\+Count}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test load\+Users\+From\+File with invalid count. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02907}{2907}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_aebcbbdcda6251ae845526dda1a08f2a8}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [86/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_aebcbbdcda6251ae845526dda1a08f2a8} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Login\+User\+Logic}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test login\+User\+Logic function (testable, no UI) Tests the business logic of user authentication without UI dependencies. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03266}{3266}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a104ebb79a03d359ae49ea3e1531b9fb9}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [87/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a104ebb79a03d359ae49ea3e1531b9fb9} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Main\+Menu\+Coverage}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test main\+Menu function coverage Note\+: main\+Menu is interactive and contains infinite loop, but we ensure function reference. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03468}{3468}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a236ece028db67dd9eb41c4ed61bfbed3}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [88/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a236ece028db67dd9eb41c4ed61bfbed3} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Mock\+Google\+Test\+Definitions\+Coverage}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test mock Google Test framework definitions for coverage This test ensures that mock definitions are covered even though they are conditionally compiled out during actual test execution. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00299}{299}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a3cab79f63910a49b36418e73c1a2a581}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [89/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a3cab79f63910a49b36418e73c1a2a581} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Parse\+Date}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test parse date function. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01256}{1256}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_aa567219d27bd625b8f5b792a8e4ea793}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [90/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_aa567219d27bd625b8f5b792a8e4ea793} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Parse\+Date\+Formats}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test parse date with various formats. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01971}{1971}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_af2d93d1e98939d3eda5fe371d9008ba7}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [91/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_af2d93d1e98939d3eda5fe371d9008ba7} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Parse\+Date\+Invalid\+Format}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test parse\+Date with invalid format. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02892}{2892}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ac5df53ebd964189005c9430e68d735a1}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [92/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ac5df53ebd964189005c9430e68d735a1} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Peek\+Queue}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test peeking queue. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00760}{760}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_aef7187230e6da52b7b173e11983868bb}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [93/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_aef7187230e6da52b7b173e11983868bb} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Peek\+Stack}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test peek stack. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01749}{1749}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_aba6d71a70eebe825dd06116fd74d8a3b}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [94/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_aba6d71a70eebe825dd06116fd74d8a3b} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Pop\+Stack}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test popping from stack. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00671}{671}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a0e9807a6e3a16ce9001aa4e15cc70f82}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [95/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a0e9807a6e3a16ce9001aa4e15cc70f82} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Process\+Number\+Selection\+Invalid}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test process\+Number\+Selection -\/ Invalid number selection. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01191}{1191}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a283be09fb7c091c666e62b4e0be78acf}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [96/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a283be09fb7c091c666e62b4e0be78acf} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Process\+Number\+Selection\+Valid}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test process\+Number\+Selection -\/ Valid number selection. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01177}{1177}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a43cdb5d6035d9a91389b3d9c51adafe4}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [97/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a43cdb5d6035d9a91389b3d9c51adafe4} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Progress\+Record\+Complete\+Operations}]{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02818}{2818}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a7c439845e7ac50cbf3eff58f7a36a875}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [98/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a7c439845e7ac50cbf3eff58f7a36a875} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Progress\+Tracking\+Menu\+Coverage}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test progress\+Tracking\+Menu function coverage. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03580}{3580}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_af62cef62e51ad3332c7bdf440fa703f6}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [99/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_af62cef62e51ad3332c7bdf440fa703f6} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Project\+Setup\+Menu\+Coverage}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test project\+Setup\+Menu function coverage. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03520}{3520}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ac2e1a625a7ddc225df0dde61bcaafeca}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [100/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ac2e1a625a7ddc225df0dde61bcaafeca} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Push\+Stack}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test pushing onto stack. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00642}{642}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a2d616e7978a61ada8174524b862cc87d}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [101/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a2d616e7978a61ada8174524b862cc87d} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Queue\+Complete\+Operations}]{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02687}{2687}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a62f6a7b8225a122b75645e9687710774}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [102/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a62f6a7b8225a122b75645e9687710774} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Queue\+Full}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test queue full condition. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00778}{778}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ac027f8643a34957066e42f2015ce7651}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [103/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ac027f8643a34957066e42f2015ce7651} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Read\+Binary\+File}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test read binary file. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01279}{1279}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a54336754128b1d5c3d760c63101a9bfd}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [104/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a54336754128b1d5c3d760c63101a9bfd} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Read\+Binary\+File\+Null\+File}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test read\+Binary\+File with NULL file pointer. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03240}{3240}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ab552bd71be961b2f0248f89f7c8e6ac2}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [105/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ab552bd71be961b2f0248f89f7c8e6ac2} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Register\+User\+Logic}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test register\+User\+Logic function (testable, no UI) Tests the business logic of user registration without UI dependencies. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03305}{3305}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a89b9ea52c88984f6782f8f831555a666}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [106/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a89b9ea52c88984f6782f8f831555a666} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Report\+Complete\+Operations}]{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02791}{2791}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a9392c2129518740ecc66a2d4d3cd49f0}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [107/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a9392c2129518740ecc66a2d4d3cd49f0} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Reporting\+Menu\+Coverage}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test reporting\+Menu function coverage. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03610}{3610}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ab4ca9851cbce9752a1e899bbfcd71a17}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [108/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ab4ca9851cbce9752a1e899bbfcd71a17} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Reset\+Graph\+Visited}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test resetting graph visited flags. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01074}{1074}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ae08ba72318597976f8bc0048cb697c93}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [109/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ae08ba72318597976f8bc0048cb697c93} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Reset\+Graph\+Visited\+Edge\+Cases}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test reset\+Graph\+Visited edge cases. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03123}{3123}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_abb7252ccad60f9f9253ff15830ebbdce}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [110/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_abb7252ccad60f9f9253ff15830ebbdce} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Save\+Progress\+To\+File\+Null\+Records}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test save\+Progress\+To\+File with NULL progress records. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03050}{3050}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ac8f5a5dd169647302b768a11ce9e7fd6}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [111/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ac8f5a5dd169647302b768a11ce9e7fd6} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Save\+Projects\+To\+File}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test save projects to file (binary) 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01518}{1518}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a1bf2fef14677203863f81d66a153ea9b}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [112/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a1bf2fef14677203863f81d66a153ea9b} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Save\+Tasks\+To\+File}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test save tasks to file (binary) 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01573}{1573}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_afe2d6c202c4779bc1ed129772bbf331c}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [113/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_afe2d6c202c4779bc1ed129772bbf331c} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Save\+Users\+To\+File}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test save users to file (binary) 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01343}{1343}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a485dae371adeada9a345aead2f8e2b3a}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [114/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a485dae371adeada9a345aead2f8e2b3a} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Search\+Hash\+Table}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test searching hash table. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00937}{937}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a66eb422d851d1281435b4a0049aecaa7}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [115/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a66eb422d851d1281435b4a0049aecaa7} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Search\+Task}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test searching for task in list. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00464}{464}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a6e54d46beb18a01b4afd944b0eb4745f}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [116/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a6e54d46beb18a01b4afd944b0eb4745f} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Search\+User}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test searching for user in list. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00377}{377}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_adf504bf208e326215740f0bc69a75d58}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [117/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_adf504bf208e326215740f0bc69a75d58} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Sparse\+Matrix\+Complete\+Operations}]{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02497}{2497}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_aa548332270bc2ae54755669200c71284}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [118/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_aa548332270bc2ae54755669200c71284} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Stack\+Complete\+Operations}]{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02518}{2518}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_afc6e9ab317697221a1f21b82d0812c6c}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [119/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_afc6e9ab317697221a1f21b82d0812c6c} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Stack\+Full}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test stack full condition. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l00698}{698}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_acaa1b3c9dac5a78693f13c44d8160075}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [120/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_acaa1b3c9dac5a78693f13c44d8160075} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Task\+Assignment\+Menu\+Coverage}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test task\+Assignment\+Menu function coverage. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03550}{3550}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a6a79e71490960d43666833eab9ece69f}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [121/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a6a79e71490960d43666833eab9ece69f} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Task\+List\+Complete\+Operations}]{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02454}{2454}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a8b3978e6c4ef4a6c2f2d933cf2c03a20}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [122/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a8b3978e6c4ef4a6c2f2d933cf2c03a20} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Traverse\+Projects}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test traverse projects. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01932}{1932}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a85eb7c580bb0459fdaf529d09e12996c}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [123/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a85eb7c580bb0459fdaf529d09e12996c} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Traverse\+Projects\+Function}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test traverse\+Projects function. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l02856}{2856}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a94e8b8818190d534ea107f862777e62b}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [124/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a94e8b8818190d534ea107f862777e62b} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Update\+Selection\+Move\+Down}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test update\+Selection -\/ Move down. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01102}{1102}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_aedc2c1aaa563d2eccbe6d2ccc1b076c7}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [125/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_aedc2c1aaa563d2eccbe6d2ccc1b076c7} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Update\+Selection\+Move\+Up\+Wrap}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test update\+Selection -\/ Move up with wrap around. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01094}{1094}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_ac3a56bb77e741beb3f511aa8c558711e}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [126/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_ac3a56bb77e741beb3f511aa8c558711e} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Update\+Selection\+Single\+Option}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test update\+Selection -\/ Edge case\+: single option. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01142}{1142}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a40ac6bbfeaceeea6837e9be3c3c0081a}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [127/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a40ac6bbfeaceeea6837e9be3c3c0081a} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Update\+Selection\+Stay\+Same\+On\+Other\+Key}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test update\+Selection -\/ Stay same on other key. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01110}{1110}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_aae8a7e490cb05431e6cbb31fa3ee0368}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [128/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_aae8a7e490cb05431e6cbb31fa3ee0368} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Update\+Selection\+Tab}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test update\+Selection -\/ Tab key (same as down) 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01134}{1134}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_af30b8551ef9ae8bfa39979aff5d25a4d}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [129/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_af30b8551ef9ae8bfa39979aff5d25a4d} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Update\+Selection\+Wrap\+Around\+Down}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test update\+Selection -\/ Wrap around down (from last to first) 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01126}{1126}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a0b5f7ae10a763c502f92a5ea21719c1d}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [130/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a0b5f7ae10a763c502f92a5ea21719c1d} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Update\+Selection\+Wrap\+Around\+Up}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test update\+Selection -\/ Wrap around up (from first to last) 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01118}{1118}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a56bdde34bb2b1261e8cafa6be4b4cef5}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [131/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a56bdde34bb2b1261e8cafa6be4b4cef5} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{User\+Authentication\+Menu\+Coverage}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test user\+Authentication\+Menu function coverage. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03365}{3365}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a75a255f0134935e745c86b9f2170ae57}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [132/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a75a255f0134935e745c86b9f2170ae57} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Wait\+For\+Key\+Press\+Coverage}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test wait\+For\+Key\+Press function Note\+: This function is interactive but we can call it to ensure coverage. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03196}{3196}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a597aa7d72426c6402a459cceb5f33ff5}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [133/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a597aa7d72426c6402a459cceb5f33ff5} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Write\+Binary\+File}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test write binary file. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l01265}{1265}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+
+\Hypertarget{pmanagement__test_8cpp_a5313eda6c80a1fab0906dc4492095775}\index{pmanagement\_test.cpp@{pmanagement\_test.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!pmanagement\_test.cpp@{pmanagement\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [134/134]}}
+{\footnotesize\ttfamily \label{pmanagement__test_8cpp_a5313eda6c80a1fab0906dc4492095775} 
+TEST\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classpmanagement_test}{pmanagement\+Test}}}]{}{, }\item[{Write\+Binary\+File\+Null\+File}]{}{}\end{DoxyParamCaption})}
+
+
+
+Test write\+Binary\+File with NULL file pointer. 
+
+
+
+Definition at line \mbox{\hyperlink{pmanagement__test_8cpp_source_l03219}{3219}} of file \mbox{\hyperlink{pmanagement__test_8cpp_source}{pmanagement\+\_\+test.\+cpp}}.
+

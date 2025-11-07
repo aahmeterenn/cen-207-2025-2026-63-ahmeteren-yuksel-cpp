@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="struct_hash_entry" kind="struct" language="C++" prot="public">
+    <compoundname>HashEntry</compoundname>
+    <includes refid="pmanagement_8h" local="no">pmanagement.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_hash_entry_1aeaa438fbf9f5e5d5ba6445a59dba1466" prot="public" static="no" mutable="no">
+        <type>char</type>
+        <definition>char HashEntry::username[MAX_USERNAME_LENGTH]</definition>
+        <argsstring>[MAX_USERNAME_LENGTH]</argsstring>
+        <name>username</name>
+        <qualifiedname>HashEntry::username</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Username key </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="357" column="10" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="357" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_hash_entry_1a545897fe1ec9fbb037e7436150841b6d" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_user" kindref="compound">User</ref> *</type>
+        <definition>User* HashEntry::user</definition>
+        <argsstring></argsstring>
+        <name>user</name>
+        <qualifiedname>HashEntry::user</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Pointer to the user data </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="358" column="10" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="358" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_hash_entry_1aebaa91e676cc52b668a64f6799a1260b" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="struct_hash_entry" kindref="compound">HashEntry</ref> *</type>
+        <definition>struct HashEntry* HashEntry::next</definition>
+        <argsstring></argsstring>
+        <name>next</name>
+        <qualifiedname>HashEntry::next</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Pointer to next entry in collision chain </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="359" column="21" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="359" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Hash table entry for user authentication. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This structure represents an entry in the hash table, used for efficient user lookup by username. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>HashEntry</label>
+        <link refid="struct_hash_entry"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+user</edgelabel>
+        </childnode>
+        <childnode refid="1" relation="usage">
+          <edgelabel>+next</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>User</label>
+        <link refid="struct_user"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+next</edgelabel>
+          <edgelabel>+prev</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="src/pmanagement/header/pmanagement.h" line="356" column="1" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="356" bodyend="360"/>
+    <listofallmembers>
+      <member refid="struct_hash_entry_1aebaa91e676cc52b668a64f6799a1260b" prot="public" virt="non-virtual"><scope>HashEntry</scope><name>next</name></member>
+      <member refid="struct_hash_entry_1a545897fe1ec9fbb037e7436150841b6d" prot="public" virt="non-virtual"><scope>HashEntry</scope><name>user</name></member>
+      <member refid="struct_hash_entry_1aeaa438fbf9f5e5d5ba6445a59dba1466" prot="public" virt="non-virtual"><scope>HashEntry</scope><name>username</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

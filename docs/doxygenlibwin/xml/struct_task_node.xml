@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="struct_task_node" kind="struct" language="C++" prot="public">
+    <compoundname>TaskNode</compoundname>
+    <includes refid="pmanagement_8h" local="no">pmanagement.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_task_node_1abe593e0e9e6b5a738cf3a3d814e43c64" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_task" kindref="compound">Task</ref></type>
+        <definition>Task TaskNode::data</definition>
+        <argsstring></argsstring>
+        <name>data</name>
+        <qualifiedname>TaskNode::data</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><ref refid="struct_task" kindref="compound">Task</ref> data stored in this node </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="223" column="10" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="223" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_task_node_1a82d9e1a8fde4808faeffe0cf262f3bc5" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="struct_task_node" kindref="compound">TaskNode</ref> *</type>
+        <definition>struct TaskNode* TaskNode::next</definition>
+        <argsstring></argsstring>
+        <name>next</name>
+        <qualifiedname>TaskNode::next</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Pointer to the next node in the list </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="224" column="20" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="224" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_task_node_1a55597c09a250c27e1550461e3175ef50" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="struct_task_node" kindref="compound">TaskNode</ref> *</type>
+        <definition>struct TaskNode* TaskNode::prev</definition>
+        <argsstring></argsstring>
+        <name>prev</name>
+        <qualifiedname>TaskNode::prev</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Pointer to the previous node in the list </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="225" column="20" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="225" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Double Linked List node for tasks. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This structure represents a node in the doubly-linked list containing task data. Each node contains a <ref refid="struct_task" kindref="compound">Task</ref> structure and pointers to adjacent nodes. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>Task</label>
+        <link refid="struct_task"/>
+      </node>
+      <node id="1">
+        <label>TaskNode</label>
+        <link refid="struct_task_node"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+data</edgelabel>
+        </childnode>
+        <childnode refid="1" relation="usage">
+          <edgelabel>+next</edgelabel>
+          <edgelabel>+prev</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="src/pmanagement/header/pmanagement.h" line="222" column="1" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="222" bodyend="226"/>
+    <listofallmembers>
+      <member refid="struct_task_node_1abe593e0e9e6b5a738cf3a3d814e43c64" prot="public" virt="non-virtual"><scope>TaskNode</scope><name>data</name></member>
+      <member refid="struct_task_node_1a82d9e1a8fde4808faeffe0cf262f3bc5" prot="public" virt="non-virtual"><scope>TaskNode</scope><name>next</name></member>
+      <member refid="struct_task_node_1a55597c09a250c27e1550461e3175ef50" prot="public" virt="non-virtual"><scope>TaskNode</scope><name>prev</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

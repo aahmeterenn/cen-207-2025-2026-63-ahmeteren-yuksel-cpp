@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="dir_68267d1309a1af8e8297ef4c3efbcdba" kind="dir">
+    <compoundname>src</compoundname>
+    <innerdir refid="dir_890dd791d14fb7685aa324878634404a">src/pmanagement</innerdir>
+    <innerdir refid="dir_0d652ca13979d35ad80c3099848ff52a">src/pmanagementapp</innerdir>
+    <innerdir refid="dir_0619a8f54b4fad7043a6de45be8fde0b">src/utility</innerdir>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/"/>
+  </compounddef>
+</doxygen>

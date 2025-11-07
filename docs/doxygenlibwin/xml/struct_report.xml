@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="struct_report" kind="struct" language="C++" prot="public">
+    <compoundname>Report</compoundname>
+    <includes refid="pmanagement_8h" local="no">pmanagement.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_report_1a3d74cdac5db4c12a6ef1529faba621a2" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Report::reportId</definition>
+        <argsstring></argsstring>
+        <name>reportId</name>
+        <qualifiedname>Report::reportId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Unique identifier for the report </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="397" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="397" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_report_1af94d519d81e6dab251d583b5ce45ce13" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Report::projectId</definition>
+        <argsstring></argsstring>
+        <name>projectId</name>
+        <qualifiedname>Report::projectId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>ID of the project this report is for </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="398" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="398" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_report_1a3f395bf08eabf93022f7ed84fc958588" prot="public" static="no" mutable="no">
+        <type>time_t</type>
+        <definition>time_t Report::generatedDate</definition>
+        <argsstring></argsstring>
+        <name>generatedDate</name>
+        <qualifiedname>Report::generatedDate</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Date when the report was generated </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="399" column="12" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="399" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_report_1a11be81f4bbcbf760c9d9616689cfb576" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Report::completedTasks</definition>
+        <argsstring></argsstring>
+        <name>completedTasks</name>
+        <qualifiedname>Report::completedTasks</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Number of completed tasks </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="400" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="400" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_report_1a5ae54ff4aad9fb1748b5d534a51b5b4a" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Report::pendingTasks</definition>
+        <argsstring></argsstring>
+        <name>pendingTasks</name>
+        <qualifiedname>Report::pendingTasks</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Number of pending tasks </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="401" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="401" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_report_1a8e947c35915fb711ef3af5c642235e05" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Report::inProgressTasks</definition>
+        <argsstring></argsstring>
+        <name>inProgressTasks</name>
+        <qualifiedname>Report::inProgressTasks</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Number of in-progress tasks </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="402" column="9" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="402" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_report_1aaa7b3ecd05cd77d68a3355d7029e598e" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Report::completionPercentage</definition>
+        <argsstring></argsstring>
+        <name>completionPercentage</name>
+        <qualifiedname>Report::completionPercentage</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Percentage of task completion (0.0 to 100.0) </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="403" column="12" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="403" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="struct_report" kindref="compound">Report</ref> structure. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This structure represents a project status report containing task statistics and completion information. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>Report</label>
+        <link refid="struct_report"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/pmanagement/header/pmanagement.h" line="396" column="1" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="396" bodyend="404"/>
+    <listofallmembers>
+      <member refid="struct_report_1a11be81f4bbcbf760c9d9616689cfb576" prot="public" virt="non-virtual"><scope>Report</scope><name>completedTasks</name></member>
+      <member refid="struct_report_1aaa7b3ecd05cd77d68a3355d7029e598e" prot="public" virt="non-virtual"><scope>Report</scope><name>completionPercentage</name></member>
+      <member refid="struct_report_1a3f395bf08eabf93022f7ed84fc958588" prot="public" virt="non-virtual"><scope>Report</scope><name>generatedDate</name></member>
+      <member refid="struct_report_1a8e947c35915fb711ef3af5c642235e05" prot="public" virt="non-virtual"><scope>Report</scope><name>inProgressTasks</name></member>
+      <member refid="struct_report_1a5ae54ff4aad9fb1748b5d534a51b5b4a" prot="public" virt="non-virtual"><scope>Report</scope><name>pendingTasks</name></member>
+      <member refid="struct_report_1af94d519d81e6dab251d583b5ce45ce13" prot="public" virt="non-virtual"><scope>Report</scope><name>projectId</name></member>
+      <member refid="struct_report_1a3d74cdac5db4c12a6ef1529faba621a2" prot="public" virt="non-virtual"><scope>Report</scope><name>reportId</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="struct_undo_stack_node" kind="struct" language="C++" prot="public">
+    <compoundname>UndoStackNode</compoundname>
+    <includes refid="pmanagement_8h" local="no">pmanagement.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_undo_stack_node_1a510e33e180ca9d12ca3d3f97dd5c75fa" prot="public" static="no" mutable="no">
+        <type>char</type>
+        <definition>char UndoStackNode::action[50]</definition>
+        <argsstring>[50]</argsstring>
+        <name>action</name>
+        <qualifiedname>UndoStackNode::action</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Description of the action </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="251" column="10" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="251" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_undo_stack_node_1aae314e1ad2cccf18adc38ab5d3f7824b" prot="public" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* UndoStackNode::data</definition>
+        <argsstring></argsstring>
+        <name>data</name>
+        <qualifiedname>UndoStackNode::data</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Pointer to the data to restore </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="252" column="10" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="252" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_undo_stack_node_1a2dad53b89720f8fc066e02502f027317" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t UndoStackNode::dataSize</definition>
+        <argsstring></argsstring>
+        <name>dataSize</name>
+        <qualifiedname>UndoStackNode::dataSize</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Size of the data in bytes </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/pmanagement/header/pmanagement.h" line="253" column="12" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="253" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="struct_stack" kindref="compound">Stack</ref> node for undo operations. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This structure represents a node in the undo stack, storing information about an action that can be undone. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>UndoStackNode</label>
+        <link refid="struct_undo_stack_node"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/pmanagement/header/pmanagement.h" line="250" column="1" bodyfile="src/pmanagement/header/pmanagement.h" bodystart="250" bodyend="254"/>
+    <listofallmembers>
+      <member refid="struct_undo_stack_node_1a510e33e180ca9d12ca3d3f97dd5c75fa" prot="public" virt="non-virtual"><scope>UndoStackNode</scope><name>action</name></member>
+      <member refid="struct_undo_stack_node_1aae314e1ad2cccf18adc38ab5d3f7824b" prot="public" virt="non-virtual"><scope>UndoStackNode</scope><name>data</name></member>
+      <member refid="struct_undo_stack_node_1a2dad53b89720f8fc066e02502f027317" prot="public" virt="non-virtual"><scope>UndoStackNode</scope><name>dataSize</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
